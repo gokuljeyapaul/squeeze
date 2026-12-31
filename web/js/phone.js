@@ -21,8 +21,8 @@ export class Phone {
   }
   // The biggest clear spot for the phone: lowest and furthest right that touches no control, gauge or mirror.
   static spot(w, h, taken) {
-    const tall = h > w, pad = 4, most = Math.min(h * (tall ? 0.215 : 0.46), 380), floor = tall ? h * 0.46 : h - 6;
-    for (let high = most; high > 90; high -= 4) { const wide = high * 0.56; for (let x = w - wide / 2 - 10; x > w * 0.56 + wide / 2; x -= 5) for (let y = floor - high / 2; y > high / 2 + 6; y -= 3) if (!taken.some(q => q.r > x - wide / 2 - pad && q.l < x + wide / 2 + pad && q.b > y - high / 2 - pad && q.t < y + high / 2 + pad)) return { x, y, high }; }
+    const tall = h > w, pad = 3, most = Math.min(h * (tall ? 0.215 : 0.46), 380), floor = tall ? h * 0.46 : h - 6;
+    for (let high = most; high > 90; high -= 2) { const wide = high * 0.56; for (let x = w - wide / 2 - 10; x > w * 0.56 + wide / 2; x -= 5) for (let y = floor - high / 2; y > high / 2 + 6; y -= 1) if (!taken.some(q => q.r > x - wide / 2 - pad && q.l < x + wide / 2 + pad && q.b > y - high / 2 - pad && q.t < y + high / 2 + pad)) return { x, y, high }; }
     return { x: w * 0.78, y: h * 0.36, high: Math.max(100, most * 0.6) };
   }
   // Hold it there, a hand's width from the eye, so neither the wheel nor an arm comes in front of it.

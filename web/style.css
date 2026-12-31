@@ -84,7 +84,7 @@ button:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 6px var(--acce
 #wheel { width: min(38vw, 34vh, 170px); display: block; fill: none; stroke: #1d2230e0; stroke-width: 11; } #grip { background: #fffdf766; border-radius: 50%; } .mk { stroke: var(--danger); }
 #pedals { display: flex; gap: 8px; align-items: flex-end; } #pedals button { height: 84px; width: 66px; padding: 0; touch-action: none; background: #fffdf7dc; } #pedals [data-pedal=go] { height: 112px; } #pedals .down { background: var(--accent); color: #fff; }
 @media (pointer: coarse) {
-  #nav { bottom: calc(min(38vw, 34vh, 170px) + 174px); right: auto; left: 50%; transform: translateX(-50%); font-size: 17px; } #nav svg { width: 32px; height: 32px; }
+  #nav { bottom: calc(min(38vw, 34vh, 170px) + 163px); right: auto; left: 50%; transform: translateX(-50%); font-size: 17px; } #nav svg { width: 32px; height: 32px; }
   #dash { left: 50%; transform: translateX(-50%); } .dial { width: 96px; height: 96px; } #kmh { font-size: 27px; } .speed small { display: none; }
   [data-state=drive] #touch { display: flex; }
 }
@@ -96,7 +96,7 @@ button:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 6px var(--acce
   .tools { display: grid; grid-template-columns: auto auto; gap: 4px; flex: none; max-width: none; } .tools button { font-size: 13px; padding: 4px 8px; }
   #note { top: 40%; font-size: 16px; }
   .dial { width: 92px; height: 92px; } #kmh { font-size: 26px; } .speed small { display: none; } #gear { font-size: 13px; margin-top: 3px; } .speed { padding-top: 6px; }
-  #story { font-size: 15px; } #role { font-size: 22px; } #care-bar { width: 84px; } #nav { bottom: calc(min(38vw, 34vh, 170px) + 174px); right: auto; left: 50%; transform: translateX(-50%); font-size: 17px; } #nav svg { width: 32px; height: 32px; }
+  #story { font-size: 15px; } #role { font-size: 22px; } #care-bar { width: 84px; } #nav { bottom: calc(min(38vw, 34vh, 170px) + 163px); right: auto; left: 50%; transform: translateX(-50%); font-size: 17px; } #nav svg { width: 32px; height: 32px; }
   #dash { gap: 8px; padding: 5px 14px 5px 5px; font-size: 14px; } #dents { font-size: 15px; } .facts { min-width: 5.4em; }
 }
 @media (pointer: coarse) and (max-aspect-ratio: 1/1) { #dash { bottom: calc(min(38vw, 34vh, 170px) + 34px); } }
