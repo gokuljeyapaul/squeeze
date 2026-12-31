@@ -24,7 +24,8 @@
     "A36": "PASS",
     "A37": "PASS",
     "A38": "PASS",
-    "A39": "PASS"
+    "A39": "PASS",
+    "A40": "PASS"
   },
   "commands": {
     "red": {
@@ -96,6 +97,11 @@
       "command": "node --test tests/layout.test.mjs",
       "exit_code": 1,
       "evidence": "red-layout-wet.log"
+    },
+    "red_intro": {
+      "command": "node --test tests/intro.test.mjs (stopped after 60 s, most checks still waiting for a page that did not exist)",
+      "exit_code": 124,
+      "evidence": "red-intro.log"
     }
   },
   "limitations": [

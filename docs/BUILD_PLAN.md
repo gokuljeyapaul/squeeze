@@ -71,6 +71,7 @@ A browser driving game in which you are a different driver every day: taxi, moun
 | A37 | P0 | host | UC05 | Rain and snow lengthen stopping, gusts push tall vehicles more than low ones, and every job can still be finished on time without a dent in its hardest weather | weather.test |
 | A38 | P0 | web | UC05 | Sun, rain, snow, wind and thunder look different from the seat; rain and snow gather on the windscreen, and the wipers clear it, by themselves or by switch | sky.test |
 | A39 | P1 | web | UC05 | The weather can be chosen on the menu; wind, wipers and the pump are heard | sky.test, sound.test |
+| A40 | P1 | web | UC05 | While the game loads, a title page says what Squeeze is, shows a picture of every job and how far along loading is; the menu opens it again | intro.test |
 | A11 | P1 | host | UC03 | Valet streets: move several cars, and tow a trailer | packs.test |
 | A12 | P1 | web | UC01 | UI audit clean on every screen, phone and desktop | ui audit |
 | A13 | P1 | web | UC01 | 60 frames a second on the owner's phone with mirrors on | owner device |
@@ -92,7 +93,7 @@ Observable result: six streets, three vehicles, seat and top views, crash and re
 **Acceptance IDs:** A09 A14 A15 A16 A17 A18 A19 A20 A21
 Observable result: three night streets in a second pack, with hard-surface vehicles, a driver whose arms follow the wheel, generated buildings, flowing traffic, wet reflections, live lights, breakage, fire, motion blur and a new instrument cluster.
 ### S2 — A different driver every day
-**Acceptance IDs:** A10 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35 A36 A37 A38 A39
+**Acceptance IDs:** A10 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35 A36 A37 A38 A39 A40
 Observable result: open the page and you are today's driver, in a realistic vehicle, in a living town or on a mountain pass.
 ### S3 — Valet and trailer
 **Acceptance IDs:** A11

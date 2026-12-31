@@ -1,4 +1,4 @@
-# Suites run side by side in rounds; browser suites were rerun after the last layout fix (sound and the job drives were not affected by it).
+# Suites run side by side in rounds. The browser suites were rerun for the title page; the driving suites before them did not change and were not.
 == hosts
 ✔ committed WASM was built from the committed Blood source (1.689577ms)
 ✔ throttle moves the car straight along its heading, and brakes stop it (5.80502ms)
@@ -217,21 +217,39 @@
 ℹ skipped 0
 ℹ todo 0
 ℹ duration_ms 31437.710131
+== intro
+✔ while the game loads, the page says what Squeeze is and shows every job (13577.788855ms)
+✔ it is there before the game itself has arrived (321.965718ms)
+✔ small phone: everything on it fits, and nothing overlaps (814.269168ms)
+✔ phone: everything on it fits, and nothing overlaps (465.619414ms)
+✔ phone on its side: everything on it fits, and nothing overlaps (476.045647ms)
+✔ tablet: everything on it fits, and nothing overlaps (489.19811ms)
+✔ laptop: everything on it fits, and nothing overlaps (450.033247ms)
+✔ desktop: everything on it fits, and nothing overlaps (489.142252ms)
+✔ the menu opens it again, and Escape or Close goes back (13300.458993ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31023.255377
 == e2e
 ▶ the game in Chromium
-  ✔ the menu says who you are today, lists every job and street, and Drive starts (24931.559459ms)
-  ✔ arrow keys drive the car (29758.740835ms)
-  ✔ on a tight spot a crash counts a dent, and one key puts you back at the start (30977.401342ms)
-  ✔ parking properly wins, awards marks, survives a reload, and leads to the next street (44319.43126ms)
-  ✔ all three mirrors show a picture that changes as the car moves, and V steps through the views (28552.486417ms)
-  ✔ on a phone the touch wheel and pedals drive, and nothing spills off the screen (25268.290545ms)
-  ✔ a shift is played from first stop to pay day, and a crash puts you back on the road (30647.528104ms)
-  ✔ the car transporter empties at three showrooms, and the lesson is taught, scored and remembered (47218.900718ms)
-  ✔ a phone on the dashboard runs live navigation, and tapping it opens the map (12792.076503ms)
-  ✔ the sat-nav shows the way on a map, and takes you anywhere you tap (14312.235148ms)
-  ✔ bad driving is called out at once, costs points and pay, and an empty licence ends the shift (12597.21599ms)
-  ✔ a missing pack gives a plain error screen instead of a blank page (594.487871ms)
-✔ the game in Chromium (154815.138243ms)
+  ✔ the menu says who you are today, lists every job and street, and Drive starts (30207.40697ms)
+  ✔ arrow keys drive the car (34219.328683ms)
+  ✔ on a tight spot a crash counts a dent, and one key puts you back at the start (39097.422839ms)
+  ✔ parking properly wins, awards marks, survives a reload, and leads to the next street (79735.103381ms)
+  ✔ all three mirrors show a picture that changes as the car moves, and V steps through the views (50524.261723ms)
+  ✔ on a phone the touch wheel and pedals drive, and nothing spills off the screen (42701.49833ms)
+  ✔ a shift is played from first stop to pay day, and a crash puts you back on the road (62438.286535ms)
+  ✔ the car transporter empties at three showrooms, and the lesson is taught, scored and remembered (80391.246963ms)
+  ✔ a phone on the dashboard runs live navigation, and tapping it opens the map (23162.236348ms)
+  ✔ the sat-nav shows the way on a map, and takes you anywhere you tap (20893.990337ms)
+  ✔ bad driving is called out at once, costs points and pay, and an empty licence ends the shift (16327.477329ms)
+  ✔ a missing pack gives a plain error screen instead of a blank page (495.779574ms)
+✔ the game in Chromium (242652.579565ms)
 ℹ tests 12
 ℹ suites 1
 ℹ pass 12
@@ -239,25 +257,25 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 155290.285884
+ℹ duration_ms 243163.579191
 == effects
 ▶ effects in Chromium
-  ✔ every street draws in every view without a WebGL or shader error (84649.670265ms)
-  ✔ taxi: real models, no shader errors, and three different views (58651.775374ms)
-  ✔ lorry: real models, no shader errors, and three different views (30131.580074ms)
-  ✔ commuter: real models, no shader errors, and three different views (41745.997212ms)
-  ✔ courier: real models, no shader errors, and three different views (62656.138615ms)
-  ✔ bus: real models, no shader errors, and three different views (68478.986028ms)
-  ✔ ambulance: real models, no shader errors, and three different views (51167.171562ms)
-  ✔ haul: real models, no shader errors, and three different views (29046.797617ms)
-  ✔ transporter: real models, no shader errors, and three different views (35439.156279ms)
-  ✔ the hands stay on the wheel through the whole steering range (23435.35817ms)
-  ✔ a hard crash breaks the scenery, bends the car and starts a fire; a retry keeps only the dents (35421.191179ms)
-  ✔ wet roads mirror the street, and puddles sit where the physics has water (46163.664947ms)
-  ✔ at night the headlights, street lamps and fires light the road (33973.260522ms)
-  ✔ motion blur smears the street but not a parked view, and is off for reduced motion (55821.831922ms)
-  ✔ traffic flows without overlapping and the radar follows it (15210.905898ms)
-✔ effects in Chromium (349343.888857ms)
+  ✔ every street draws in every view without a WebGL or shader error (113315.315273ms)
+  ✔ taxi: real models, no shader errors, and three different views (75037.051392ms)
+  ✔ lorry: real models, no shader errors, and three different views (47745.134323ms)
+  ✔ commuter: real models, no shader errors, and three different views (62476.710179ms)
+  ✔ courier: real models, no shader errors, and three different views (101923.36363ms)
+  ✔ bus: real models, no shader errors, and three different views (88299.366853ms)
+  ✔ ambulance: real models, no shader errors, and three different views (64122.633174ms)
+  ✔ haul: real models, no shader errors, and three different views (37367.213278ms)
+  ✔ transporter: real models, no shader errors, and three different views (41502.257406ms)
+  ✔ the hands stay on the wheel through the whole steering range (26629.345119ms)
+  ✔ a hard crash breaks the scenery, bends the car and starts a fire; a retry keeps only the dents (36681.540729ms)
+  ✔ wet roads mirror the street, and puddles sit where the physics has water (53300.429272ms)
+  ✔ at night the headlights, street lamps and fires light the road (36278.38192ms)
+  ✔ motion blur smears the street but not a parked view, and is off for reduced motion (64932.382417ms)
+  ✔ traffic flows without overlapping and the radar follows it (17611.018973ms)
+✔ effects in Chromium (448565.702332ms)
 ℹ tests 15
 ℹ suites 1
 ℹ pass 15
@@ -265,14 +283,14 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 349836.143475
+ℹ duration_ms 449099.118249
 == sky
-✔ you can choose the weather on the menu, and the shift starts in it (294.371262ms)
-✔ snow lies on the ground and not on a sunny day, and keeps falling (7583.445326ms)
-✔ rain gathers on the windscreen, and the wipers sweep it off (14085.109736ms)
-✔ the wipers start by themselves in the wet, and have their own switch (353.563906ms)
-✔ trees bend in the wind (3390.3122ms)
-✔ none of the weather breaks a shader (10070.129645ms)
+✔ you can choose the weather on the menu, and the shift starts in it (418.036122ms)
+✔ snow lies on the ground and not on a sunny day, and keeps falling (10170.751173ms)
+✔ rain gathers on the windscreen, and the wipers sweep it off (15932.906712ms)
+✔ the wipers start by themselves in the wet, and have their own switch (331.460748ms)
+✔ trees bend in the wind (3976.981932ms)
+✔ none of the weather breaks a shader (11891.01899ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -280,26 +298,26 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 49752.628134
+ℹ duration_ms 59023.787716
 == layout
 ▶ one page, turned and resized through every screen size, keeps everything visible and apart
-  ✔ small phone 360x640, clear (241.008752ms)
-  ✔ phone 390x844, clear (213.667109ms)
-  ✔ phone on its side 844x390, clear (196.84526ms)
-  ✔ small phone on its side 667x375, clear (192.230174ms)
-  ✔ tablet 820x1180, clear (197.376582ms)
-  ✔ tablet on its side 1180x820, clear (190.829129ms)
-  ✔ laptop 1280x720, clear (201.934018ms)
-  ✔ desktop 1920x1080, clear (189.466793ms)
-  ✔ small phone 360x640, rain (218.935904ms)
-  ✔ phone 390x844, rain (232.500379ms)
-  ✔ phone on its side 844x390, rain (226.129597ms)
-  ✔ small phone on its side 667x375, rain (211.215444ms)
-  ✔ tablet 820x1180, rain (197.281305ms)
-  ✔ tablet on its side 1180x820, rain (200.624982ms)
-  ✔ laptop 1280x720, rain (190.090054ms)
-  ✔ desktop 1920x1080, rain (202.643886ms)
-✔ one page, turned and resized through every screen size, keeps everything visible and apart (22954.868366ms)
+  ✔ small phone 360x640, clear (329.424242ms)
+  ✔ phone 390x844, clear (246.714387ms)
+  ✔ phone on its side 844x390, clear (214.976021ms)
+  ✔ small phone on its side 667x375, clear (209.600657ms)
+  ✔ tablet 820x1180, clear (208.652108ms)
+  ✔ tablet on its side 1180x820, clear (210.788698ms)
+  ✔ laptop 1280x720, clear (322.559604ms)
+  ✔ desktop 1920x1080, clear (229.06924ms)
+  ✔ small phone 360x640, rain (218.532333ms)
+  ✔ phone 390x844, rain (204.962935ms)
+  ✔ phone on its side 844x390, rain (211.707456ms)
+  ✔ small phone on its side 667x375, rain (210.986082ms)
+  ✔ tablet 820x1180, rain (192.687469ms)
+  ✔ tablet on its side 1180x820, rain (197.058435ms)
+  ✔ laptop 1280x720, rain (224.373149ms)
+  ✔ desktop 1920x1080, rain (204.453514ms)
+✔ one page, turned and resized through every screen size, keeps everything visible and apart (27741.3844ms)
 ℹ tests 17
 ℹ suites 0
 ℹ pass 17
@@ -307,16 +325,16 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 23348.88745
+ℹ duration_ms 28255.350351
 == phone
-✔ taxi: the phone can be read on every screen (12147.664307ms)
-✔ lorry: the phone can be read on every screen (3799.974712ms)
-✔ commuter: the phone can be read on every screen (5114.818786ms)
-✔ courier: the phone can be read on every screen (3429.659566ms)
-✔ bus: the phone can be read on every screen (2173.148485ms)
-✔ ambulance: the phone can be read on every screen (3840.627479ms)
-✔ haul: the phone can be read on every screen (3467.837899ms)
-✔ transporter: the phone can be read on every screen (5414.798994ms)
+✔ taxi: the phone can be read on every screen (15367.886705ms)
+✔ lorry: the phone can be read on every screen (5697.222249ms)
+✔ commuter: the phone can be read on every screen (7829.21506ms)
+✔ courier: the phone can be read on every screen (4059.930568ms)
+✔ bus: the phone can be read on every screen (2915.673963ms)
+✔ ambulance: the phone can be read on every screen (4885.524836ms)
+✔ haul: the phone can be read on every screen (3944.140785ms)
+✔ transporter: the phone can be read on every screen (8495.772273ms)
 ℹ tests 8
 ℹ suites 0
 ℹ pass 8
@@ -324,15 +342,15 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 49976.845181
+ℹ duration_ms 65378.513802
 == sound
-✔ every vehicle is heard idling and pulling away, louder under load, and never distorts (884.955042ms)
-✔ the engine climbs through its gears, and a bus growls lower than a hatchback (11.969702ms)
-✔ rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound (662.494121ms)
-✔ the wind can be heard from the seat (319.525116ms)
-✔ every single sound is loud enough to hear and does not distort (1261.830432ms)
-✔ mute is silent, and so is a car nobody is driving (127.884626ms)
-✔ in the game the sound follows the job, the weather and the next turn, and the horn works (32047.912427ms)
+✔ every vehicle is heard idling and pulling away, louder under load, and never distorts (1187.463062ms)
+✔ the engine climbs through its gears, and a bus growls lower than a hatchback (23.189952ms)
+✔ rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound (783.952633ms)
+✔ the wind can be heard from the seat (314.650284ms)
+✔ every single sound is loud enough to hear and does not distort (1582.711035ms)
+✔ mute is silent, and so is a car nobody is driving (166.915306ms)
+✔ in the game the sound follows the job, the weather and the next turn, and the horn works (36480.415866ms)
 ℹ tests 7
 ℹ suites 0
 ℹ pass 7
@@ -340,4 +358,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 35893.156834
+ℹ duration_ms 41496.491451

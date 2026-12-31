@@ -8,6 +8,7 @@ import { Input } from './input.js';
 import { Audio, ENGINE_OF } from './audio.js';
 import { Hud } from './hud.js';
 import { SatNav, ARROWS } from './satnav.js';
+import { progress, reading, about } from './intro.js';
 import { COPY } from './copy.js';
 
 const ASK = new URLSearchParams(location.search), TEST = ASK.has('test'), $ = id => document.getElementById(id), DT = 1 / 120;
@@ -29,7 +30,7 @@ function licence() { const n = shift?.points ?? 0; text('dents', shift ? COPY.li
 // Bring up a street or a shift. The old one stays on screen until the new one is ready.
 async function open(l, b, name, brief) {
   const turn = ++waiting; document.body.classList.add('busy'); text('play', COPY.loadingShift);
-  const ok = await view.load(l, b, k => { if (turn === waiting) text('loading', `${COPY.loadingShift} ${Math.round(k * 100)}%`); }); if (!ok || turn !== waiting) return false;
+  const ok = await view.load(l, b, k => { if (turn === waiting) progress(0.1 + k * 0.9, `${COPY.loadingShift} ${Math.round(k * 100)}%`); }); if (!ok || turn !== waiting) return false;
   level = l; built = b; sim?.free(); sim = new Sim(core, b.vehicle, b); dents = 0; text('street', name); text('brief', brief); document.body.dataset.kind = shift ? 'shift' : 'street'; document.body.classList.remove('busy'); text('play', COPY.play); restart(); return true;
 }
 function load(i) { index = i; shift = plan = null; view.weather = null; const l = levels[i]; return open(l, buildLevel(l), l.name, l.brief); }
@@ -239,7 +240,6 @@ function frame(now) {
 }
 
 async function boot() {
-  text('loading', COPY.loading);
   const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.json(); };
   [core, levels] = await Promise.all([loadCore(), get('packs/index.json').then(i => Promise.all(i.packs.map(p => get('packs/' + p)))).then(ps => ps.flatMap(p => p.levels.map(l => ({ ...l, pack: p.name, key: `${p.id}/${l.id}` }))))]);
   await Promise.race([document.fonts?.load('800 40px Overpass'), new Promise(r => setTimeout(r, 1200))]).catch(() => {});
@@ -254,6 +254,7 @@ async function boot() {
   $('sound').onclick = () => { save.muted = !save.muted; store(); labels(); $('sound').blur(); };
   addEventListener('keydown', e => {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (reading()) { if (e.code === 'Escape') about(false); return; }
     if (e.code === 'KeyM' || e.code === 'Escape' && state === 'map') return state === 'map' ? closeMap() : openMap();
     if (state === 'map') return;
     if (e.code === 'KeyV' && state !== 'menu') toggleView();

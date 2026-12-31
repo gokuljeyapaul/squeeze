@@ -1,0 +1,4 @@
+✖ while the game loads, the page says what Squeeze is and shows every job (588.671274ms)
+✖ it is there before the game itself has arrived (5054.087471ms)
+✖ small phone: everything on it fits, and nothing overlaps (30051.826168ms)
+exit code 124

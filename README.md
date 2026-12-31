@@ -2,7 +2,7 @@
 
 You’ll fit. Probably. A browser driving game where you are a different driver every day, for phone, tablet and desktop.
 
-![A school bus at sunset](docs/evidence/S2/bus-sunset.jpg)
+![The title page, with a picture of every job](docs/evidence/S2/title-page.jpg)
 
 | Job | The day |
 |---|---|
