@@ -37,5 +37,8 @@ Models were cut down, split into parts and compressed for the game; colours were
 | Hydrant | [Fire Hydrant](https://sketchfab.com/3d-models/d012d05e8bca49928a2944e043d93fb7) | TraianDumbrava | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Bench | [Park Bench](https://sketchfab.com/3d-models/2ee2bc87756d4bf0932d83ab860ddb8f) | RBG_illustrations | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Driver's arms, recoloured | [First Person arms](https://sketchfab.com/3d-models/e3c42c05b22944e5839deb8e003f0987) | DJMaesen | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Digger, maker’s name painted out | [JCB Backhoe Loader 3CX Tractor](https://sketchfab.com/3d-models/5b2d02e1c1c14deba0f9c8d75fff54b6) | Kyle Burton | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Road roller, model name painted out | [Road Roller](https://sketchfab.com/3d-models/02c2ffa7c88f40fca1718e568adebda6) | Lassi Kaukonen | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Bulldozer | [D8 Tractor](https://sketchfab.com/3d-models/b26ce56081304c1988ec7490e439d882) | artfletch | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 Surfaces: [Poly Haven](https://polyhaven.com), CC0. Code: three.js and meshoptimizer, MIT.

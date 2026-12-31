@@ -10,8 +10,12 @@ export const LIST = { // id: [file, nose axis, length m, triangle budget, textur
   sedan: ['000b76f2b0', '-z', 4.79, 28000, 1024, 1], taxi: ['d4c035d585', '-z', 5.38, 60000, 768, 1], hatch: ['92766c632e', '+z', 4.02, 9000, 1024, 1], modern: ['1f216b6075', '-x', 4.2, 9000, 512, 1],
   classic: ['19c74156ac', '-z', 3.75, 10000, 1024, 1], ambulance: ['fcc1aed562', '-z', 6.6, 22000, 1024, 1], pickup: ['d5d938791b', '+z', 3.4, 14000, 1024, 1], lorry: ['2819f02722', '+x', 16.2, 9000, 1024, 1],
   cab: ['d4c035d585', '-z', 5.38, 26000, 768, 0], bus: ['1533810cfb', '+x', 10.8, 9100, 2048, 1],
+  // Machines that ride on the low loader.
+  digger: ['5b2d02e1c1', '-z', 5.9, 12000, 1024, 0], roller: ['02c2ffa7c8', '-z', 5.6, 9000, 1024, 0], dozer: ['b26ce56081', '+x', 5.2, 9000, 1024, 0],
   trike: ['c6dbd5f262', '+x', 3.1, 12000, 512, 0], safari: ['08c8a89f53', '+z', 4.6, 16000, 512, 1], moto: ['f623ab4092', '-x', 2.3, 9000, 512, 0], cow: ['99d333e3b4', '+z', 2.35, 4000, 1024, 0],
 };
+// Makers' names to paint out, in thousandths of the picture: [left, top, right, bottom, paint or null to smear].
+const HIDE = { bus: [[86, 916, 184, 942, [18, 18, 20]], [282, 802, 328, 814, null], [86, 676, 123, 690, null], [285, 688, 321, 702, null], [542, 518, 888, 563, [232, 232, 240]], [778, 104, 994, 138, [232, 232, 240]], [335, 900, 396, 960, [0, 0, 0]]], digger: [[728, 220, 775, 282], [832, 232, 862, 282], [736, 380, 782, 435], [382, 594, 436, 628], [578, 622, 622, 668], [14, 215, 38, 246]].map(r => [...r, [206, 140, 18]]), roller: [[285, 285, 345, 405, null], [420, 25, 545, 75, null], [735, 505, 800, 585, null], [850, 510, 915, 580, null]] };
 // Steering wheels: triangle counts and place of the shells that turn, [rough centre x, y, z].
 const STEER = { taxi: [2476, 60], hatch: [240, 192] };
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder }); await MeshoptSimplifier.ready; await MeshoptEncoder.ready;
@@ -19,6 +23,13 @@ const turn = { '-z': (x, z) => [x, z], '+z': (x, z) => [-x, -z], '-x': (x, z) =>
 for (const id of process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(LIST)) {
   const light = id.endsWith('_lo'), [file, nose, length, full, top, wheels] = LIST[id.replace('_lo', '')], budget = light ? { taxi_lo: 11000, sedan_lo: 6500, ambulance_lo: 7000, safari_lo: 7000, pickup_lo: 6000, classic_lo: 6000 }[id] : full, tex = light ? 512 : top, doc = await io.read(SRC + file + '.glb');
   await doc.transform(metalRough(), dequantize(), flatten());
+  if (HIDE[id] || id === 'dozer') for (const m of doc.getRoot().listMaterials()) {
+    m.setAlphaMode('OPAQUE').setEmissiveTexture(null).setEmissiveFactor([0, 0, 0]).setBaseColorFactor([1, 1, 1, 1]); for (const e of m.listExtensions()) m.setExtension(e.extensionName, null); if (id === 'dozer') m.setRoughnessFactor(0.85).setMetallicFactor(0);
+    const t = m.getBaseColorTexture(); if (!t || !HIDE[id]) continue; const { data, info } = await sharp(t.getImage()).removeAlpha().raw().toBuffer({ resolveWithObject: true }), W = info.width, H = info.height;
+    const soft = await sharp(data, { raw: { width: W, height: H, channels: 3 } }).blur(W / 60).raw().toBuffer();
+    for (const [l, u, r, d, paint] of HIDE[id]) for (let y = Math.floor(u * H / 1000); y < d * H / 1000; y++) for (let x = Math.floor(l * W / 1000); x < r * W / 1000; x++) { const i = (y * W + x) * 3, c = data.subarray(i, i + 3); if (!paint) c.set(soft.subarray(i, i + 3)); else if (Math.max(...c) - Math.min(...c) < 90) c.set(paint); }
+    t.setImage(await sharp(data, { raw: { width: W, height: H, channels: 3 } }).png().toBuffer()).setMimeType('image/png');
+  }
   // Bake everything to plain triangles in one space.
   const parts = []; let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
   for (const node of doc.getRoot().listNodes()) { const mesh = node.getMesh(); if (!mesh) continue; const M = node.getWorldMatrix(), flip = (M[0] * (M[5] * M[10] - M[6] * M[9]) - M[4] * (M[1] * M[10] - M[2] * M[9]) + M[8] * (M[1] * M[6] - M[2] * M[5])) < 0;

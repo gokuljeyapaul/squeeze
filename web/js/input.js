@@ -23,7 +23,7 @@ export class Input {
     canvas.addEventListener('pointermove', e => { if (!from) return; this.drag.yaw = (from[0] - e.clientX) / 220; this.drag.pitch = (from[1] - e.clientY) / 400; });
     for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { from = null; this.drag = { yaw: 0, pitch: 0, on: false }; });
   }
-  clear() { this.held.clear(); this.steer = 0; this.throttle = 0; this.latch = null; this.gripping = false; }
+  clear() { this.held.clear(); this.steer = 0; this.throttle = 0; this.press = 0; this.latch = null; this.gripping = false; }
   read(v, dt) {
     const h = this.held, side = (h.has('left') ? 1 : 0) - (h.has('right') ? 1 : 0), go = (h.has('go') ? 1 : 0) - (h.has('back') ? 1 : 0);
     if (side) this.steer = Math.max(-1, Math.min(1, this.steer + side * dt * (side * this.steer < 0 ? 2.6 : 1.5)));
@@ -36,6 +36,8 @@ export class Input {
       else if (this.latch === go && (this.pause -= dt) > 0) brake = 1;
       else { this.latch = null; want = go; }
     } else this.latch = null;
+    // A foot, not a switch: the longer you hold the brake, the harder it bites.
+    this.press = brake ? Math.min(1, Math.max(0.35, this.press ?? 0) + dt * 1.15) : 0; if (Math.abs(v) > 0.3) brake *= this.press;
     this.throttle += Math.max(-dt * 6, Math.min(dt * 1.7, want - this.throttle));
     if (want <= 0) this.throttle = want < 0 ? Math.max(-1, Math.min(0, this.throttle) - 0) : 0;
     if (want < 0) this.reverse = Math.min(1, (this.reverse ?? 0) + dt * 1.7); else this.reverse = 0;

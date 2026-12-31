@@ -16,8 +16,8 @@ export function run(plan, pace, limit = 900) {
 }
 
 if (!only) {
-  test('there are at least six different jobs, each with its own vehicle', () => {
-    const ids = Object.keys(JOBS); assert.ok(ids.length >= 6, `found ${ids.length} jobs`);
+  test('there are at least eight different jobs, each with its own vehicle', () => {
+    const ids = Object.keys(JOBS); assert.ok(ids.length >= 8, `found ${ids.length} jobs`);
     assert.equal(new Set(ids.map(j => JOBS[j].vehicle)).size, ids.length); for (const j of ids) assert.ok(VEHICLES[JOBS[j].vehicle], j);
   });
   test('every day is a different driver, and the same day is the same for everyone', () => {

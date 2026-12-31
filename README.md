@@ -12,12 +12,18 @@ You’ll fit. Probably. A browser driving game where you are a different driver 
 | Courier | five parcels, one small truck |
 | School bus driver | three stops, then school, and nobody falls over |
 | Ambulance driver | get there fast, come back gently |
+| Long-haul driver | eighteen metres of low loader with a digger, bulldozer, road roller, bus or another lorry chained on |
+| Car transporter driver | new cars from the port to three showrooms up the mountain, two decks, not a scratch |
+
+![New cars leaving the port](docs/evidence/S2/port.jpg)
 
 Every day picks a job, a place, the weather and some trouble. You can also pick any job yourself, or one of nine tight streets. A crash costs 12 seconds, then you drive on.
 
+Every job also teaches one real habit, such as braking before a bend or keeping two seconds back. You are told how before you set off, reminded as it comes up, and scored on what you did.
+
 You start each shift with 12 points on your licence. Speeding, the wrong side of the road, the pavement, swerving and hitting things all cost points and pay. Lose all 12 and you are pulled over, unpaid.
 
-**Play online:** <https://gokuljeyapaul.github.io/squeeze/>, once GitHub Pages is switched on for this repository.
+**Play online:** <https://gokuljeyapaul.github.io/squeeze/>.
 
 **Play locally:** `node scripts/serve.mjs`, then open the printed address. There is no build step.
 
@@ -26,6 +32,7 @@ You start each shift with 12 points on your licence. Speeding, the wrong side of
 | Arrows or WASD | steer, go, brake then reverse |
 | Space | brake |
 | V | seat view, chase view, top view |
+| H, or tap the wheel | horn |
 | M, or click the phone | open the map and choose where to go |
 | Q, E, or drag | look around |
 | L | headlights |

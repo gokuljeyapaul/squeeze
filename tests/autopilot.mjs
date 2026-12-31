@@ -10,7 +10,7 @@ export class Autopilot {
     if (this.route !== route) { this.route = route; this.at = null; }
     const p = project(route, s[X], s[Z], this.at, 14); this.at = p.d; const speed = s[V];
     // Aim at a point on the route ahead. Long vehicles aim wider so the back wheels clear the corner.
-    const long = v.wheelbase > 3.2, look = 2.6 + v.wheelbase * 0.75 + speed * 0.42, wide = d => { const q = along(route, d); if (!this.shift.job.siren || d < 12 || d > route.length - 24) return q; const o = this.shift.world.map === 'pass' ? 2 : 1.75; return { ...q, x: q.x - Math.cos(q.h) * o, z: q.z + Math.sin(q.h) * o }; }, t = wide(p.d + look), dx = t.x - s[X], dz = t.z - s[Z], sh = Math.sin(s[H]), ch = Math.cos(s[H]), side = -(dx * ch - dz * sh), ahead = -(dx * sh + dz * ch), l2 = side * side + ahead * ahead;
+    const long = v.wheelbase > 3.2, look = 2.6 + v.wheelbase * 0.75 + speed * 0.42, wide = d => { const q = along(route, d); if (v.tow?.deck) { const a = along(route, d - 7), b = along(route, d + 7), bend = Math.atan2(Math.sin(b.h - a.h), Math.cos(b.h - a.h)) / 14, o = Math.max(-1.1, Math.min(1.1, bend * 17)); return { ...q, x: q.x + Math.cos(q.h) * o, z: q.z - Math.sin(q.h) * o }; } if (!this.shift.job.siren || d < 12 || d > route.length - 24) return q; const o = this.shift.world.map === 'pass' ? 2 : 1.75; return { ...q, x: q.x - Math.cos(q.h) * o, z: q.z + Math.sin(q.h) * o }; }, t = wide(p.d + look), dx = t.x - s[X], dz = t.z - s[Z], sh = Math.sin(s[H]), ch = Math.cos(s[H]), side = -(dx * ch - dz * sh), ahead = -(dx * sh + dz * ch), l2 = side * side + ahead * ahead;
     let steer = Math.atan(2 * v.wheelbase * side / l2) / (v.lock * RAD);
     // Speed: the bends, the stop line, and whatever is in front.
     const left = Math.hypot(stop.x - s[X], stop.z - s[Z]), mid = (v.front - v.rear) / 2, rest = project(route, stop.x, stop.z, route.length, 20).d - p.d - mid;
@@ -29,7 +29,7 @@ export class Autopilot {
     if (near.length && speed > 0.05) for (let d = 0.6; d < 2 + speed * 1.7 && swing === 60; d += 0.6) { x -= Math.sin(h) * 0.6; z -= Math.cos(h) * 0.6; h += bend * 0.6; for (const i of near) { const o = i * 6, m = (i - sim.nObs + sim.nMover) * MOVER, ahead = sim.movers[m + 12] * d / Math.max(speed, 1), ox = obs[o] - Math.sin(obs[o + 4]) * ahead, oz = obs[o + 1] - Math.cos(obs[o + 4]) * ahead; if (touch(x - Math.sin(h) * mid, z - Math.cos(h) * mid, v.halfW + 0.12, (v.front + v.rear) / 2 + 0.15, h, ox, oz, obs[o + 2], obs[o + 3], obs[o + 4])) { swing = d; break; } } }
     if (swing < 60) want = Math.min(want, Math.max(0, (swing - 1.2) * 0.5));
     const climb = 9.81 * s[SLOPE] / v.accel, err = want - speed; let th = 0, br = 0;
-    if (want < 0.05 && speed < 0.4) br = 1; else if (err > -0.15) th = Math.min(1, Math.max(0, err * 0.7 + climb + 0.12)); else br = Math.min(1, -err * 0.28);
+    if (want < 0.05 && speed < 0.4) br = 1; else if (err > -0.15) th = Math.min(1, Math.max(0, err * 0.7 + climb + 0.12)); else br = Math.min(1, -err * 0.28 + Math.max(0, -9.81 * s[SLOPE] / v.brake));
     // Nudged something? Do what anyone does: back off a little and go again.
 this.stuck = Math.abs(speed) < 0.06 && !this.back ? (this.stuck ?? 0) + (th > 0.2 ? 4 : 1) : 0; if (this.stuck > 640) { this.back = 190; this.stuck = 0; } if (this.back > 0) { this.back--; return [Math.max(-1, Math.min(1, -steer)), sim.gap(1) > 0.4 ? -0.6 : 0, 0]; }
     if (speed < -0.02) { th = Math.max(th, 0.5); }

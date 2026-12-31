@@ -30,7 +30,7 @@ test('every street draws in every view without a WebGL or shader error', async (
   assert.deepEqual(p.errors, []); await p.close();
 });
 
-for (const [job, seeds] of Object.entries({ taxi: [1, 4], lorry: [1, 2], commuter: [1, 2], courier: [1, 3], bus: [2, 3], ambulance: [1, 4] })) test(`${job}: real models, no shader errors, and three different views`, async () => {
+for (const [job, seeds] of Object.entries({ taxi: [1, 4], lorry: [1, 2], commuter: [1, 2], courier: [1, 3], bus: [2, 3], ambulance: [1, 4], haul: [1, 5], transporter: [2, 3] })) test(`${job}: real models, no shader errors, and three different views`, async () => {
   const p = await open(null, {}, `?test&job=${job}&shift=${seeds[0]}`);
   for (const n of seeds) {
     const r = await p.evaluate(async ([job, n]) => { const v = game.view; if (game.plan.seed !== n) await game.take(job, n); v.top = v.chase = false; game.drive(); const seat = shot(); v.chase = true; v.snap = true; const chase = shot(); v.chase = false; v.top = true; const top = shot(); v.top = false; let tris = 0; v.shell.traverse(o => { if (o.isMesh) tris += o.geometry.index.count / 3; }); return { a: apart(seat, chase), b: apart(chase, top), tris, cars: v.fleet.group.children.length }; }, [job, n]);

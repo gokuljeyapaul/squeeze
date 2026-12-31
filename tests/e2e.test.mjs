@@ -31,7 +31,8 @@ describe('the game in Chromium', { concurrency: 2 }, () => {
 test('the menu says who you are today, lists every job and street, and Drive starts', async () => {
   const p = await open();
   assert.equal(await p.textContent('#when'), 'Today'); assert.match(await p.textContent('#role'), /driver|commuter|Courier/i); assert.ok((await p.textContent('#story')).length > 20);
-  assert.equal(await p.locator('.level').count(), 6 + pack.levels.length + 3);
+  assert.equal(await p.locator('.level').count(), 8 + pack.levels.length + 3);
+  assert.ok((await p.textContent('#lesson')).length > 30, 'today’s lesson');
   await p.screenshot({ path: shots + 'menu.png' });
   await p.click('#play'); assert.equal(await state(p), 'drive');
   assert.deepEqual(p.errors, []); await p.close();
@@ -74,7 +75,7 @@ test('parking properly wins, awards marks, survives a reload, and leads to the n
   await p.waitForTimeout(600); await p.screenshot({ path: shots + 'parked.png' });
   await p.click('#primary'); await p.waitForFunction(() => game.state === 'drive', null, { timeout: 60000 }); assert.equal(await p.textContent('#street'), pack.levels[i + 1].name);
   await p.reload(); await p.waitForFunction(() => window.game?.state === 'menu', null, { timeout: 60000 });
-  assert.ok(await p.locator('.level').nth(6 + i).locator('i.got').count() > 0);
+  assert.ok(await p.locator('.level').nth(8 + i).locator('i.got').count() > 0);
   assert.deepEqual(p.errors, []); await p.close();
 });
 
@@ -125,6 +126,19 @@ test('a shift is played from first stop to pay day, and a crash puts you back on
   });
   assert.ok(Math.hypot(back.at[0] - r.at[0], back.at[1] - r.at[1]) < 40, 'back near the crash, not at the start'); assert.ok(back.clock >= r.clock + 11);
   assert.equal(back.state, 'won', JSON.stringify(back)); assert.equal(back.title, 'Shift done.'); assert.equal(back.marks.length, 3); assert.deepEqual(back.marks[2], ['Clean licence', 'missed']);
+  assert.deepEqual(p.errors, []); await p.close();
+});
+
+test('the car transporter empties at three showrooms, and the lesson is taught, scored and remembered', async () => {
+  const p = await open('?test&job=transporter&shift=2'); assert.match(await p.textContent('#lesson'), /Look, then pull out/); assert.match(await p.textContent('#facts'), /Five new cars/);
+  await p.route('**/tests/autopilot.mjs', r => r.fulfill({ contentType: 'text/javascript', body: readFileSync(new URL('./autopilot.mjs', import.meta.url), 'utf8').replaceAll('../web/js/', '/js/') }));
+  const r = await p.evaluate(async () => {
+    const { Autopilot } = await import('/tests/autopilot.mjs'), text = q => document.querySelector(q).textContent, a = new Autopilot(game.shift), aboard = [game.view.trailer.userData.aboard()], said = new Set(); game.drive();
+    game.pilot(s => { if (Math.abs(s.s[3]) < 0.1) game.shift.lesson.glance(1); return a.drive(s); });
+    for (let i = 0; i < 640 && game.state === 'drive'; i++) { game.frame(60); said.add(text('#note')); const n = game.view.trailer.userData.aboard(); if (n !== aboard.at(-1)) aboard.push(n); }
+    return { aboard, said: [...said], state: game.state, taught: text('#taught'), saved: JSON.parse(localStorage.getItem('squeeze')).learned };
+  });
+  assert.equal(r.state, 'won'); assert.deepEqual(r.aboard, [5, 4, 2]); assert.ok(r.said.some(t => /^Lesson: look left/.test(t)), r.said.join(' | ')); assert.match(r.taught, /^Lesson learned\. Look, then pull out: 3 of 3/); assert.equal(r.saved.transporter, true);
   assert.deepEqual(p.errors, []); await p.close();
 });
 

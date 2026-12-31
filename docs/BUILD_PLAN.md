@@ -55,13 +55,18 @@ A browser driving game in which you are a different driver every day: taxi, moun
 | A20 | P0 | web | UC01 | Every street draws from the seat and from above with no shader or WebGL error | effects.test |
 | A21 | P0 | web | UC01 | One page adapts to phone, tablet and desktop, either way up: controls, gauges, buttons and mirrors stay on screen, apart, and at least 44 px to touch | layout.test |
 | A10 | P0 | host | UC05 | Hills: a slope holds you back going up and pushes you going down | shifts.test |
-| A22 | P0 | host | UC05 | At least six jobs, each with its own vehicle; no job on two days running; the same day is the same for everyone | shifts.test |
-| A23 | P0 | host | UC05 | Eighteen sample shifts, three per job, in town and over the pass, can be finished on time without a dent | shifts.test |
+| A22 | P0 | host | UC05 | At least eight jobs, each with its own vehicle; no job on two days running; the same day is the same for everyone | shifts.test |
+| A23 | P0 | host | UC05 | Twenty-four sample shifts, three per job, in town and over the pass, can be finished on time without a dent | shifts.test |
 | A24 | P0 | web | UC05 | In the browser a shift runs from first stop to pay, and a crash costs 12 seconds and puts you back on the road nearby | e2e.test, shifts.test |
 | A25 | P0 | web | UC05 | Every job draws its real models from the seat, from behind and from above with no shader or WebGL error | effects.test |
 | A26 | P0 | web | UC05 | Every model's author, licence and link is shown in the game | verify.sh, credits page |
 | A27 | P0 | web | UC05 | Every shift starts with 12 licence points; speeding, the wrong side, the pavement, swerving, scrapes and crashes cost points and money; at zero you are pulled over unpaid; careful driving loses none | shifts.test, e2e.test |
 | A28 | P0 | web | UC05 | The driver has modelled hands with jointed fingers that stay closed round the rim through the whole steering range | effects.test |
+| A31 | P0 | web | UC05 | The dashboard phone is in full view in every vehicle on phones and tablets, either way up: nothing in the cabin or on the display covers it, whichever way the wheel is turned | phone.test |
+| A32 | P0 | web | UC05 | Every vehicle has its own engine note with gears; speed, sliding, rain, traffic, the siren and the horn are heard; nothing distorts and mute is silent (measured from the recorded sound) | sound.test |
+| A33 | P0 | host | UC05 | Every job teaches one driving habit, said before, during and after; good driving passes it and driving with the bad habit does not | lessons.test, e2e.test |
+| A34 | P0 | host | UC05 | Long haul: a low loader carries five different heavy machines over the mountain, both ways | lessons.test, shifts.test |
+| A35 | P0 | web | UC05 | Car transporter: five new cars leave the port and come off the two decks at three showrooms | shifts.test, e2e.test |
 | A11 | P1 | host | UC03 | Valet streets: move several cars, and tow a trailer | packs.test |
 | A12 | P1 | web | UC01 | UI audit clean on every screen, phone and desktop | ui audit |
 | A13 | P1 | web | UC01 | 60 frames a second on the owner's phone with mirrors on | owner device |
@@ -83,7 +88,7 @@ Observable result: six streets, three vehicles, seat and top views, crash and re
 **Acceptance IDs:** A09 A14 A15 A16 A17 A18 A19 A20 A21
 Observable result: three night streets in a second pack, with hard-surface vehicles, a driver whose arms follow the wheel, generated buildings, flowing traffic, wet reflections, live lights, breakage, fire, motion blur and a new instrument cluster.
 ### S2 — A different driver every day
-**Acceptance IDs:** A10 A22 A23 A24 A25 A26 A27 A28 A29 A30
+**Acceptance IDs:** A10 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35
 Observable result: open the page and you are today's driver, in a realistic vehicle, in a living town or on a mountain pass.
 ### S3 — Valet and trailer
 **Acceptance IDs:** A11

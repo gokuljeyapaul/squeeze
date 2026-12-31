@@ -1,9 +1,9 @@
+ℹ taxi 2: town, mist, none: 4/4 stops, 238 s of 325 s, care 100, top 41 km/h, climbed 0 m
+ℹ taxi 4: pass, storm, jam: 2/2 stops, 142 s of 300 s, care 99, top 49 km/h, climbed 67 m
+ℹ taxi 5: pass, storm, cows: 2/2 stops, 163 s of 300 s, care 100, top 48 km/h, climbed 67 m
 ℹ commuter 1: town, clear, cows: 1/1 stops, 87 s of 140 s, care 100, top 39 km/h, climbed 0 m
 ℹ commuter 2: town, rain, none: 1/1 stops, 104 s of 120 s, care 100, top 37 km/h, climbed 0 m
 ℹ commuter 3: town, clear, none: 1/1 stops, 112 s of 140 s, care 97, top 41 km/h, climbed 0 m
-ℹ taxi 2: town, mist, none: 4/4 stops, 238 s of 325 s, care 100, top 41 km/h, climbed 0 m
-ℹ taxi 4: pass, storm, jam: 2/2 stops, 141 s of 300 s, care 100, top 49 km/h, climbed 67 m
-ℹ taxi 5: pass, storm, cows: 2/2 stops, 163 s of 300 s, care 100, top 48 km/h, climbed 67 m
 ℹ bus 1: town, storm, none: 4/4 stops, 337 s of 495 s, care 98, top 32 km/h, climbed 0 m
 ℹ bus 2: town, night, none: 4/4 stops, 214 s of 345 s, care 97, top 32 km/h, climbed 0 m
 ℹ bus 3: town, dusk, none: 4/4 stops, 428 s of 430 s, care 98, top 32 km/h, climbed 0 m
@@ -16,6 +16,12 @@
 ℹ courier 1: town, mist, cows: 5/5 stops, 311 s of 385 s, care 95, top 40 km/h, climbed 0 m
 ℹ courier 2: town, storm, cows: 5/5 stops, 266 s of 305 s, care 99, top 41 km/h, climbed 0 m
 ℹ courier 3: town, rain, jam: 5/5 stops, 393 s of 405 s, care 100, top 38 km/h, climbed 0 m
+ℹ haul 1: pass, storm, none: 2/2 stops, 183 s of 315 s, care 100, top 38 km/h, climbed 67 m
+ℹ haul 2: pass, storm, cows: 2/2 stops, 190 s of 315 s, care 100, top 38 km/h, climbed 67 m
+ℹ haul 3: pass, dusk, none: 2/2 stops, 199 s of 315 s, care 100, top 36 km/h, climbed 67 m
+ℹ transporter 1: pass, rain, cows: 3/3 stops, 214 s of 325 s, care 100, top 36 km/h, climbed 67 m
+ℹ transporter 2: pass, clear, cows: 3/3 stops, 214 s of 325 s, care 100, top 36 km/h, climbed 67 m
+ℹ transporter 3: pass, night, none: 3/3 stops, 209 s of 325 s, care 100, top 36 km/h, climbed 67 m
   out-of-the-gate: beaten in 32 s, 12 legs, 0 direction changes, 203 positions searched
   between-two-hatchbacks: beaten in 25 s, 13 legs, 0 direction changes, 6674 positions searched
   with-an-audience: beaten in 29 s, 15 legs, 1 direction changes, 172599 positions searched
@@ -27,4 +33,3 @@
   fire-lane: beaten in 32 s, 12 legs, 0 direction changes, 2180 positions searched
 ℹ pass 10
 ℹ fail 0
-exit 0

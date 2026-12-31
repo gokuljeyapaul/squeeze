@@ -25,6 +25,8 @@ const THEMES = {
   basement: { sky: ['#34383c', '#34383c'], fog: '#34383c', near: 16, far: 46, sun: '#fff4dc', power: 0.9, dir: [2, 14, 3], fill: ['#e9efe9', '#6f6a60', 1.25], ground: '#83807a', road: '#83807a' },
 };
 
+import { haulTrailer, RIDES } from './trailer.js';
+import { drawPort } from './port.js';
 import { Phone } from './phone.js';
 export class View {
   constructor(canvas, core) {
@@ -65,7 +67,7 @@ export class View {
   }
   // Fetch the models and surfaces a street needs, then build it.
   async load(level, built, tell) {
-    const want = new Set([built.vehicle.model, 'arms']); if (built.vehicle.cab) want.add('cab');
+    const want = new Set([built.vehicle.model, 'arms']); if (built.vehicle.cab) want.add('cab'); if (built.load) want.add(RIDES[built.load][0]); if (built.port) for (const m of ['modern', 'hatch', 'sedan_lo', 'classic_lo', 'safari_lo']) want.add(m);
     built.things.forEach((t, i) => { t.model ??= { car: ['hatch', 'modern', 'sedan', 'classic'][i % 4], suv: 'safari', auto: 'auto', bike: 'bike' }[t.t]; if (t.model) { const m = MODEL_OF[t.model]; want.add(m); if (farOf(m)) want.add(farOf(m)); } if (t.t === 'cow') want.add('cow'); });
     for (const b of built.buildings ?? []) want.add('b_' + b.m); if (built.map === 'town') for (const m of ['t_birch', 't_ash', 't_beech', 's_lamp', 's_bench', 's_hydrant']) want.add(m); else if (built.map === 'pass') want.add('t_pine'); else { if (built.things.some(t => t.t === 'building')) for (const m of ['brick', 'villa', 'corner', 'loft', 'old']) want.add('b_' + m); if (built.things.some(t => t.t === 'tree')) want.add('t_ash'); if (built.things.some(t => t.t === 'lamp')) want.add('s_lamp'); }
     const run = this.run = (this.run ?? 0) + 1, art = await gather([...want], built.map === 'town' ? ['road', 'pavement', 'grass', 'stone'] : built.map === 'pass' ? ['road', 'hill', 'rock', 'stone'] : ['road', 'pavement', 'hill', 'stone'], tell); if (run !== this.run) return false;
@@ -90,7 +92,7 @@ export class View {
     this.wet.u.uWet.value = T.wet ?? 0; this.wet.u.uRain.value = T.rain ?? 0; this.wet.setPools((level.zones ?? []).filter(z => z.t === 'water'));
     if (T.rain) s.add(this.drops = rain(Math.round(1700 * T.rain))); else this.drops = null;
     this.broken.clear(); s.add(this.broken.group);
-    if (built.map === 'town') drawTown(s, built, art, this.wet, T.night); else if (built.map === 'pass') drawPass(s, built, art, this.wet); else {
+    if (built.map === 'town') drawTown(s, built, art, this.wet, T.night); else if (built.map === 'pass') { drawPass(s, built, art, this.wet); if (built.port) drawPort(s, built, art, T.night); } else {
       this.flat(0, 0, 500, 500, 0, -0.03, new THREE.MeshStandardMaterial({ ...scaled(art.surfaces.hill, 6), color: T.ground, roughness: 1 }), true);
       level.ground.forEach((p, i) => {
         const paved = p.t === 'concrete' && level.theme !== 'basement';
@@ -124,9 +126,9 @@ export class View {
     this.body = vehicleOf(art.models[v.model], v.scale ?? 1); this.shell = this.body.group; this.shell.position.z = -v.axle; this.shell.traverse(o => { o.layers.set(EXTERIOR); if (!v.cab) o.layers.enable(INTERIOR); }); this.dents = []; this.car.add(this.shell);
     if (v.color === '#c22a1e') this.shell.traverse(o => { if (/PaintClean/.test(o.material?.name)) { o.material = o.material.clone(); o.material.metalness = 0.4; o.material.roughness = 0.28; } });
     this.glow = new THREE.Mesh(new THREE.PlaneGeometry(9, 26).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: canvasTexture(128, 256, c => { const im = c.createImageData(128, 256); for (let y = 0; y < 256; y++) for (let x = 0; x < 128; x++) { const far = 1 - y / 256, w = 0.2 + far * 0.75, u = Math.abs(x / 64 - 1) / w, a = Math.max(0, 1 - u * u) ** 2 * Math.min(1, far * 9) * (1 - far) ** 1.4 * 0.62, k = (y * 128 + x) * 4; im.data[k] = 255; im.data[k + 1] = 230; im.data[k + 2] = 186; im.data[k + 3] = a * 255; } c.putImageData(im, 0, 0); }), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); this.glow.position.set(0, 0.05, -v.front - 11.5); this.car.add(this.glow);
-    this.trailer = null; if (v.tow) { const t = vehicleOf(art.models[v.model], 1, { trailer: true }); this.trailer = new THREE.Group(); this.trailer.rotation.order = 'YXZ'; t.group.position.z = -(5.04 - v.tow.axle); t.group.traverse(o => o.layers.set(EXTERIOR)); this.trailer.add(t.group); this.trailer.userData = t; s.add(this.trailer); }
+    this.trailer = null; if (v.tow) { const own = v.tow.deck, t = own ? haulTrailer(v.tow, art.models, built.load) : vehicleOf(art.models[v.model], 1, { trailer: true }); this.trailer = new THREE.Group(); this.trailer.rotation.order = 'YXZ'; if (!own) t.group.position.z = -(5.04 - v.tow.axle); t.group.traverse(o => o.layers.set(EXTERIOR)); this.trailer.add(t.group); this.trailer.userData = t; s.add(this.trailer); }
     this.cockpit = cabin(v, art.models, this.body); this.phone ??= new Phone(); this.cockpit.group.add(this.phone.group); this.phone.group.visible = !!built.map; this.spot = null; this.cockpit.group.traverse(o => o.layers.set(INTERIOR)); this.car.add(this.cockpit.group); this.panes = []; this.car.traverse(o => { if (o.userData.glass) { o.material = o.material.clone(); this.panes.push(o.material); o.userData.opacity = o.material.opacity; } });
-    const e = this.cockpit.eye, place = { centre: v.cab ? [0, v.height - 0.35, v.rear + (v.tow ? 13.2 : 0.1), 0, -0.12] : [0, e.y + 0.12, e.z - 0.1, 0, -0.035], left: [-v.halfW - 0.16, e.y - 0.1, e.z - 0.62, -0.2, -0.13], right: [v.halfW + 0.16, e.y - 0.1, e.z - 0.62, 0.2, -0.13] };
+    const e = this.cockpit.eye, place = { centre: v.cab ? [0, v.height - 0.35, v.rear + (v.tow ? v.tow.axle + v.tow.tail + 1.8 : 0.1), 0, -0.12] : [0, e.y + 0.12, e.z - 0.1, 0, -0.035], left: [-v.halfW - 0.16, e.y - 0.1, e.z - 0.62, -0.2, -0.13], right: [v.halfW + 0.16, e.y - 0.1, e.z - 0.62, 0.2, -0.13] };
     for (const m of this.mirrors) { const [x, y, z, yaw, pitch] = place[m.name]; this.car.add(m.cam); m.cam.position.set(x, y, z); m.cam.rotation.set(pitch, Math.PI + yaw, 0, 'YXZ'); }
     this.marks = []; this.topPos.set(0, 0, 0); s.traverse(o => { if (o.isLight) o.layers.enableAll(); }); this.look.yaw = this.look.pitch = 0; this.snap = this.snap2 = true; this.ignite = 0;
   }
@@ -289,7 +291,7 @@ export class View {
       c.fov = 48; c.position.set(this.topPos.x + j(), high, this.topPos.z + 1.5 + j()); c.up.set(0, 0, -1); c.lookAt(this.topPos.x, rise, this.topPos.z); c.layers.set(0); c.layers.enable(EXTERIOR);
       this.scene.fog.near = 600; this.scene.fog.far = 1200;
     } else if (this.chase) {
-      NEAR.value = 0.85 * (3.4 + (v.front + v.rear + (v.tow ? 9 : 0)) * 0.95); const l = v.front + v.rear + (v.tow ? 9 : 0), d = 3.4 + l * 0.95, k = this.snap ? 1 : 1 - Math.exp(-dt * 5), yaw = s[H] + this.look.yaw; this.swing = this.snap ? yaw : (this.swing ?? yaw) + Math.atan2(Math.sin(yaw - this.swing), Math.cos(yaw - this.swing)) * k;
+      NEAR.value = 0.85 * (3.4 + (v.front + v.rear + (v.tow ? v.tow.axle + 0.65 : 0)) * 0.95); const l = v.front + v.rear + (v.tow ? v.tow.axle + 0.65 : 0), d = 3.4 + l * 0.95, k = this.snap ? 1 : 1 - Math.exp(-dt * 5), yaw = s[H] + this.look.yaw; this.swing = this.snap ? yaw : (this.swing ?? yaw) + Math.atan2(Math.sin(yaw - this.swing), Math.cos(yaw - this.swing)) * k;
       const x = s[X] + Math.sin(this.swing) * d, z = s[Z] + Math.cos(this.swing) * d, y = Math.max(rise, high ? high(x, z) : 0) + 1.2 + v.height * 0.95 - this.look.pitch * 3; this.chaseY = this.snap ? y : (this.chaseY ?? y) + (y - (this.chaseY ?? y)) * k; c.fov = this.w > this.h ? 50 : 68; c.up.set(0, 1, 0); c.position.set(x + j(), this.chaseY + j(), z); c.lookAt(s[X] - Math.sin(s[H]) * 3.5, rise + v.height * 0.62 + s[SLOPE] * 3.5, s[Z] - Math.cos(s[H]) * 3.5); c.layers.set(0); c.layers.enable(EXTERIOR); this.scene.fog.near = this.T.near; this.scene.fog.far = this.T.far;
     } else {
       NEAR.value = 0;

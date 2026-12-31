@@ -127,7 +127,7 @@ export function routeTown(from, stop) {
 const PASS = [[90, 0, 0], [45, 38, 0.03], [80, 0, 0.055], [55, -52, 0.06], [95, 6, 0.07], [56, 172, 0.045], [60, -14, 0.07], [70, 16, 0.075], [56, -174, 0.045], [55, 18, 0.07], [75, -20, 0.075], [56, 176, 0.045], [60, 12, 0.075], [60, -16, 0.075], [56, -172, 0.045], [80, 14, 0.07], [60, -34, 0.06], [70, 30, 0.04], [90, -10, 0.01], [80, 0, 0]];
 export const WIDE = 4.7;
 
-export function pass({ seed = 1, busy = 1, cows = false, down = false } = {}) {
+export function pass({ seed = 1, busy = 1, cows = false, down = false, port = false } = {}) {
   const b = new Build(seed * 104729 + 3), mid = [], bend = []; let x = 0, z = 0, h = 0, y = 0; const DS = 2;
   for (const [len, deg, up] of PASS) { const n = Math.round(len / DS); for (let i = 0; i < n; i++) { mid.push([x, z, y]); const e = Math.abs(deg) > 90 ? 1 : 0; bend.push(e); h -= deg * RAD / n; x -= Math.sin(h) * DS; z -= Math.cos(h) * DS; const last = mid.length * DS; y += up * DS * Math.min(1, last / 60); } }
   mid.push([x, z, y]); bend.push(0);
@@ -141,21 +141,27 @@ export function pass({ seed = 1, busy = 1, cows = false, down = false } = {}) {
   let hint = null;
   const roadAt = (px, pz) => { let p = project(centre, px, pz, hint, 30); if (hint === null || p.off > 14) p = project(centre, px, pz); hint = p.d; const i = Math.min(road.length - 2, Math.floor(p.d / DS)), t = p.d / DS - i; return { ...p, y: road[i].y + (road[i + 1].y - road[i].y) * t, half: road[i].half }; };
   const cells = road.filter((_, i) => i % 3 === 0), wave = (a, c) => Math.sin(a * 0.031 + 1.7) * Math.cos(c * 0.027) + 0.5 * Math.sin(a * 0.071 + c * 0.043) + 0.3 * Math.sin(c * 0.13 - a * 0.05);
-  const ground = (px, pz) => { let s = 0, w = 0, best = Infinity; for (const q of cells) { const e = (q.x - px) ** 2 + (q.z - pz) ** 2, k = 1 / (e * e + 1); s += q.y * k; w += k; if (e < best) best = e; } const off = Math.sqrt(best), y = s / w, out = Math.max(0, off - 11); return y - (off < 9 ? 0.5 : 0) + Math.min(out / 22, 1) * wave(px, pz) * 5 + Math.min(out, 170) ** 1.25 * 0.16 * (0.55 + 0.45 * wave(px * 0.4, pz * 0.5)); };
+  const wild = (px, pz) => { let s = 0, w = 0, best = Infinity; for (const q of cells) { const e = (q.x - px) ** 2 + (q.z - pz) ** 2, k = 1 / (e * e + 1); s += q.y * k; w += k; if (e < best) best = e; } const off = Math.sqrt(best), y = s / w, out = Math.max(0, off - 11); return y - (off < 9 ? 0.5 : 0) + Math.min(out / 22, 1) * wave(px, pz) * 5 + Math.min(out, 170) ** 1.25 * 0.16 * (0.55 + 0.45 * wave(px * 0.4, pz * 0.5)); };
+
+  const lane = lanes[down ? 1 : 0], spot = (id, at) => { const p = along(lane, at); return { id, x: p.x, z: p.z, r: p.h / RAD, at }; };
+  const stops = [spot('bottom', port ? 34 : 26), spot('low', lane.length * 0.3), spot('mid', lane.length * 0.52), spot('high', lane.length * 0.76), spot('top', lane.length - 40)];
+  // Level ground for the port at the foot of the road and a showroom beside each place that takes cars.
+  const quay = 32, showrooms = port ? ['low', 'high', 'top'].map(id => { const s = stops.find(q => q.id === id), p = project(centre, s.x, s.z), q = road[Math.min(road.length - 1, Math.round(p.d / DS))], a = Math.atan2(q.nx, q.nz), best = [1, -1].flatMap(k => [15.5, 18].map(o => ({ k, x: q.x + q.nx * k * o, z: q.z + q.nz * k * o }))).map(c => ({ ...c, free: project(centre, c.x, c.z).off })).sort((a, b) => b.free - a.free)[0]; return { id, x: best.x, z: best.z, y: q.y + 0.05, r: best.k > 0 ? a : a + Math.PI }; }) : [];
+  const ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, flat = (px, pz) => px > -112 && px < 112 && pz > -62;
+  const ground = (px, pz) => { let y = wild(px, pz); if (!port) return y; const out = Math.max(Math.abs(px) - 108, -58 - pz), k = 1 - ease(out / 45); if (k > 0) y += ((pz > quay - 1 ? -9 : -0.35) - y) * k; if (pz > quay) y = Math.min(y, -9 + 6 * ease((Math.abs(px) - 260) / 200) - 0); for (const s of showrooms) { const k = 1 - ease((Math.hypot(px - s.x, pz - s.z) - 14) / 12); if (k > 0) y += (Math.min(y, s.y - 0.4) - y) * k; } return y; };
 
   // Guard rail where the ground falls away, a stone wall where it rises.
   const guard = [];
   for (let i = 0; i < road.length - 2; i += 2) for (const s of [-1, 1]) { const a = road[i], c = road[i + 2], off = q => [q.x + q.nx * s * (q.half + 0.75), q.z + q.nz * s * (q.half + 0.75)], p = off(a), q = off(c), drop = ground(a.x + a.nx * s * 17, a.z + a.nz * s * 17) - a.y, l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l < 0.3) continue;
     const t = drop < 0.6 ? 'rail' : 'stone', w = t === 'rail' ? 0.3 : 0.55, r = Math.atan2(p[0] - q[0], p[1] - q[1]) / RAD; guard.push({ t, side: s, i }); b.put(t, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, w, l + 0.25, r, { h: 0.8, y: (a.y + c.y) / 2 }); }
   for (const [q, s] of [[road[0], 1], [road.at(-1), -1]]) b.put('stone', q.x + (s > 0 ? 0 : 0), q.z + s * 1.2, q.half * 2 + 2, 0.6, -Math.atan2(q.nz, q.nx) / RAD, { h: 0.9, y: q.y });
-  for (let k = 0, made = 0; k < 2600 && made < 420; k++) { const q = road[Math.floor(b.r() * road.length)], s = b.r() < 0.5 ? -1 : 1, o = 11 + b.r() ** 1.6 * 85, tx = q.x + q.nx * s * o + (b.r() - 0.5) * 8, tz = q.z + q.nz * s * o + (b.r() - 0.5) * 8, p = project(centre, tx, tz); if (p.off < 10.5) continue; b.trees.push({ x: tx, z: tz, y: ground(tx, tz), pine: true }); made++; }
+  for (let k = 0, made = 0; k < 2600 && made < 420; k++) { const q = road[Math.floor(b.r() * road.length)], s = b.r() < 0.5 ? -1 : 1, o = 11 + b.r() ** 1.6 * 85, tx = q.x + q.nx * s * o + (b.r() - 0.5) * 8, tz = q.z + q.nz * s * o + (b.r() - 0.5) * 8, p = project(centre, tx, tz); if (p.off < 10.5 || port && (flat(tx, tz) || tz > quay - 4 || showrooms.some(s => Math.hypot(tx - s.x, tz - s.z) < 19))) continue; b.trees.push({ x: tx, z: tz, y: ground(tx, tz), pine: true }); made++; }
 
   // Traffic both ways, thickest coming towards you.
   lanes.forEach((lane, k) => { const facing = (k === 0) === down, n = Math.round((facing ? 9 : 4) * busy); for (let i = 0; i < n; i++) { const at = (i + 0.5 + b.r() * 0.2) / n * (lane.length - 60) + 20, m = b.pick([...USUAL, 'bus', 'lorry']); if (!facing && Math.abs(at - 40) < 60) continue; if (m === 'lorry') b.cruise(lane, 'tractor', at, 8.5, '#e0a11c', ['trailer', 6.68]); else b.cruise(lane, m, at, 9.5 + b.r() * 3, b.pick(PAINT)); } });
   if (cows) for (const d of [430, 760]) { const p = along(centre, d), nx = Math.cos(p.h), nz = -Math.sin(p.h), at = o => [p.x + nx * o, p.z + nz * o], lane = b.traffic.lane(survey([at(-3.6), at(3.6), [at(3.6)[0] + nz, at(3.6)[1] - nx], [at(-3.6)[0] + nz, at(-3.6)[1] - nx]], true, 4, 1)); b.traffic.add(lane, { speed: 0.4, at: 3, wheelbase: 1.1, foot: 1 }); b.moving.push({ t: 'cow' }); }
-  const lane = lanes[down ? 1 : 0], spot = (id, at) => { const p = along(lane, at); return { id, x: p.x, z: p.z, r: p.h / RAD, at }; };
-  b.stops.push(spot('bottom', 26), spot('low', lane.length * 0.3), spot('mid', lane.length * 0.52), spot('high', lane.length * 0.76), spot('top', lane.length - 40));
-  return b.finish({ map: 'pass', road, centre, lane, ground, guard, roadAt, height: (px, pz) => roadAt(px, pz).y, limit: 60 });
+  b.stops.push(...stops);
+  return b.finish({ map: 'pass', port: port ? { x: 0, quay } : null, showrooms, road, centre, lane, ground, guard, roadAt, height: (px, pz) => roadAt(px, pz).y, limit: 60 });
 }
 
 export function routePass(world, from, stop) {
@@ -168,5 +174,5 @@ export function routePass(world, from, stop) {
 
 export function buildWorld(plan) {
   const w = plan.map === 'pass' ? pass(plan) : town(plan), vehicle = VEHICLES[plan.vehicle];
-  return { ...w, vehicle, seed: plan.seed, street: (x, z) => w.map === 'pass' ? ['pass', 0] : (() => { const n = (l, v) => l.reduce((b, q, i) => Math.abs(q - v) < Math.abs(l[b] - v) ? i : b, 0), i = n(XS, x), j = n(ZS, z); return Math.abs(XS[i] - x) < Math.abs(ZS[j] - z) ? ['x', i] : ['z', j]; })(), route: (from, stop) => w.map === 'pass' ? routePass(w, from, stop) : routeTown(from, stop) };
+  return { ...w, vehicle, load: plan.load, seed: plan.seed, street: (x, z) => w.map === 'pass' ? ['pass', 0] : (() => { const n = (l, v) => l.reduce((b, q, i) => Math.abs(q - v) < Math.abs(l[b] - v) ? i : b, 0), i = n(XS, x), j = n(ZS, z); return Math.abs(XS[i] - x) < Math.abs(ZS[j] - z) ? ['x', i] : ['z', j]; })(), route: (from, stop) => w.map === 'pass' ? routePass(w, from, stop) : routeTown(from, stop) };
 }

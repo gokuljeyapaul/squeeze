@@ -1,0 +1,26 @@
+./tests/lessons.test.mjs:5
+import { JOBS, LOADS, planShift, Shift } from '../web/js/shift.js';
+               ^^^^^
+SyntaxError: The requested module '../web/js/shift.js' does not provide an export named 'LOADS'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.24.0
+✖ tests/lessons.test.mjs (36.162479ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.614756
+
+✖ failing tests:
+
+test at tests/lessons.test.mjs:1:1
+✖ tests/lessons.test.mjs (36.162479ms)
+  'test failed'
+exit 1

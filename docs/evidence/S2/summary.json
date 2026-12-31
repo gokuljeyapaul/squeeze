@@ -15,7 +15,12 @@
     "A27": "PASS",
     "A28": "PASS",
     "A29": "PASS",
-    "A30": "PASS"
+    "A30": "PASS",
+    "A31": "PASS",
+    "A32": "PASS",
+    "A33": "PASS",
+    "A34": "PASS",
+    "A35": "PASS"
   },
   "commands": {
     "red": {
@@ -44,7 +49,7 @@
       "evidence": "red-phone.log"
     },
     "green": {
-      "command": "bash scripts/test.sh",
+      "command": "bash scripts/test.sh, then node --test tests/e2e.test.mjs again after correcting one check",
       "exit_code": 0,
       "evidence": "green.log"
     },
@@ -57,13 +62,27 @@
       "command": "bash scripts/demo.sh",
       "exit_code": 0,
       "evidence": "demo.log"
+    },
+    "red_phone_view": {
+      "command": "node --test tests/phone.test.mjs",
+      "exit_code": 1,
+      "evidence": "red-phone-view.log"
+    },
+    "red_sound": {
+      "command": "node --test tests/sound.test.mjs",
+      "exit_code": 1,
+      "evidence": "red-sound.log"
+    },
+    "red_lessons": {
+      "command": "node --test tests/lessons.test.mjs",
+      "exit_code": 1,
+      "evidence": "red-lessons.log"
     }
   },
   "limitations": [
     "frame rate not measured on real hardware",
     "Chromium only",
-    "sound not listened to",
-    "GitHub Pages workflow not run",
+    "sound measured, not listened to",
     "hands and drawing tests were written with the code"
   ]
 }

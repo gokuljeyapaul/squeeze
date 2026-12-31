@@ -48,7 +48,7 @@ test at tests/phone.test.mjs:18:25
   + ]
   - []
   
-      at TestContext.<anonymous> (file:///home/user/squeeze/tests/phone.test.mjs:33:10)
+      at TestContext.<anonymous> (./tests/phone.test.mjs:33:10)
       at async Test.run (node:internal/test_runner/test:1054:7)
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
     generatedMessage: true,
@@ -92,7 +92,7 @@ test at tests/phone.test.mjs:18:25
   + ]
   - []
   
-      at TestContext.<anonymous> (file:///home/user/squeeze/tests/phone.test.mjs:33:10)
+      at TestContext.<anonymous> (./tests/phone.test.mjs:33:10)
       at async Test.run (node:internal/test_runner/test:1054:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
     generatedMessage: true,
@@ -135,7 +135,7 @@ test at tests/phone.test.mjs:18:25
   + ]
   - []
   
-      at TestContext.<anonymous> (file:///home/user/squeeze/tests/phone.test.mjs:33:10)
+      at TestContext.<anonymous> (./tests/phone.test.mjs:33:10)
       at async Test.run (node:internal/test_runner/test:1054:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
     generatedMessage: true,
@@ -179,7 +179,7 @@ test at tests/phone.test.mjs:18:25
   + ]
   - []
   
-      at TestContext.<anonymous> (file:///home/user/squeeze/tests/phone.test.mjs:33:10)
+      at TestContext.<anonymous> (./tests/phone.test.mjs:33:10)
       at async Test.run (node:internal/test_runner/test:1054:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
     generatedMessage: true,
@@ -223,7 +223,7 @@ test at tests/phone.test.mjs:18:25
   + ]
   - []
   
-      at TestContext.<anonymous> (file:///home/user/squeeze/tests/phone.test.mjs:33:10)
+      at TestContext.<anonymous> (./tests/phone.test.mjs:33:10)
       at async Test.run (node:internal/test_runner/test:1054:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
     generatedMessage: true,
@@ -266,7 +266,7 @@ test at tests/phone.test.mjs:18:25
   + ]
   - []
   
-      at TestContext.<anonymous> (file:///home/user/squeeze/tests/phone.test.mjs:33:10)
+      at TestContext.<anonymous> (./tests/phone.test.mjs:33:10)
       at async Test.run (node:internal/test_runner/test:1054:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
     generatedMessage: true,

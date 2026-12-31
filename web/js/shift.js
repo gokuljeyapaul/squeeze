@@ -4,6 +4,7 @@ import { buildWorld } from './world.js';
 import { along, project } from './lanes.js';
 import { rng } from './fracture.js';
 import { Law, LICENCE } from './law.js';
+import { Lesson } from './lesson.js';
 
 // `fuss` is how easily the job is upset by rough driving, `pace` the average speed (m/s) the clock allows.
 export const JOBS = {
@@ -13,7 +14,11 @@ export const JOBS = {
   courier: { vehicle: 'van', maps: ['town'], stops: 5, fuss: 0.7, pace: 4.8, pay: 72 },
   bus: { vehicle: 'bus', maps: ['town'], stops: 4, fuss: 1.3, pace: 2.8, pay: 95, big: true, busy: 0.7 },
   ambulance: { vehicle: 'ambulance', maps: ['town', 'pass'], stops: 2, fuss: 0.5, pace: 4.1, pay: 120, siren: true },
+  haul: { vehicle: 'haul', maps: ['pass'], stops: 2, fuss: 1.1, pace: 4.6, pay: 260 },
+  transporter: { vehicle: 'carrier', maps: ['pass'], stops: 3, fuss: 1.1, pace: 4.6, pay: 240, port: true },
 };
+// What rides on the low loader, one after the other.
+export const LOADS = ['digger', 'roller', 'dozer', 'bus', 'tractor'];
 export const WEATHER = ['clear', 'dusk', 'rain', 'night', 'mist', 'storm'];
 export const TWISTS = ['none', 'works', 'cows', 'jam'];
 const ORDER = Object.keys(JOBS);
@@ -21,21 +26,21 @@ const ORDER = Object.keys(JOBS);
 export function planShift(job, seed) {
   const j = JOBS[job], r = rng(seed * 6101 + ORDER.indexOf(job) * 977 + 13), pick = a => a[Math.floor(r() * a.length)]; r(); r();
   const map = pick(j.maps), weather = job === 'commuter' ? pick(['clear', 'mist', 'rain', 'clear']) : pick(WEATHER), twist = pick(map === 'pass' ? ['none', 'cows', 'jam'] : j.big ? ['none', 'cows', 'none'] : TWISTS), stops = []; let start, down = false;
-  if (map === 'pass') { down = job === 'taxi' && r() < 0.5; start = 'bottom'; if (job === 'taxi') stops.push('low', 'top'); else if (job === 'ambulance') stops.push(pick(['mid', 'high']), 'top'); else stops.push('top'); }
+  if (map === 'pass') { down = (job === 'taxi' || job === 'haul') && r() < 0.5; start = 'bottom'; if (job === 'taxi') stops.push('low', 'top'); else if (job === 'ambulance') stops.push(pick(['mid', 'high']), 'top'); else if (job === 'haul') stops.push('mid', 'top'); else if (j.port) stops.push('low', 'high', 'top'); else stops.push('top'); }
   else {
     // Blocks are numbered left to right, top to bottom: 4 across, 3 down. Never the same block twice running.
     const blocks = Array.from({ length: 12 }, (_, i) => i); let last = Math.floor(r() * 12); start = `${last}${pick(['n', 's', 'e', 'w'])}`;
     for (let k = 0; k < j.stops; k++) { const at = b => [b % 4, Math.floor(b / 4)], far = b => Math.abs(at(b)[0] - at(last)[0]) + Math.abs(at(b)[1] - at(last)[1]), fit = blocks.filter(b => b !== last && (j.far ? far(b) >= 4 : far(b) >= 1 && far(b) <= 3)), b = pick(fit.length ? fit : blocks.filter(b => far(b) >= 3)); last = b; stops.push(`${b}${pick(['n', 's', 'e', 'w'])}`); }
   }
-  return { job, seed, map, weather, twist, start, stops, down, vehicle: j.vehicle, big: !!j.big, busy: (j.busy ?? 1) * (twist === 'jam' ? 1.45 : 1), works: twist === 'works' && !j.big ? 3 : 0, cows: twist === 'cows', story: Math.floor(r() * 1000) };
+  return { job, seed, map, weather, twist, start, stops, down, vehicle: j.vehicle, port: !!j.port, load: job === 'haul' ? LOADS[seed % LOADS.length] : null, big: !!j.big, busy: (j.busy ?? 1) * (twist === 'jam' ? 1.45 : 1), works: twist === 'works' && !j.big ? 3 : 0, cows: twist === 'cows', story: Math.floor(r() * 1000) };
 }
 
-// The same shift for everyone on the same date, and never the same job two days running. Six days use up
-// all six jobs; if a new six would open with the job the last one closed with, its first two change places.
+// The same shift for everyone on the same date, and never the same job two days running. Every job has
+// its day before any comes round again; if a new round would open with the job the last one closed with, its first two change places.
 export function daily(date = new Date()) {
-  const day = Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5), n = ORDER.length, six = Math.floor(day / n);
-  const order = w => { const a = [...ORDER], r = rng(w * 31 + 7); for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; }, now = order(six);
-  if (now[0] === order(six - 1).at(-1)) [now[0], now[1]] = [now[1], now[0]]; return planShift(now[day % n], day % 100000);
+  const day = Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5), n = ORDER.length, round = Math.floor(day / n);
+  const order = w => { const a = [...ORDER], r = rng(w * 31 + 7); for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; }, now = order(round);
+  if (now[0] === order(round - 1).at(-1)) [now[0], now[1]] = [now[1], now[0]]; return planShift(now[day % n], day % 100000);
 }
 
 export class Shift {
@@ -43,7 +48,7 @@ export class Shift {
     this.plan = plan; this.job = JOBS[plan.job]; this.world = buildWorld(plan); const w = this.world, find = id => w.stops.find(s => s.id === id), v = w.vehicle, mid = (v.front - v.rear) / 2;
     // Stops mark where the middle of the vehicle should end up; the start puts the rear axle there.
     this.stops = plan.stops.map(find); const s = find(plan.start); this.start = { x: s.x + Math.sin(s.r * RAD) * mid, z: s.z + Math.cos(s.r * RAD) * mid, r: s.r }; this.bay = { w: v.halfW * 2 + 1.5, l: v.front + v.rear + 3.4 };
-    this.n = 0; this.time = 0; this.care = 100; this.dents = 0; this.dwell = 0; this.done = false; this.v0 = 0; this.push = 0; this.late = false; this.events = []; this.law = new Law(w, !!this.job.siren); this.banned = false;
+    this.n = 0; this.time = 0; this.care = 100; this.dents = 0; this.dwell = 0; this.done = false; this.v0 = 0; this.push = 0; this.late = false; this.events = []; this.law = new Law(w, !!this.job.siren); this.banned = false; this.lesson = new Lesson(this);
     let from = { x: this.start.x, z: this.start.z, h: s.r * RAD }, total = 0; for (const q of this.stops) { total += w.route(from, q).length; from = { x: q.x, z: q.z, h: q.r * RAD }; }
     this.length = total; this.limit = Math.ceil((total / this.job.pace / (plan.map === 'pass' ? 1 : plan.twist === 'jam' ? 0.65 : plan.busy > 1.3 ? 0.85 : 1) + this.stops.length * 9 + 14) / 5) * 5;
     this.guide({ x: this.start.x, z: this.start.z, h: s.r * RAD });
@@ -71,7 +76,7 @@ export class Shift {
   }
   after(sim, dt) {
     const s = sim.s, v = s[V]; this.time += dt; if (this.done) return;
-    this.caught(this.law.watch(s, dt, s[10])); if (this.done) return;
+    this.caught(this.law.watch(s, dt, s[10])); if (this.done) return; this.lesson.watch(sim, dt);
     // Rough driving: hard braking, fast corners, kerbs and potholes.
     this.push += ((v - this.v0) / dt - this.push) * Math.min(1, dt * 9); this.v0 = v; const swing = Math.abs(v * v * Math.tan(s[STEER]) / s[10]), rough = Math.max(0, Math.abs(this.push) - 4.4) * 1.6 + Math.max(0, swing - 4.2) * 2.2;
     this.lose((rough + (s[JOLT] > 1.6 ? 30 : 0)) * dt * this.job.fuss); this.rough = rough;
@@ -80,7 +85,7 @@ export class Shift {
     this.inside = Math.abs(side) < 1.5 && Math.abs(on) < 2.6 && turn < 0.5; this.away = Math.hypot(dx, dz);
     if (this.dwell > 0) { this.dwell -= dt; if (this.dwell <= 0) { this.dwell = 0; this.n++; if (this.n >= this.stops.length) { this.done = true; this.events.push('done'); } else { this.guide({ x: s[X], z: s[Z], h: s[H] }); this.events.push('go'); } } return; }
     if (this.side && this.inside && Math.abs(v) < 0.25) { this.visit(null, sim); this.events.push('arrived'); return; }
-    if (this.inside && Math.abs(v) < 0.25) { this.dwell = 2.2; this.events.push('stop'); return; }
+    if (this.inside && Math.abs(v) < 0.25) { this.dwell = 2.2; this.events.push('stop'); this.lesson.stopped({ side, turn }); return; }
     const p = project(this.route, s[X], s[Z], this.at, 30); this.at = p.d; this.off = p.off;
     // Took another road? The sat-nav does not argue, it just finds another way.
     this.lost = p.off > 9 ? this.lost + dt : 0; if (this.lost > 1.2 && Math.abs(v) > 0.5) { this.guide({ x: s[X], z: s[Z], h: s[H] }); this.events.push('reroute'); }

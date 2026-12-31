@@ -8,7 +8,7 @@ export const ENGINES = {
   van: { idle: 23, top: 84, rough: 0.34, bright: 0.8, level: 0.85, gears: [3.4, 7, 11.5, 17, 40] },
   diesel: { idle: 17, top: 58, rough: 0.55, bright: 0.62, level: 1, gears: [2, 3.8, 6, 8.6, 11.8, 15.5, 40], air: true },
 };
-export const ENGINE_OF = { hatch: 'small', sedan: 'car', taxi: 'car', suv: 'van', van: 'van', ambulance: 'van', bus: 'diesel', lorry: 'diesel', haul: 'diesel' };
+export const ENGINE_OF = { hatch: 'small', sedan: 'car', taxi: 'car', suv: 'van', van: 'van', ambulance: 'van', bus: 'diesel', lorry: 'diesel', haul: 'diesel', carrier: 'diesel' };
 // Gear and firing note for a speed: up through each gear, down with the change.
 export function revs(kind, speed, throttle) { const e = ENGINES[kind], v = Math.abs(speed), g = e.gears.findIndex(t => v < t), low = g ? e.gears[g - 1] * 0.62 : 0, k = clamp((v - low) / (Math.min(e.gears[g], 26) - low), 0, 1); return { gear: g + 1, hz: e.idle + (e.top - e.idle) * clamp(k * 0.86 + Math.abs(throttle) * 0.14, 0, 1) }; }
 

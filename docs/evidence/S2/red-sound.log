@@ -18,7 +18,7 @@
 test at tests/sound.test.mjs:36:1
 ✖ rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound (430.54412ms)
   AssertionError [ERR_ASSERTION]: sliding
-      at TestContext.<anonymous> (file:///home/user/squeeze/tests/sound.test.mjs:39:56)
+      at TestContext.<anonymous> (./tests/sound.test.mjs:39:56)
       at async Test.run (node:internal/test_runner/test:1054:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
     generatedMessage: false,
@@ -32,7 +32,7 @@ test at tests/sound.test.mjs:36:1
 test at tests/sound.test.mjs:42:1
 ✖ every single sound is loud enough to hear and does not distort (550.10522ms)
   AssertionError [ERR_ASSERTION]: tap peaks at 0.01788492128252983
-      at TestContext.<anonymous> (file:///home/user/squeeze/tests/sound.test.mjs:43:246)
+      at TestContext.<anonymous> (./tests/sound.test.mjs:43:246)
       at async Test.run (node:internal/test_runner/test:1054:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
     generatedMessage: false,
@@ -51,7 +51,7 @@ test at tests/sound.test.mjs:48:1
   + 'Sound off'
   - 'Mute'
   
-      at TestContext.<anonymous> (file:///home/user/squeeze/tests/sound.test.mjs:50:10)
+      at TestContext.<anonymous> (./tests/sound.test.mjs:50:10)
       at async Test.run (node:internal/test_runner/test:1054:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
     generatedMessage: true,

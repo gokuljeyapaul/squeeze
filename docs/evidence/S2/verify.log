@@ -1,5 +1,4 @@
 plan_lint self-test: 12 checks passed
-plan_lint OK: 5 use cases, 30 acceptance IDs, 6 slices, 5 owner-visual items
-web/: 17188 KB
+plan_lint OK: 5 use cases, 35 acceptance IDs, 6 slices, 5 owner-visual items
+web/: 19544 KB
 verify OK
-exit 0

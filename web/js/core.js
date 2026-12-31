@@ -17,6 +17,8 @@ export const VEHICLES = {
   ambulance: { name: 'Ambulance', model: 'ambulance', wheelbase: 4.0, front: 4.69, rear: 1.91, halfW: 1.14, lock: 42, accel: 3.2, vmax: 32, vrev: 3.6, brake: 6.5, height: 2.6, axle: 1.39, eye: [-0.48, 1.62, -1.35], cab: true, color: '#e8e6e0' },
   bus: { name: 'School bus', model: 'bus', wheelbase: 5.34, front: 7.9, rear: 2.9, halfW: 1.26, lock: 46, accel: 1.9, vmax: 23, vrev: 2.6, brake: 5.5, height: 3.3, axle: 2.5, eye: [-0.62, 1.95, -4.45], cab: true, color: '#f0b11e' },
   lorry: { name: 'Lorry', model: 'lorry', wheelbase: 3.47, front: 4.95, rear: 1.4, halfW: 1.25, lock: 44, accel: 1.8, vmax: 23, vrev: 2.4, brake: 5, height: 4.1, axle: -3.15, eye: [-0.6, 2.55, -6.75], cab: true, color: '#e0a11c', tow: { axle: 8.35, hitch: 0.2, nose: 1.25, tail: 3.06, halfW: 1.25 } },
+  haul: { name: 'Low loader', model: 'lorry', wheelbase: 3.47, front: 4.95, rear: 1.4, halfW: 1.25, lock: 46, accel: 1.6, vmax: 20, vrev: 2.2, brake: 4.8, height: 4.1, axle: -3.15, eye: [-0.6, 2.55, -6.75], cab: true, color: '#e0a11c', tow: { axle: 8.9, hitch: 0.2, nose: 1.1, tail: 4.2, halfW: 1.3, deck: 0.92 } },
+  carrier: { name: 'Car transporter', model: 'lorry', wheelbase: 3.47, front: 4.95, rear: 1.4, halfW: 1.25, lock: 46, accel: 1.6, vmax: 20, vrev: 2.2, brake: 4.8, height: 4.1, axle: -3.15, eye: [-0.6, 2.55, -6.75], cab: true, color: '#e0a11c', tow: { axle: 8.9, hitch: 0.2, nose: 1.1, tail: 4.2, halfW: 1.27, deck: 0.78, decks: 2.5 } },
 };
 
 export async function loadCore() {
