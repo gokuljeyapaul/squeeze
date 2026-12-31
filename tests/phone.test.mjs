@@ -13,7 +13,7 @@ const SIZES = [['small phone', 360, 640], ['phone', 390, 844], ['phone on its si
 
 const p = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 await p.goto(base + '?test&job=bus&shift=3'); await p.waitForFunction(() => window.game?.state === 'menu', null, { timeout: 60000 });
-await p.evaluate(async () => { window.requestAnimationFrame = () => 0; await new Promise(r => setTimeout(r, 60)); game.view.fixed = true; game.view.quality = 0; });
+await p.evaluate(async () => { window.requestAnimationFrame = () => 0; await new Promise(r => setTimeout(r, 60)); game.view.fixed = true; game.view.quality = 0; const s = document.querySelector('#weather'); s.value = 'rain'; s.dispatchEvent(new Event('change')); await new Promise(r => setTimeout(r, 200)); while (document.body.classList.contains('busy') || game.plan.weather !== 'rain') await new Promise(r => setTimeout(r, 50)); });
 const JOBS = await p.evaluate(() => game.jobs);
 for (const job of JOBS) test(`${job}: the phone can be read on every screen`, async () => {
   const found = [];

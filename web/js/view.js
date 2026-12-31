@@ -63,11 +63,13 @@ export class View {
     this.w = w; this.h = h; this.cam.aspect = w / h;
     Object.assign(this.hudCam, { right: w, top: h }); this.hudCam.updateProjectionMatrix();
     const wide = w > h, cw = Math.min(w * (wide ? 0.3 : 0.4), 430), sh = Math.min(h * (wide ? 0.21 : 0.13), wide ? 170 : w * 0.215 / this.mirrors.find(m => m.name === 'left').aspect), pad = Math.max(12, w * 0.014, parseFloat(getComputedStyle(document.getElementById('top')).left) || 0);
+    // Held upright, the mirrors hang below the buttons, however many rows of those there are.
+    const under = Math.max(126, document.querySelector('.tools').getBoundingClientRect().bottom + 10);
     for (const m of this.mirrors) {
       m.cam.far = [140, 220, 340, 500][this.quality]; m.cam.updateProjectionMatrix();
       const k = m.name === 'centre' ? cw / m.aspect : sh; m.g.scale.set(k, k, 1);
-      const y = wide ? h * 0.57 : h - 126 - sh / 2;
-      m.g.position.set(m.name === 'centre' ? w / 2 : m.name === 'left' ? pad + sh * m.aspect / 2 + 6 : w - pad - sh * m.aspect / 2 - 6, m.name === 'centre' ? h - k / 2 - (wide ? 14 : 126) : y, 0);
+      const y = wide ? h * 0.57 : h - under - sh / 2;
+      m.g.position.set(m.name === 'centre' ? w / 2 : m.name === 'left' ? pad + sh * m.aspect / 2 + 6 : w - pad - sh * m.aspect / 2 - 6, m.name === 'centre' ? h - k / 2 - (wide ? 14 : under) : y, 0);
     }
   }
   // Fetch the models and surfaces a street needs, then build it.

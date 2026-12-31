@@ -1,0 +1,144 @@
+▶ one page, turned and resized through every screen size, keeps everything visible and apart
+  ✔ small phone 360x640, clear (256.202936ms)
+  ✔ phone 390x844, clear (184.201624ms)
+  ✔ phone on its side 844x390, clear (195.358585ms)
+  ✔ small phone on its side 667x375, clear (190.207673ms)
+  ✔ tablet 820x1180, clear (186.745657ms)
+  ✔ tablet on its side 1180x820, clear (184.889915ms)
+  ✔ laptop 1280x720, clear (205.829844ms)
+  ✔ desktop 1920x1080, clear (201.482406ms)
+  ✖ small phone 360x640, rain (200.885133ms)
+  ✖ phone 390x844, rain (204.376048ms)
+  ✖ phone on its side 844x390, rain (193.60187ms)
+  ✖ small phone on its side 667x375, rain (188.348848ms)
+  ✖ tablet 820x1180, rain (190.199973ms)
+  ✔ tablet on its side 1180x820, rain (181.440523ms)
+  ✔ laptop 1280x720, rain (195.543126ms)
+  ✔ desktop 1920x1080, rain (189.027622ms)
+✖ one page, turned and resized through every screen size, keeps everything visible and apart (21018.27161ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 11
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21576.586102
+
+✖ failing tests:
+
+test at tests/layout.test.mjs:20:75
+✖ small phone 360x640, rain (200.885133ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '#home covers centre mirror'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/layout.test.mjs:34:14)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async TestContext.<anonymous> (file:///home/user/squeeze/tests/layout.test.mjs:20:67)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '#home covers centre mirror' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/layout.test.mjs:20:75
+✖ phone 390x844, rain (204.376048ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '#home covers centre mirror'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/layout.test.mjs:34:14)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async TestContext.<anonymous> (file:///home/user/squeeze/tests/layout.test.mjs:20:67)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '#home covers centre mirror' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/layout.test.mjs:20:75
+✖ phone on its side 844x390, rain (193.60187ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '#home covers right mirror'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/layout.test.mjs:34:14)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async TestContext.<anonymous> (file:///home/user/squeeze/tests/layout.test.mjs:20:67)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '#home covers right mirror' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/layout.test.mjs:20:75
+✖ small phone on its side 667x375, rain (188.348848ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '#home covers right mirror'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/layout.test.mjs:34:14)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async TestContext.<anonymous> (file:///home/user/squeeze/tests/layout.test.mjs:20:67)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '#home covers right mirror' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/layout.test.mjs:20:75
+✖ tablet 820x1180, rain (190.199973ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '#home covers right mirror'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/layout.test.mjs:34:14)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async TestContext.<anonymous> (file:///home/user/squeeze/tests/layout.test.mjs:20:67)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '#home covers right mirror' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit code 1

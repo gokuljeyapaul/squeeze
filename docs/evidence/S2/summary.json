@@ -91,6 +91,11 @@
       "command": "ONLY_RULES=1 node --test tests/weather.test.mjs",
       "exit_code": 1,
       "evidence": "red-weather.log"
+    },
+    "red_layout_wet": {
+      "command": "node --test tests/layout.test.mjs",
+      "exit_code": 1,
+      "evidence": "red-layout-wet.log"
     }
   },
   "limitations": [

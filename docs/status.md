@@ -7,7 +7,7 @@
 |---|---|---|
 | S0 Playable first pack | BUILT | [evidence/S0](evidence/S0): `red.log`, `green.log`, `verify.log`, `demo.log`, screenshots |
 | S1 Spectacle and Night shift | BUILT | [evidence/S1](evidence/S1): `red.log`, `green.log`, `verify.log`, `demo.log`, `layout-red.log`, screenshots |
-| S2 A different driver every day | BUILT | [evidence/S2](evidence/S2): `red.log` (6 of 7 shift tests failing on stubs), `red-licence.log`, `red-licence-ui.log`, `red-satnav.log`, `red-phone.log`, `red-phone-view.log`, `red-sound.log`, `red-lessons.log`, `red-stations.log`, `red-weather.log`, `green.log`, `verify.log`, `demo.log`, `summary.json`, screenshots |
+| S2 A different driver every day | BUILT | [evidence/S2](evidence/S2): `red.log` (6 of 7 shift tests failing on stubs), `red-licence.log`, `red-licence-ui.log`, `red-satnav.log`, `red-phone.log`, `red-phone-view.log`, `red-sound.log`, `red-lessons.log`, `red-stations.log`, `red-weather.log`, `red-layout-wet.log`, `green.log`, `verify.log`, `demo.log`, `summary.json`, screenshots |
 | S3–S5 | NOT_STARTED | - |
 
 A01–A10 and A14–A39 `PASS`; A11–A13 `NOT_RUN`.

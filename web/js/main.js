@@ -60,10 +60,10 @@ function restart() {
   $('note').classList.remove('on'); $('brief').classList.remove('faded'); licence(); wipers('auto');
 }
 // Wipers look after themselves until you take over. The switch is only there when there is something to wipe.
-function wipers(mode = wiping) { wiping = mode; const wet = view.screen.wet, rate = !wet || mode === 'off' ? 0 : mode === 'fast' || view.T.rain === 1 ? 2 : 1; view.screen.set(rate); $('wipers').hidden = !wet; text('wipers', COPY.wipers[mode]); }
+function wipers(mode = wiping) { wiping = mode; const wet = view.screen.wet, rate = !wet || mode === 'off' ? 0 : mode === 'fast' || view.T.rain === 1 ? 2 : 1; view.screen.set(rate); const had = $('wipers').hidden; $('wipers').hidden = !wet; text('wipers', COPY.wipers[mode]); if (had === wet) view.resize(); }
 const nextWipe = () => { if (!view.screen.wet) return; const l = Object.keys(COPY.wipers); wipers(l[(l.indexOf(wiping) + 1) % l.length]); audio.tap(); };
 const CONTROLS = '#nav, #grip, #pedals button, #dash, #top > div:first-child, #top button', seatPhone = () => { if (shift && state === 'drive') view.seatPhone([...document.querySelectorAll(CONTROLS)]); };
-function drive() { audio.start(); scene(); setState('drive'); if (shift && shift.time === 0 && COPY.advice[plan.weather]) note(COPY.advice[plan.weather], 3.6); hud(sim.gap(0), sim.gap(1), DT); seatPhone(); document.activeElement?.blur(); }
+function drive() { audio.start(); scene(); setState('drive'); view.resize(); if (shift && shift.time === 0 && COPY.advice[plan.weather]) note(COPY.advice[plan.weather], 3.6); hud(sim.gap(0), sim.gap(1), DT); seatPhone(); document.activeElement?.blur(); }
 
 function crash(prop, speed, i, v) {
   dents++; save.dents = (save.dents ?? 0) + 1; store(); shift?.hit();
