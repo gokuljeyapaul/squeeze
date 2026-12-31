@@ -20,7 +20,11 @@
     "A32": "PASS",
     "A33": "PASS",
     "A34": "PASS",
-    "A35": "PASS"
+    "A35": "PASS",
+    "A36": "PASS",
+    "A37": "PASS",
+    "A38": "PASS",
+    "A39": "PASS"
   },
   "commands": {
     "red": {
@@ -49,7 +53,7 @@
       "evidence": "red-phone.log"
     },
     "green": {
-      "command": "bash scripts/test.sh, then node --test tests/e2e.test.mjs again after correcting one check",
+      "command": "scripts/test.sh suites",
       "exit_code": 0,
       "evidence": "green.log"
     },
@@ -77,6 +81,16 @@
       "command": "node --test tests/lessons.test.mjs",
       "exit_code": 1,
       "evidence": "red-lessons.log"
+    },
+    "red_stations": {
+      "command": "node --test tests/stations.test.mjs",
+      "exit_code": 1,
+      "evidence": "red-stations.log"
+    },
+    "red_weather": {
+      "command": "ONLY_RULES=1 node --test tests/weather.test.mjs",
+      "exit_code": 1,
+      "evidence": "red-weather.log"
     }
   },
   "limitations": [

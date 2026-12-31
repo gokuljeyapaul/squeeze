@@ -2,18 +2,18 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { X, Z, H } from './core.js';
 import { COPY } from './copy.js';
+import { ARROWS } from './satnav.js';
 
 const W = 420, T = 860, HORIZON = 205, FLAT = 640, FAR = 520;
 const LIGHT = { sky: '#cfe3f3', land: '#eef0ea', block: '#e1e5dc', park: '#c4e3b4', road: '#ffffff', edge: '#c3cad3', wall: '#d3d6da', roof: '#eceef0', route: '#2d6df6', rim: '#1746b0', sheet: '#ffffff', ink: '#1d2230', soft: '#5b6270', good: '#137a43', bar: '#0b6b4a' };
 const DARK = { sky: '#141c2c', land: '#202a3a', block: '#2a3649', park: '#25493c', road: '#5d6b85', edge: '#172030', wall: '#35425a', roof: '#44536e', route: '#5aa2ff', rim: '#1c4f9f', sheet: '#1b2331', ink: '#ffffff', soft: '#b4bccb', good: '#6fdc9f', bar: '#0b5a40' };
-const ARROW = { left: 'M36 42V26a10 10 0 0 0-10-10H8M18 6 8 16l10 10', right: 'M12 42V26a10 10 0 0 1 10-10h18M30 6l10 10-10 10', hairleft: 'M38 44V20a12 12 0 0 0-24 0v18M4 28l10 10 10-10', hairright: 'M10 44V20a12 12 0 0 1 24 0v18M44 28 34 38 24 28', stop: 'M24 42V8M10 22 24 8l14 14' };
 
 // A slab with round corners, its face at z = 0.
 const slab = (w, h, r, deep) => { const s = new THREE.Shape(), a = w / 2, b = h / 2; s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.quadraticCurveTo(a, -b, a, -b + r); s.lineTo(a, b - r); s.quadraticCurveTo(a, b, a - r, b); s.lineTo(-a + r, b); s.quadraticCurveTo(-a, b, -a, b - r); s.lineTo(-a, -b + r); s.quadraticCurveTo(-a, -b, -a + r, -b); return new THREE.ExtrudeGeometry(s, { depth: deep, bevelSize: 0.0012, bevelThickness: 0.0012, bevelSegments: 2, curveSegments: 8 }).translate(0, 0, -deep); };
 
 export class Phone {
   constructor() {
-    this.canvas = document.createElement('canvas'); this.canvas.width = W; this.canvas.height = T; this.g = this.canvas.getContext('2d'); this.paths = Object.fromEntries(Object.entries(ARROW).map(([k, d]) => [k, new Path2D(d)])); this.says = '';
+    this.canvas = document.createElement('canvas'); this.canvas.width = W; this.canvas.height = T; this.g = this.canvas.getContext('2d'); this.paths = Object.fromEntries(Object.entries(ARROWS).map(([k, d]) => [k, new Path2D(d)])); this.says = '';
     const map = this.map = new THREE.CanvasTexture(this.canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
     const g = this.group = new THREE.Group(), dark = new THREE.MeshStandardMaterial({ color: '#15171b', roughness: 0.35, metalness: 0.4 }), h = 0.2, w = h * W / T; this.high = h;
     const body = new THREE.Mesh(slab(w + 0.006, h + 0.006, 0.013, 0.008), dark), screen = this.screen = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, toneMapped: false, alphaTest: 0.5 })); screen.position.z = 0.0018;

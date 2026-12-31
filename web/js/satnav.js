@@ -4,6 +4,9 @@ import { X, Z, H } from './core.js';
 const DAY = { land: '#e4e8dc', block: '#d3d9c8', park: '#b9d3a4', road: '#ffffff', edge: '#b8bdb0', ink: '#1d2230' }, NIGHT = { land: '#1d2636', block: '#27324a', park: '#24453a', road: '#56627c', edge: '#141b28', ink: '#ffffff' };
 export const BLUE = '#1c62c4', GO = '#c22f24';
 
+// One sign for every kind of instruction, on the phone and on the blue panel.
+export const ARROWS = { left: 'M36 42V26a10 10 0 0 0-10-10H8M18 6 8 16l10 10', right: 'M12 42V26a10 10 0 0 1 10-10h18M30 6l10 10-10 10', hairleft: 'M38 44V20a12 12 0 0 0-24 0v18M4 28l10 10 10-10', hairright: 'M10 44V20a12 12 0 0 1 24 0v18M44 28 34 38 24 28', stop: 'M24 42V8M10 22 24 8l14 14', fuel: 'M10 42V8h18v34M10 20h18M28 26h5v10a3 3 0 0 0 6 0V18l-6-6', rest: 'M15 42V8h11a9 9 0 0 1 0 19H15' };
+
 export class SatNav {
   constructor(canvas) { this.c = canvas; this.g = canvas.getContext('2d'); }
   size() { const c = this.c, d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight; if (!w || !h) return false; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } this.g.setTransform(d, 0, 0, d, 0, 0); this.w = w; this.h = h; return true; }

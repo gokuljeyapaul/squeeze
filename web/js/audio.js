@@ -46,7 +46,7 @@ export class Audio {
     for (const o of this.osc) this.to(o.frequency, hz * o.k, gear === this.gear ? 0.08 : 0.16); if (gear !== this.gear && live && v > 1) { if (e.air) this.hiss(0.16, 0.12, 2400); this.engine.gain.setTargetAtTime(0.05 * e.level, now, 0.03); this.lull = now + 0.18; } this.gear = gear;
     this.to(this.filter.frequency, (150 + hz * 3 + load * 620) * e.bright * (inside ? 1 : 1.5), 0.1); this.to(this.lump.frequency, hz * 0.5, 0.1); this.to(this.lumpy.gain, e.rough * (1.1 - Math.min(0.7, v / 22)), 0.2); this.to(this.clatter.gain, on * e.rough * 0.02 * (1 + load), 0.15);
     if (!(now < this.lull)) this.to(this.engine.gain, on * e.level * (0.2 + load * 0.17 + Math.min(0.06, v * 0.004)), 0.1);
-    this.to(this.tyres.gain, on * Math.min(0.34, v * 0.017), 0.15); this.to(this.tyres.tone.frequency, 160 + v * 26, 0.2); this.to(this.spray.gain, on * (S.wet ? Math.min(0.085, v * 0.0055) : 0), 0.2); this.to(this.wind.gain, on * Math.min(0.12, Math.max(0, v - 7) * 0.008), 0.3); this.to(this.squeal.gain, on * clamp(slide, 0, 1) * 0.95, 0.05);
+    this.to(this.tyres.gain, on * Math.min(0.34, v * 0.017), 0.15); this.to(this.tyres.tone.frequency, 160 + v * 26, 0.2); this.to(this.spray.gain, on * (S.wet ? Math.min(0.085, v * 0.0055) : 0), 0.2); this.to(this.wind.gain, on * (Math.min(0.12, Math.max(0, v - 7) * 0.008) + (S.wind ?? 0) * (0.11 + 0.07 * Math.sin(now * 0.61) + 0.05 * Math.sin(now * 1.43)) * (inside ? 0.7 : 1)), 0.3); this.to(this.wind.tone.frequency, 620 - (S.wind ?? 0) * 190 + (S.wind ?? 0) * 130 * Math.sin(now * 0.9), 0.4); this.to(this.squeal.gain, on * clamp(slide, 0, 1) * (S.snow ? 0.2 : 0.95), 0.05);
     this.to(this.rain.gain, on * (S.rain ?? 0) * 0.055, 0.4); this.to(this.roof.gain, on * (S.rain ?? 0) * (inside ? 0.06 : 0.015), 0.4); this.to(this.town.gain, on * (S.town ? 0.13 : 0.05), 0.5); this.to(this.siren.gain, on * (S.siren ? 0.1 : 0), 0.2);
     this.passing.forEach((p, i) => { const q = near[i]; this.to(p.v.gain, q && live ? 0.5 / (1 + q.away * q.away * 0.03) * Math.min(1, 0.35 + q.speed * 0.07) * (inside ? 0.6 : 1) : 0, 0.1); if (!q) return; if (p.pan.pan) this.to(p.pan.pan, clamp(q.side, -0.9, 0.9), 0.08); this.to(p.o.frequency, (q.big ? 30 : 48) * (1 + q.speed * 0.05) * (1 + clamp(q.closing, -20, 20) / 90), 0.08); this.to(p.q.frequency, 380 + q.speed * 45, 0.1); });
     if (!live) return;
@@ -77,6 +77,10 @@ export class Audio {
   scuff() { this.hiss(0.35, 0.6, 1800); this.tone(310, 0.3, 0.09, 'sawtooth', 240); }
   thud() { this.tone(80, 0.18, 0.8, 'sine', 40); this.hiss(0.1, 0.4, 300); }
   doors() { if (ENGINES[this.kind].air) { this.air(); this.thud(); } else { this.click(700); this.tone(95, 0.12, 0.6, 'sine', 55, 0.5); this.hiss(0.09, 0.4, 420, 0.5); } }
+  // One trip of the wipers: rubber up, rubber back, and the soft knock at the bottom.
+  wipe() { this.hiss(0.34, 0.09, 1300, 0, 1.4); this.hiss(0.34, 0.07, 1050, 0.52, 1.4); this.tone(92, 0.07, 0.07, 'sine', 70, 1.02); }
+  // The pump: a motor, fuel running, and the click when the tank is full.
+  fill() { this.tone(98, 3.4, 0.07, 'sawtooth', 98, 0.6); this.hiss(3.4, 0.12, 900, 0.7); this.hiss(0.05, 1.2, 1500, 4.05, 2); }
   honk(deep = false) { for (const h of deep ? [185, 233] : [392, 494]) { this.tone(h, 0.42, 0.15, 'sawtooth'); this.tone(h, 0.24, 0.12, 'sawtooth', h, 0.55); } }
   beep(deep = ENGINES[this.kind].air) { for (const h of deep ? [147, 185, 220] : [415, 523]) this.tone(h, 0.5, 0.16, 'sawtooth'); }
   tap() { this.click(1200); }

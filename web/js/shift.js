@@ -1,5 +1,5 @@
 // Who you are today: jobs, the daily shift, and how each job is judged.
-import { X, Z, H, V, STEER, SLOPE, JOLT, RAD, MOVER, OBS, VEHICLES } from './core.js';
+import { X, Z, H, V, STEER, SLOPE, JOLT, GRIP, WIND, SAIL, RAD, MOVER, OBS, VEHICLES } from './core.js';
 import { buildWorld } from './world.js';
 import { along, project } from './lanes.js';
 import { rng } from './fracture.js';
@@ -19,19 +19,27 @@ export const JOBS = {
 };
 // What rides on the low loader, one after the other.
 export const LOADS = ['digger', 'roller', 'dozer', 'bus', 'tractor'];
-export const WEATHER = ['clear', 'dusk', 'rain', 'night', 'mist', 'storm'];
+export const WEATHER = ['clear', 'dusk', 'rain', 'night', 'mist', 'storm', 'snow', 'wind'];
+// What each kind of weather does to the road and the air: grip (0 is dry), wind in m/s, and how much slower it is wise to go.
+export const CLIMATE = { clear: { grip: 0, wind: 0, pace: 1 }, dusk: { grip: 0, wind: 0, pace: 1 }, night: { grip: 0, wind: 0, pace: 1 }, mist: { grip: 0, wind: 0, pace: 1 }, rain: { grip: 0.6, wind: 0, pace: 0.95 }, storm: { grip: 0.52, wind: 7, pace: 0.92 }, snow: { grip: 0.36, wind: 3, pace: 0.85 }, wind: { grip: 0, wind: 13, pace: 0.95 } };
+// Gusts come and go on their own rhythm, always from the same side of the map.
+export function gust(weather, t, seed = 0) { const w = CLIMATE[weather].wind, a = 0.6 + seed % 7 * 0.9, k = w * (0.62 + 0.24 * Math.sin(t * 0.61 + seed) + 0.2 * Math.sin(t * 1.43 + seed * 2) + 0.12 * Math.sin(t * 3.7)); return [Math.cos(a) * k, Math.sin(a) * k]; }
 export const TWISTS = ['none', 'works', 'cows', 'jam'];
 const ORDER = Object.keys(JOBS);
 
 export function planShift(job, seed) {
   const j = JOBS[job], r = rng(seed * 6101 + ORDER.indexOf(job) * 977 + 13), pick = a => a[Math.floor(r() * a.length)]; r(); r();
-  const map = pick(j.maps), weather = job === 'commuter' ? pick(['clear', 'mist', 'rain', 'clear']) : pick(WEATHER), twist = pick(map === 'pass' ? ['none', 'cows', 'jam'] : j.big ? ['none', 'cows', 'none'] : TWISTS), stops = []; let start, down = false;
+  const map = pick(j.maps), weather = job === 'commuter' ? pick(['clear', 'mist', 'rain', 'snow', 'wind', 'clear']) : pick(WEATHER), twist = pick(map === 'pass' ? ['none', 'cows', 'jam'] : j.big ? ['none', 'cows', 'none'] : TWISTS), stops = []; let start, down = false;
   if (map === 'pass') { down = (job === 'taxi' || job === 'haul') && r() < 0.5; start = 'bottom'; if (job === 'taxi') stops.push('low', 'top'); else if (job === 'ambulance') stops.push(pick(['mid', 'high']), 'top'); else if (job === 'haul') stops.push('mid', 'top'); else if (j.port) stops.push('low', 'high', 'top'); else stops.push('top'); }
   else {
     // Blocks are numbered left to right, top to bottom: 4 across, 3 down. Never the same block twice running.
     const blocks = Array.from({ length: 12 }, (_, i) => i); let last = Math.floor(r() * 12); start = `${last}${pick(['n', 's', 'e', 'w'])}`;
     for (let k = 0; k < j.stops; k++) { const at = b => [b % 4, Math.floor(b / 4)], far = b => Math.abs(at(b)[0] - at(last)[0]) + Math.abs(at(b)[1] - at(last)[1]), fit = blocks.filter(b => b !== last && (j.far ? far(b) >= 4 : far(b) >= 1 && far(b) <= 3)), b = pick(fit.length ? fit : blocks.filter(b => far(b) >= 3)); last = b; stops.push(`${b}${pick(['n', 's', 'e', 'w'])}`); }
   }
+  // Every shift calls at a fuel station or a car park; the long hauls need both.
+  const fuel = seed % 2 === 0, one = fuel ? 'fuel' : 'rest', put = (id, i) => stops.splice(i, 0, id);
+  if (map === 'pass') { if (j.pay >= 240) { put('fuel', down ? stops.length - 1 : 0); put('rest', down ? 0 : stops.length - 1); } else if (job === 'ambulance') put('fuel', 0); else if (job === 'taxi') put(down ? 'rest' : 'fuel', 0); else put(one, fuel ? 0 : stops.length - 1); }
+  else if (job === 'bus') put('rest', stops.length); else if (job === 'ambulance') put('fuel', stops.length); else put(one, job === 'commuter' ? 0 : 2);
   return { job, seed, map, weather, twist, start, stops, down, vehicle: j.vehicle, port: !!j.port, load: job === 'haul' ? LOADS[seed % LOADS.length] : null, big: !!j.big, busy: (j.busy ?? 1) * (twist === 'jam' ? 1.45 : 1), works: twist === 'works' && !j.big ? 3 : 0, cows: twist === 'cows', story: Math.floor(r() * 1000) };
 }
 
@@ -50,7 +58,7 @@ export class Shift {
     this.stops = plan.stops.map(find); const s = find(plan.start); this.start = { x: s.x + Math.sin(s.r * RAD) * mid, z: s.z + Math.cos(s.r * RAD) * mid, r: s.r }; this.bay = { w: v.halfW * 2 + 1.5, l: v.front + v.rear + 3.4 };
     this.n = 0; this.time = 0; this.care = 100; this.dents = 0; this.dwell = 0; this.done = false; this.v0 = 0; this.push = 0; this.late = false; this.events = []; this.law = new Law(w, !!this.job.siren); this.banned = false; this.lesson = new Lesson(this);
     let from = { x: this.start.x, z: this.start.z, h: s.r * RAD }, total = 0; for (const q of this.stops) { total += w.route(from, q).length; from = { x: q.x, z: q.z, h: q.r * RAD }; }
-    this.length = total; this.limit = Math.ceil((total / this.job.pace / (plan.map === 'pass' ? 1 : plan.twist === 'jam' ? 0.65 : plan.busy > 1.3 ? 0.85 : 1) + this.stops.length * 9 + 14) / 5) * 5;
+    this.length = total; this.limit = Math.ceil((total / this.job.pace / CLIMATE[plan.weather].pace / (plan.map === 'pass' ? 1 : plan.twist === 'jam' ? 0.58 : plan.busy > 1.3 ? 0.85 : 1) + this.stops.length * 9 + this.stops.filter(q => q.service).length * (plan.twist === 'jam' ? 30 : 18) + 14) / 5) * 5;
     this.guide({ x: this.start.x, z: this.start.z, h: s.r * RAD });
   }
   get points() { return this.law.points; }
@@ -61,13 +69,18 @@ export class Shift {
   hit() { this.struck = true; this.law.book('crash'); this.caught(['crash']); }
   scuff() { if (this.law.book('scuff')) this.caught(['scuff']); }
   get stop() { return this.stops[this.n]; }
+  // How many of the job's own stops are behind you, not counting fuel and parking.
+  get nth() { return this.stops.slice(0, this.n).filter(q => !q.service).length; }
   // The sat-nav goes to the next stop of the job, or anywhere you choose; the job waits, the clock does not.
   get target() { return this.side ?? this.stop; }
   places(sim) { const s = sim.s, w = this.world, here = w.lane ? project(w.lane, s[X], s[Z]).d : 0; return w.stops.filter(q => w.lane ? q.at > here + 15 && q.at <= this.stop.at : Math.hypot(q.x - s[X], q.z - s[Z]) > 14); }
   visit(q, sim) { this.side = q && q !== this.stop ? q : null; this.guide({ x: sim.s[X], z: sim.s[Z], h: sim.s[H] }); }
   guide(from) { this.route = this.stop ? this.world.route(from, this.target) : null; this.at = 0; this.lost = 0; }
   // What the road does to the car this instant, before the physics step.
+  // Today's grip and wind, for this vehicle: the taller it stands, the more it catches.
+  climate(sim) { const s = sim.s, w = this.plan.weather, [x, z] = gust(w, this.time, this.plan.seed); s[GRIP] = CLIMATE[w].grip; s[WIND] = x; s[WIND + 1] = z; s[SAIL] = 0.0085 * (this.world.vehicle.height - 0.3); }
   before(sim) {
+    this.climate(sim);
     const s = sim.s, w = this.world, L = s[10]; if (w.height) { const f = w.height(s[X] - Math.sin(s[H]) * L, s[Z] - Math.cos(s[H]) * L), b = w.height(s[X], s[Z]); s[SLOPE] = (f - b) / L; }
     // Traffic that has been stuck behind your bumper moves over to let you out.
     if (sim.nMover && !this.job.siren) { const m = sim.movers; for (let i = 0; i < sim.nMover; i++) { const k = i * MOVER; if (m[k + 10] || m[k + 8]) continue; const q = m[k + 7] * OBS, h = sim.obs[q + 4], right = (s[X] - sim.obs[q]) * Math.cos(h) - (s[Z] - sim.obs[q + 1]) * Math.sin(h);
@@ -85,7 +98,7 @@ export class Shift {
     this.inside = Math.abs(side) < 1.5 && Math.abs(on) < 2.6 && turn < 0.5; this.away = Math.hypot(dx, dz);
     if (this.dwell > 0) { this.dwell -= dt; if (this.dwell <= 0) { this.dwell = 0; this.n++; if (this.n >= this.stops.length) { this.done = true; this.events.push('done'); } else { this.guide({ x: s[X], z: s[Z], h: s[H] }); this.events.push('go'); } } return; }
     if (this.side && this.inside && Math.abs(v) < 0.25) { this.visit(null, sim); this.events.push('arrived'); return; }
-    if (this.inside && Math.abs(v) < 0.25) { this.dwell = 2.2; this.events.push('stop'); this.lesson.stopped({ side, turn }); return; }
+    if (this.inside && Math.abs(v) < 0.25) { this.dwell = q.service === 'fuel' ? 4.5 : 2.2; this.events.push('stop'); this.lesson.stopped({ side, turn }); return; }
     const p = project(this.route, s[X], s[Z], this.at, 30); this.at = p.d; this.off = p.off;
     // Took another road? The sat-nav does not argue, it just finds another way.
     this.lost = p.off > 9 ? this.lost + dt : 0; if (this.lost > 1.2 && Math.abs(v) > 0.5) { this.guide({ x: s[X], z: s[Z], h: s[H] }); this.events.push('reroute'); }

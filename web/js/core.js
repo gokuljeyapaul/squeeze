@@ -3,7 +3,7 @@ import { WASM_BASE64 } from './core-wasm.js';
 
 export const STATE = 32, OBS = 6, ZONE = 6, MOVER = 16, DEBRIS = 16;
 // Indices into the car state array (see core/sim.blood).
-export const X = 0, Z = 1, H = 2, V = 3, STEER = 4, SLOPE = 5, BRAKE = 6, SLIP = 7, JOLT = 8, TRAIL = 19, WHEELS = 24;
+export const X = 0, Z = 1, H = 2, V = 3, STEER = 4, SLOPE = 5, BRAKE = 6, SLIP = 7, JOLT = 8, TRAIL = 19, WHEELS = 24, GRIP = 28, WIND = 29, SAIL = 31;
 export const RAD = Math.PI / 180;
 
 // Distances are measured from the rear axle, as on a real car, and match the 3D models.

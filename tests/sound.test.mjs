@@ -39,14 +39,17 @@ test('rain, wet tyres, speed, sliding, passing traffic and the siren each add th
   assert.ok(rain.high > base.high * 3, 'rain'); assert.ok(slide.mid > base.mid * 1.5, 'sliding'); assert.ok(siren.tones > base.tones * 5, `siren: its two notes at ${siren.tones}, ${base.tones} without`); assert.ok(base.mid > still.mid, 'road noise');
   const left = await at('{}', ', near: [{ side: -1, away: 3, speed: 12, closing: 5 }]'); assert.ok(left.l > left.r * 1.15, `a car on the left: ${left.l} left, ${left.r} right`);
 });
+test('the wind can be heard from the seat', async () => {
+  const calm = await rec(3, `a => a.set('car', {})`, `a => a.run({ live: true, speed: 3 })`), wind = await rec(3, `a => a.set('car', { wind: 1 })`, `a => a.run({ live: true, speed: 3 })`); assert.ok(wind.mid > calm.mid * 1.5, `wind ${wind.mid}, calm ${calm.mid}`);
+});
 test('every single sound is loud enough to hear and does not distort', async () => {
-  for (const cue of ['air', 'thunder', 'moo', 'crash', 'scuff', 'thud', 'doors', 'honk', 'beep', 'tap', 'chime', 'ticket', 'blues', 'win', 'bird', 'cricket']) { const r = await rec(1.2, 'a => {}', `(a, t) => { if (!t) a.${cue}(); }`, 0); assert.ok(r.ok && r.peak > (/bird|cricket/.test(cue) ? 0.004 : 0.04), `${cue} peaks at ${r.peak}`); assert.ok(r.peak < 1, `${cue} distorts at ${r.peak}`); }
+  for (const cue of ['air', 'thunder', 'moo', 'crash', 'scuff', 'thud', 'doors', 'honk', 'beep', 'tap', 'chime', 'ticket', 'blues', 'win', 'bird', 'cricket', 'wipe', 'fill']) { const r = await rec(1.2, 'a => {}', `(a, t) => { if (!t) a.${cue}(); }`, 0); assert.ok(r.ok && r.peak > (/bird|cricket/.test(cue) ? 0.004 : 0.04), `${cue} peaks at ${r.peak}`); assert.ok(r.peak < 1, `${cue} distorts at ${r.peak}`); }
 });
 test('mute is silent, and so is a car nobody is driving', async () => {
   const m = await rec(1.5, `a => { a.set('diesel', { rain: 1, town: true }); a.mute(true); }`, `a => a.run({ live: true, speed: 9, throttle: 1 })`, 0.8), off = await rec(1.5, `a => {}`, `a => a.run({ live: false })`, 0.8); assert.ok(m.peak < 0.002, `muted peaks at ${m.peak}`); assert.ok(off.peak < 0.002);
 });
 test('in the game the sound follows the job, the weather and the next turn, and the horn works', async () => {
-  const g = await browser.newPage(); g.errors = []; g.on('pageerror', e => g.errors.push(e.message)); await g.goto(base + '?test&job=bus&shift=1'); await g.waitForFunction(() => window.game?.state === 'menu', null, { timeout: 60000 });
+  const g = await browser.newPage(); g.errors = []; g.on('pageerror', e => g.errors.push(e.message)); await g.goto(base + '?test&job=bus&shift=8'); await g.waitForFunction(() => window.game?.state === 'menu', null, { timeout: 60000 });
   assert.equal(await g.textContent('#sound'), 'Mute'); await g.evaluate(() => { window.said = []; game.audio.say = w => (said.push(w), true); }); await g.click('#play'); const r = await g.evaluate(() => { const a = game.audio; game.frame(120); game.hear(); return { kind: a.kind, scene: a.scene, state: a.ctx?.state, said }; });
   assert.equal(r.kind, 'diesel'); assert.ok(r.scene.storm && r.scene.rain && r.scene.town); assert.equal(r.state, 'running'); assert.match(r.said[0], /(left|right|pull in|stop)/i);
   const horn = await g.evaluate(() => { let n = 0; game.audio.beep = () => n++; dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyH' })); return n; }); assert.equal(horn, 1);

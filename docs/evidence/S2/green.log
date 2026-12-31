@@ -1,37 +1,15 @@
-plan_lint OK: 5 use cases, 35 acceptance IDs, 6 slices, 5 owner-visual items
-✔ committed WASM was built from the committed Blood source (1.052054ms)
-✔ throttle moves the car straight along its heading, and brakes stop it (3.225413ms)
-✔ turning circle matches wheelbase / tan(steer) (7.294536ms)
-✔ driving into a wall is a crash that names the obstacle; creeping into it is a scuff (2.367946ms)
-✔ collision respects rotation: a diagonal post line is missed until really touched (0.197603ms)
-✔ parking sensors report true clearance front and rear (0.174875ms)
-✔ parked means all four corners are inside the bay (0.645686ms)
-✔ a wet patch lengthens braking (0.857716ms)
-✔ a speed breaker jolts at speed and is gentle at a crawl (6.104742ms)
-✔ traffic moves, and waits for you instead of driving through you (13.701503ms)
-ℹ tests 10
-ℹ suites 0
-ℹ pass 10
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 122.639408
-== core: exit 0
-✔ a two-bone limb reaches its target with fixed bone lengths, bending toward the pole (0.739867ms)
-✔ shattering a slab makes many separate chunks that add up to exactly the same volume (128.057581ms)
-✔ traffic follows the car in front: a fast vehicle closes up, then holds a gap (40.969256ms)
-✔ a queue forms behind your stopped car and clears when you leave, with no vehicle ever touching (150.214433ms)
-✔ debris falls, bounces, never sinks into the road, and comes to rest (0.998925ms)
-ℹ tests 5
-ℹ suites 0
-ℹ pass 5
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 611.591369
-== spectacle: exit 0
+# Suites run side by side in rounds; the rules, courier, sky and layout suites were rerun after late fixes.
+== hosts
+✔ committed WASM was built from the committed Blood source (1.689577ms)
+✔ throttle moves the car straight along its heading, and brakes stop it (5.80502ms)
+✔ turning circle matches wheelbase / tan(steer) (16.231067ms)
+✔ driving into a wall is a crash that names the obstacle; creeping into it is a scuff (0.704375ms)
+✔ collision respects rotation: a diagonal post line is missed until really touched (0.248829ms)
+✔ parking sensors report true clearance front and rear (0.296441ms)
+✔ parked means all four corners are inside the bay (0.327485ms)
+✔ a wet patch lengthens braking (1.513379ms)
+✔ a speed breaker jolts at speed and is gentle at a crawl (5.330119ms)
+✔ traffic moves, and waits for you instead of driving through you (23.529807ms)
   out-of-the-gate: beaten in 32 s, 12 legs, 0 direction changes, 203 positions searched
   between-two-hatchbacks: beaten in 25 s, 13 legs, 0 direction changes, 6674 positions searched
   with-an-audience: beaten in 29 s, 15 legs, 1 direction changes, 172599 positions searched
@@ -41,295 +19,61 @@ plan_lint OK: 5 use cases, 35 acceptance IDs, 6 slices, 5 owner-visual items
   last-chai: beaten in 29 s, 15 legs, 1 direction changes, 142622 positions searched
   cloudburst: beaten in 36 s, 16 legs, 0 direction changes, 273 positions searched
   fire-lane: beaten in 32 s, 12 legs, 0 direction changes, 2180 positions searched
-✔ pack and level ids are unique (0.667465ms)
-✔ first-dents/out-of-the-gate: starts clear, not already won, and can be beaten without a scratch (424.805245ms)
-✔ first-dents/between-two-hatchbacks: starts clear, not already won, and can be beaten without a scratch (1279.425966ms)
-✔ first-dents/with-an-audience: starts clear, not already won, and can be beaten without a scratch (22256.715517ms)
-✔ first-dents/basement-two: starts clear, not already won, and can be beaten without a scratch (23710.316734ms)
-✔ first-dents/after-the-rain: starts clear, not already won, and can be beaten without a scratch (948.197002ms)
-✔ first-dents/boxed-in: starts clear, not already won, and can be beaten without a scratch (85.574694ms)
-✔ night-shift/last-chai: starts clear, not already won, and can be beaten without a scratch (14069.880077ms)
-✔ night-shift/cloudburst: starts clear, not already won, and can be beaten without a scratch (164.873414ms)
-✔ night-shift/fire-lane: starts clear, not already won, and can be beaten without a scratch (179.288376ms)
-ℹ tests 10
+✔ pack and level ids are unique (0.849173ms)
+✔ first-dents/out-of-the-gate: starts clear, not already won, and can be beaten without a scratch (338.346323ms)
+✔ first-dents/between-two-hatchbacks: starts clear, not already won, and can be beaten without a scratch (638.099198ms)
+✔ first-dents/with-an-audience: starts clear, not already won, and can be beaten without a scratch (7318.302757ms)
+✔ first-dents/basement-two: starts clear, not already won, and can be beaten without a scratch (6561.002224ms)
+✔ first-dents/after-the-rain: starts clear, not already won, and can be beaten without a scratch (391.978217ms)
+✔ first-dents/boxed-in: starts clear, not already won, and can be beaten without a scratch (54.34379ms)
+✔ night-shift/last-chai: starts clear, not already won, and can be beaten without a scratch (5354.943011ms)
+✔ night-shift/cloudburst: starts clear, not already won, and can be beaten without a scratch (131.345028ms)
+✔ night-shift/fire-lane: starts clear, not already won, and can be beaten without a scratch (94.443397ms)
+✔ a two-bone limb reaches its target with fixed bone lengths, bending toward the pole (9.747423ms)
+✔ shattering a slab makes many separate chunks that add up to exactly the same volume (116.413663ms)
+✔ traffic follows the car in front: a fast vehicle closes up, then holds a gap (56.50425ms)
+✔ a queue forms behind your stopped car and clears when you leave, with no vehicle ever touching (68.227745ms)
+✔ debris falls, bounces, never sinks into the road, and comes to rest (6.406798ms)
+✔ every job goes to a fuel station on some days and a car park on others; long haul does both every time (14.471053ms)
+✔ a station is off the road, and the way in and out never crosses a pavement or a wall (4678.585343ms)
+✔ the job list keeps its place when a station comes in between, and every visit has its own words (206.055671ms)
+ℹ tests 28
 ℹ suites 0
-ℹ pass 10
+ℹ pass 28
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 63320.881887
-== packs: exit 0
-✔ every job has its own lesson, said in plain words before, during and after (499.983797ms)
-✔ long haul: a low loader longer than the lorry, with a different heavy machine on it each time, up and down the mountain (0.26321ms)
-✔ two seconds back passes, sitting on the bumper does not (129.92685ms)
-✔ stopping close and straight passes, stopping skewed or far out does not; so does rushing past stopped cars (20.823678ms)
-✔ bends: slow before the hairpin passes, fast into it does not (285.533918ms)
-✔ taxi: the lesson can be passed on a real shift (20351.186633ms)
-ℹ taxi: 4/4, 0 hits
-✔ lorry: the lesson can be passed on a real shift (24438.400966ms)
-ℹ lorry: 4/4, 0 hits
-✔ commuter: the lesson can be passed on a real shift (16396.300186ms)
-ℹ commuter: 9/9, 0 hits
-✔ courier: the lesson can be passed on a real shift (14542.196457ms)
-ℹ courier: 5/5, 0 hits
-✔ bus: the lesson can be passed on a real shift (8648.971443ms)
-ℹ bus: 10/10, 0 hits
-✔ ambulance: the lesson can be passed on a real shift (6061.159759ms)
-ℹ ambulance: 15/15, 0 hits
-✔ haul: the lesson can be passed on a real shift (18673.272785ms)
-ℹ haul: 4/4, 0 hits
-✔ transporter: the lesson can be passed on a real shift (19854.010801ms)
-ℹ transporter: 3/3, 0 hits
-✔ taxi: a rough driver does not pass it (3590.798978ms)
-ℹ taxi: 0/4
-✔ bus: a rough driver does not pass it (3068.602326ms)
-ℹ bus: 1/6
-✔ transporter: a rough driver does not pass it (20559.445026ms)
-ℹ transporter: 0/3
-✔ there are at least eight different jobs, each with its own vehicle (0.685727ms)
-✔ every day is a different driver, and the same day is the same for everyone (54.852114ms)
-✔ hills hold you back going up and push you going down (41.367571ms)
-✔ a crash costs time and care, and puts you back on the road (185.774358ms)
-✔ the law notices speeding, the wrong side of the road and driving on the pavement, but not a second of either (173.493024ms)
-✔ weaving about costs points, and driving like a film star loses the licence and the pay (2912.654126ms)
-✔ the sat-nav takes you to any place on the map, then back to the job (152.923684ms)
-ℹ tests 23
+ℹ duration_ms 21075.243185
+== rules
+✔ there are at least eight different jobs, each with its own vehicle (0.611106ms)
+✔ every day is a different driver, and the same day is the same for everyone (8.62572ms)
+✔ hills hold you back going up and push you going down (6.161659ms)
+✔ a crash costs time and care, and puts you back on the road (35.80124ms)
+✔ the law notices speeding, the wrong side of the road and driving on the pavement, but not a second of either (38.12635ms)
+✔ weaving about costs points, and driving like a film star loses the licence and the pay (674.247345ms)
+✔ the sat-nav takes you to any place on the map, then back to the job (38.908185ms)
+ℹ tests 7
 ℹ suites 0
-ℹ pass 23
+ℹ pass 7
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 157315.793393
-✔ ambulance: the lesson can be passed on a real shift (18716.00625ms)
-ℹ ambulance: 15/15, 0 hits
-✔ ambulance, shift 1: can be finished on time without a dent (18953.320662ms)
-ℹ ambulance 1: town, clear, cows: 2/2 stops, 134 s of 170 s, care 100, top 32 km/h, climbed 0 m
-✔ ambulance, shift 4: can be finished on time without a dent (35654.104067ms)
-ℹ ambulance 4: pass, night, none: 2/2 stops, 179 s of 350 s, care 100, top 37 km/h, climbed 67 m
-✔ ambulance, shift 5: can be finished on time without a dent (21124.148116ms)
-ℹ ambulance 5: pass, storm, cows: 2/2 stops, 181 s of 350 s, care 100, top 37 km/h, climbed 67 m
-ℹ tests 4
-ℹ suites 0
-ℹ pass 4
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 76030.147534
-✔ bus: the lesson can be passed on a real shift (25568.77269ms)
-ℹ bus: 10/10, 0 hits
-✔ bus: a rough driver does not pass it (15163.777154ms)
-ℹ bus: 1/6
-✔ bus, shift 1: can be finished on time without a dent (26198.626398ms)
-ℹ bus 1: town, storm, none: 4/4 stops, 337 s of 495 s, care 98, top 32 km/h, climbed 0 m
-✔ bus, shift 2: can be finished on time without a dent (14834.240079ms)
-ℹ bus 2: town, night, none: 4/4 stops, 214 s of 345 s, care 97, top 32 km/h, climbed 0 m
-✔ bus, shift 3: can be finished on time without a dent (20793.691371ms)
-ℹ bus 3: town, dusk, none: 4/4 stops, 428 s of 430 s, care 98, top 32 km/h, climbed 0 m
-ℹ tests 5
-ℹ suites 0
-ℹ pass 5
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 62208.06864
-✔ commuter: the lesson can be passed on a real shift (25006.027291ms)
-ℹ commuter: 9/9, 0 hits
-✔ commuter, shift 1: can be finished on time without a dent (17604.58237ms)
-ℹ commuter 1: town, clear, cows: 1/1 stops, 87 s of 140 s, care 100, top 39 km/h, climbed 0 m
-✔ commuter, shift 2: can be finished on time without a dent (21371.132477ms)
-ℹ commuter 2: town, rain, none: 1/1 stops, 104 s of 120 s, care 100, top 37 km/h, climbed 0 m
-✔ commuter, shift 3: can be finished on time without a dent (17649.020917ms)
-ℹ commuter 3: town, clear, none: 1/1 stops, 112 s of 140 s, care 97, top 41 km/h, climbed 0 m
-ℹ tests 4
-ℹ suites 0
-ℹ pass 4
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 56896.15266
-✔ courier: the lesson can be passed on a real shift (31646.252157ms)
-ℹ courier: 5/5, 0 hits
-✔ courier, shift 1: can be finished on time without a dent (32356.774523ms)
-ℹ courier 1: town, mist, cows: 5/5 stops, 311 s of 385 s, care 95, top 40 km/h, climbed 0 m
-✔ courier, shift 2: can be finished on time without a dent (23060.813717ms)
-ℹ courier 2: town, storm, cows: 5/5 stops, 266 s of 305 s, care 99, top 41 km/h, climbed 0 m
-✔ courier, shift 3: can be finished on time without a dent (30063.433053ms)
-ℹ courier 3: town, rain, jam: 5/5 stops, 393 s of 405 s, care 100, top 38 km/h, climbed 0 m
-ℹ tests 4
-ℹ suites 0
-ℹ pass 4
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 85737.673533
-✔ haul: the lesson can be passed on a real shift (71172.287279ms)
-ℹ haul: 4/4, 0 hits
-✔ haul, shift 1: can be finished on time without a dent (70801.021336ms)
-ℹ haul 1: pass, storm, none: 2/2 stops, 183 s of 315 s, care 100, top 38 km/h, climbed 67 m
-✔ haul, shift 2: can be finished on time without a dent (27494.424521ms)
-ℹ haul 2: pass, storm, cows: 2/2 stops, 190 s of 315 s, care 100, top 38 km/h, climbed 67 m
-✔ haul, shift 3: can be finished on time without a dent (21797.750404ms)
-ℹ haul 3: pass, dusk, none: 2/2 stops, 199 s of 315 s, care 100, top 36 km/h, climbed 67 m
-ℹ tests 4
-ℹ suites 0
-ℹ pass 4
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 120341.306889
-✔ lorry: the lesson can be passed on a real shift (27726.734993ms)
-ℹ lorry: 4/4, 0 hits
-✔ lorry, shift 1: can be finished on time without a dent (24116.286335ms)
-ℹ lorry 1: pass, storm, none: 1/1 stops, 182 s of 255 s, care 100, top 37 km/h, climbed 67 m
-✔ lorry, shift 2: can be finished on time without a dent (20679.684132ms)
-ℹ lorry 2: pass, clear, jam: 1/1 stops, 183 s of 255 s, care 100, top 37 km/h, climbed 67 m
-✔ lorry, shift 3: can be finished on time without a dent (16637.20122ms)
-ℹ lorry 3: pass, storm, jam: 1/1 stops, 183 s of 255 s, care 100, top 37 km/h, climbed 67 m
-ℹ tests 4
-ℹ suites 0
-ℹ pass 4
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 61681.075925
-✔ taxi: the lesson can be passed on a real shift (22280.940445ms)
-ℹ taxi: 4/4, 0 hits
-✔ taxi: a rough driver does not pass it (19926.394218ms)
-ℹ taxi: 0/4
-✔ taxi, shift 2: can be finished on time without a dent (22183.054592ms)
-ℹ taxi 2: town, mist, none: 4/4 stops, 238 s of 325 s, care 100, top 41 km/h, climbed 0 m
-✔ taxi, shift 4: can be finished on time without a dent (16352.766317ms)
-ℹ taxi 4: pass, storm, jam: 2/2 stops, 142 s of 300 s, care 99, top 49 km/h, climbed 67 m
-✔ taxi, shift 5: can be finished on time without a dent (15828.098718ms)
-ℹ taxi 5: pass, storm, cows: 2/2 stops, 163 s of 300 s, care 100, top 48 km/h, climbed 67 m
-ℹ tests 5
-ℹ suites 0
-ℹ pass 5
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 54550.203416
-✔ transporter: the lesson can be passed on a real shift (75945.610443ms)
-ℹ transporter: 3/3, 0 hits
-✔ transporter: a rough driver does not pass it (24308.544776ms)
-ℹ transporter: 0/3
-✔ transporter, shift 1: can be finished on time without a dent (75868.009941ms)
-ℹ transporter 1: pass, rain, cows: 3/3 stops, 214 s of 325 s, care 100, top 36 km/h, climbed 67 m
-✔ transporter, shift 2: can be finished on time without a dent (21671.877637ms)
-ℹ transporter 2: pass, clear, cows: 3/3 stops, 214 s of 325 s, care 100, top 36 km/h, climbed 67 m
-✔ transporter, shift 3: can be finished on time without a dent (17025.466014ms)
-ℹ transporter 3: pass, night, none: 3/3 stops, 209 s of 325 s, care 100, top 36 km/h, climbed 67 m
-ℹ tests 5
-ℹ suites 0
-ℹ pass 5
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 114739.692497
-== shifts: exit 0
-(e2e below is a second run: the first failed one check that counted six jobs in the menu where there are now eight; the check was corrected and the suite run again)
-▶ the game in Chromium
-  ✔ the menu says who you are today, lists every job and street, and Drive starts (13868.076812ms)
-  ✔ arrow keys drive the car (15237.951485ms)
-  ✔ on a tight spot a crash counts a dent, and one key puts you back at the start (10827.648923ms)
-  ✔ parking properly wins, awards marks, survives a reload, and leads to the next street (27890.292593ms)
-  ✔ all three mirrors show a picture that changes as the car moves, and V steps through the views (23409.673031ms)
-  ✔ on a phone the touch wheel and pedals drive, and nothing spills off the screen (12822.164544ms)
-  ✔ a shift is played from first stop to pay day, and a crash puts you back on the road (16422.586656ms)
-  ✔ the car transporter empties at three showrooms, and the lesson is taught, scored and remembered (31540.547565ms)
-  ✔ a phone on the dashboard runs live navigation, and tapping it opens the map (7993.486935ms)
-  ✔ the sat-nav shows the way on a map, and takes you anywhere you tap (8636.349292ms)
-  ✔ bad driving is called out at once, costs points and pay, and an empty licence ends the shift (10103.820159ms)
-  ✔ a missing pack gives a plain error screen instead of a blank page (290.996316ms)
-✔ the game in Chromium (91262.796859ms)
-ℹ tests 12
-ℹ suites 1
-ℹ pass 12
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 91561.512971
-== e2e: exit 0
-▶ effects in Chromium
-  ✔ every street draws in every view without a WebGL or shader error (54333.041396ms)
-  ✔ taxi: real models, no shader errors, and three different views (49946.499247ms)
-  ✔ lorry: real models, no shader errors, and three different views (26409.11535ms)
-  ✔ commuter: real models, no shader errors, and three different views (45645.278157ms)
-  ✔ courier: real models, no shader errors, and three different views (48390.156449ms)
-  ✔ bus: real models, no shader errors, and three different views (34772.262929ms)
-  ✔ ambulance: real models, no shader errors, and three different views (37565.412482ms)
-  ✔ haul: real models, no shader errors, and three different views (30456.078546ms)
-  ✔ transporter: real models, no shader errors, and three different views (24344.182741ms)
-  ✔ the hands stay on the wheel through the whole steering range (17558.369033ms)
-  ✔ a hard crash breaks the scenery, bends the car and starts a fire; a retry keeps only the dents (27126.852677ms)
-  ✔ wet roads mirror the street, and puddles sit where the physics has water (36131.808034ms)
-  ✔ at night the headlights, street lamps and fires light the road (25175.516836ms)
-  ✔ motion blur smears the street but not a parked view, and is off for reduced motion (43905.296752ms)
-  ✔ traffic flows without overlapping and the radar follows it (12073.887468ms)
-✔ effects in Chromium (266694.124281ms)
-ℹ tests 15
-ℹ suites 1
-ℹ pass 15
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 267005.041872
-== effects: exit 0
-▶ one page, turned and resized through every screen size, keeps everything visible and apart
-  ✔ small phone 360x640 (205.63666ms)
-  ✔ phone 390x844 (179.893813ms)
-  ✔ phone on its side 844x390 (182.314255ms)
-  ✔ small phone on its side 667x375 (174.497096ms)
-  ✔ tablet 820x1180 (178.024749ms)
-  ✔ tablet on its side 1180x820 (175.583331ms)
-  ✔ laptop 1280x720 (185.960571ms)
-  ✔ desktop 1920x1080 (182.319603ms)
-✔ one page, turned and resized through every screen size, keeps everything visible and apart (7768.905749ms)
-ℹ tests 9
-ℹ suites 0
-ℹ pass 9
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 8070.272006
-== layout: exit 0
-✔ taxi: the phone can be read on every screen (9459.330346ms)
-✔ lorry: the phone can be read on every screen (3203.233634ms)
-✔ commuter: the phone can be read on every screen (4215.812556ms)
-✔ courier: the phone can be read on every screen (2922.488032ms)
-✔ bus: the phone can be read on every screen (2143.244749ms)
-✔ ambulance: the phone can be read on every screen (3554.883167ms)
-✔ haul: the phone can be read on every screen (2791.451311ms)
-✔ transporter: the phone can be read on every screen (3588.382572ms)
-ℹ tests 8
-ℹ suites 0
-ℹ pass 8
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 37239.891139
-== phone: exit 0
-(sound was run again after the siren check was pointed at the siren's real notes)
-✔ every vehicle is heard idling and pulling away, louder under load, and never distorts (714.507481ms)
-✔ the engine climbs through its gears, and a bus growls lower than a hatchback (5.492657ms)
-✔ rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound (525.660226ms)
-✔ every single sound is loud enough to hear and does not distort (863.501162ms)
-✔ mute is silent, and so is a car nobody is driving (112.048914ms)
-✔ in the game the sound follows the job, the weather and the next turn, and the horn works (20726.880156ms)
+ℹ duration_ms 878.07439
+== transporter
+✔ transporter: the lesson can be passed on a real shift (77440.702918ms)
+ℹ transporter: 5/5, 0 hits
+✔ transporter: a rough driver does not pass it (48988.978911ms)
+ℹ transporter: 0/5
+✔ transporter, shift 1: can be finished on time without a dent (82044.821635ms)
+ℹ transporter 1: pass, night, cows: 5/5 stops, 261 s of 380 s, care 100, top 35 km/h, climbed 67 m
+✔ transporter, shift 2: can be finished on time without a dent (45114.582158ms)
+ℹ transporter 2: pass, clear, cows: 5/5 stops, 261 s of 380 s, care 100, top 35 km/h, climbed 67 m
+✔ transporter, shift 3: can be finished on time without a dent (30936.429678ms)
+ℹ transporter 3: pass, mist, none: 5/5 stops, 245 s of 380 s, care 100, top 35 km/h, climbed 67 m
+✔ transporter in wind: can be finished on time without a dent (93738.325048ms)
+ℹ transporter in wind: 306 s of 395 s, care 100, 12 points
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -337,5 +81,265 @@ plan_lint OK: 5 use cases, 35 acceptance IDs, 6 slices, 5 owner-visual items
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 23335.855295
-== sound: exit 0
+ℹ duration_ms 158184.432999
+== haul
+✔ haul: the lesson can be passed on a real shift (74710.59256ms)
+ℹ haul: 4/4, 0 hits
+✔ haul, shift 1: can be finished on time without a dent (69029.765901ms)
+ℹ haul 1: pass, wind, none: 4/4 stops, 235 s of 385 s, care 100, top 36 km/h, climbed 67 m
+✔ haul, shift 2: can be finished on time without a dent (65311.166976ms)
+ℹ haul 2: pass, snow, cows: 4/4 stops, 359 s of 420 s, care 100, top 25 km/h, climbed 67 m
+✔ haul, shift 3: can be finished on time without a dent (32165.2598ms)
+ℹ haul 3: pass, dusk, none: 4/4 stops, 239 s of 375 s, care 100, top 36 km/h, climbed 67 m
+✔ haul in snow: can be finished on time without a dent (101349.039767ms)
+ℹ haul in snow: 359 s of 420 s, care 100, 12 points
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166672.891249
+== bus
+✔ bus: the lesson can be passed on a real shift (23987.705525ms)
+ℹ bus: 9/9, 0 hits
+✔ bus: a rough driver does not pass it (16010.185886ms)
+ℹ bus: 3/11
+✔ bus, shift 1: can be finished on time without a dent (25159.26678ms)
+ℹ bus 1: town, wind, none: 5/5 stops, 485 s of 765 s, care 97, top 31 km/h, climbed 0 m
+✔ bus, shift 2: can be finished on time without a dent (9471.921941ms)
+ℹ bus 2: town, mist, none: 5/5 stops, 308 s of 465 s, care 97, top 32 km/h, climbed 0 m
+✔ bus, shift 3: can be finished on time without a dent (12155.71971ms)
+ℹ bus 3: town, rain, none: 5/5 stops, 436 s of 580 s, care 97, top 27 km/h, climbed 0 m
+✔ bus in snow: can be finished on time without a dent (23460.562991ms)
+ℹ bus in snow: 467 s of 535 s, care 97, 12 points
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47040.708528
+== lorry
+✔ lorry: the lesson can be passed on a real shift (20175.356567ms)
+ℹ lorry: 4/4, 0 hits
+✔ lorry, shift 1: can be finished on time without a dent (18727.539727ms)
+ℹ lorry 1: pass, wind, none: 2/2 stops, 217 s of 295 s, care 100, top 35 km/h, climbed 67 m
+✔ lorry, shift 2: can be finished on time without a dent (13990.135984ms)
+ℹ lorry 2: pass, clear, jam: 2/2 stops, 200 s of 295 s, care 100, top 37 km/h, climbed 67 m
+✔ lorry, shift 3: can be finished on time without a dent (14170.189307ms)
+ℹ lorry 3: pass, wind, jam: 2/2 stops, 220 s of 310 s, care 100, top 34 km/h, climbed 67 m
+✔ lorry in wind: can be finished on time without a dent (20031.31694ms)
+ℹ lorry in wind: 215 s of 310 s, care 100, 12 points
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47277.753617
+== courier
+✔ courier: the lesson can be passed on a real shift (18799.864868ms)
+ℹ courier: 6/6, 0 hits
+✔ courier, shift 1: can be finished on time without a dent (18909.043258ms)
+ℹ courier 1: town, storm, cows: 6/6 stops, 419 s of 480 s, care 100, top 32 km/h, climbed 0 m
+✔ courier, shift 2: can be finished on time without a dent (9425.474947ms)
+ℹ courier 2: town, wind, cows: 6/6 stops, 355 s of 435 s, care 99, top 39 km/h, climbed 0 m
+✔ courier, shift 3: can be finished on time without a dent (22581.477073ms)
+ℹ courier 3: town, night, jam: 6/6 stops, 551 s of 580 s, care 100, top 39 km/h, climbed 0 m
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51030.504513
+== taxi
+✔ taxi: the lesson can be passed on a real shift (26392.045124ms)
+ℹ taxi: 5/5, 0 hits
+✔ taxi: a rough driver does not pass it (15348.562365ms)
+ℹ taxi: 0/5
+✔ taxi, shift 2: can be finished on time without a dent (22356.583268ms)
+ℹ taxi 2: town, snow, none: 5/5 stops, 380 s of 440 s, care 100, top 27 km/h, climbed 0 m
+✔ taxi, shift 4: can be finished on time without a dent (12869.88831ms)
+ℹ taxi 4: pass, wind, jam: 3/3 stops, 168 s of 350 s, care 99, top 46 km/h, climbed 67 m
+✔ taxi, shift 5: can be finished on time without a dent (13163.713373ms)
+ℹ taxi 5: pass, snow, cows: 3/3 stops, 239 s of 375 s, care 100, top 31 km/h, climbed 67 m
+✔ taxi in snow: can be finished on time without a dent (27054.862397ms)
+ℹ taxi in snow: 380 s of 440 s, care 100, 12 points
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48759.388105
+== ambulance
+✔ ambulance: the lesson can be passed on a real shift (14060.043425ms)
+ℹ ambulance: 16/16, 0 hits
+✔ ambulance, shift 1: can be finished on time without a dent (13361.030864ms)
+ℹ ambulance 1: town, dusk, cows: 3/3 stops, 182 s of 280 s, care 100, top 32 km/h, climbed 0 m
+✔ ambulance, shift 4: can be finished on time without a dent (15667.801103ms)
+ℹ ambulance 4: pass, storm, none: 3/3 stops, 250 s of 405 s, care 100, top 29 km/h, climbed 67 m
+✔ ambulance, shift 5: can be finished on time without a dent (17869.238234ms)
+ℹ ambulance 5: pass, wind, cows: 3/3 stops, 231 s of 395 s, care 100, top 36 km/h, climbed 67 m
+✔ ambulance in wind: can be finished on time without a dent (15835.404358ms)
+ℹ ambulance in wind: 220 s of 255 s, care 100, 12 points
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47100.683521
+== commuter
+✔ commuter: the lesson can be passed on a real shift (17202.68272ms)
+ℹ commuter: 8/8, 0 hits
+✔ commuter, shift 1: can be finished on time without a dent (16781.170038ms)
+ℹ commuter 1: town, clear, cows: 2/2 stops, 211 s of 245 s, care 99, top 38 km/h, climbed 0 m
+✔ commuter, shift 2: can be finished on time without a dent (7871.720946ms)
+ℹ commuter 2: town, wind, none: 2/2 stops, 166 s of 275 s, care 100, top 38 km/h, climbed 0 m
+✔ commuter, shift 3: can be finished on time without a dent (6684.789362ms)
+ℹ commuter 3: town, wind, none: 2/2 stops, 207 s of 255 s, care 99, top 39 km/h, climbed 0 m
+✔ commuter in snow: can be finished on time without a dent (12640.233498ms)
+ℹ commuter in snow: 193 s of 300 s, care 100, 12 points
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31437.710131
+== e2e
+▶ the game in Chromium
+  ✔ the menu says who you are today, lists every job and street, and Drive starts (20206.954973ms)
+  ✔ arrow keys drive the car (24807.53596ms)
+  ✔ on a tight spot a crash counts a dent, and one key puts you back at the start (17496.851481ms)
+  ✔ parking properly wins, awards marks, survives a reload, and leads to the next street (40116.972901ms)
+  ✔ all three mirrors show a picture that changes as the car moves, and V steps through the views (32602.903579ms)
+  ✔ on a phone the touch wheel and pedals drive, and nothing spills off the screen (22021.578494ms)
+  ✔ a shift is played from first stop to pay day, and a crash puts you back on the road (33097.567429ms)
+  ✔ the car transporter empties at three showrooms, and the lesson is taught, scored and remembered (49631.021442ms)
+  ✔ a phone on the dashboard runs live navigation, and tapping it opens the map (13222.223895ms)
+  ✔ the sat-nav shows the way on a map, and takes you anywhere you tap (14062.731392ms)
+  ✔ bad driving is called out at once, costs points and pay, and an empty licence ends the shift (13335.419967ms)
+  ✔ a missing pack gives a plain error screen instead of a blank page (470.49572ms)
+✔ the game in Chromium (144026.227068ms)
+ℹ tests 12
+ℹ suites 1
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144433.509403
+== effects
+▶ effects in Chromium
+  ✔ every street draws in every view without a WebGL or shader error (86286.177679ms)
+  ✔ taxi: real models, no shader errors, and three different views (56813.927174ms)
+  ✔ lorry: real models, no shader errors, and three different views (32352.634877ms)
+  ✔ commuter: real models, no shader errors, and three different views (36276.206585ms)
+  ✔ courier: real models, no shader errors, and three different views (68349.217473ms)
+  ✔ bus: real models, no shader errors, and three different views (96739.906154ms)
+  ✔ ambulance: real models, no shader errors, and three different views (76130.195211ms)
+  ✔ haul: real models, no shader errors, and three different views (32829.426323ms)
+  ✔ transporter: real models, no shader errors, and three different views (40943.765743ms)
+  ✔ the hands stay on the wheel through the whole steering range (24752.40453ms)
+  ✔ a hard crash breaks the scenery, bends the car and starts a fire; a retry keeps only the dents (35536.575207ms)
+  ✔ wet roads mirror the street, and puddles sit where the physics has water (50317.482517ms)
+  ✔ at night the headlights, street lamps and fires light the road (37042.054633ms)
+  ✔ motion blur smears the street but not a parked view, and is off for reduced motion (67904.235043ms)
+  ✔ traffic flows without overlapping and the radar follows it (19524.907779ms)
+✔ effects in Chromium (395108.277659ms)
+ℹ tests 15
+ℹ suites 1
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 395547.283891
+== sky
+✔ you can choose the weather on the menu, and the shift starts in it (240.752441ms)
+✔ snow lies on the ground and not on a sunny day, and keeps falling (6839.352839ms)
+✔ rain gathers on the windscreen, and the wipers sweep it off (11339.739917ms)
+✔ the wipers start by themselves in the wet, and have their own switch (154.895581ms)
+✔ trees bend in the wind (3687.224112ms)
+✔ none of the weather breaks a shader (10288.023702ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45401.865323
+== layout
+▶ one page, turned and resized through every screen size, keeps everything visible and apart
+  ✔ small phone 360x640 (268.273209ms)
+  ✔ phone 390x844 (200.537209ms)
+  ✔ phone on its side 844x390 (194.52312ms)
+  ✔ small phone on its side 667x375 (194.59409ms)
+  ✔ tablet 820x1180 (190.476247ms)
+  ✔ tablet on its side 1180x820 (192.904166ms)
+  ✔ laptop 1280x720 (201.190858ms)
+  ✔ desktop 1920x1080 (208.301871ms)
+✔ one page, turned and resized through every screen size, keeps everything visible and apart (11285.719381ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11693.487829
+== phone
+▶ one page, turned and resized through every screen size, keeps everything visible and apart
+  ✔ small phone 360x640 (346.222919ms)
+  ✔ phone 390x844 (252.596619ms)
+  ✔ phone on its side 844x390 (257.460862ms)
+  ✔ small phone on its side 667x375 (243.128856ms)
+  ✔ tablet 820x1180 (267.617123ms)
+  ✔ tablet on its side 1180x820 (238.308722ms)
+  ✔ laptop 1280x720 (290.20193ms)
+  ✔ desktop 1920x1080 (237.786925ms)
+✔ one page, turned and resized through every screen size, keeps everything visible and apart (19342.517405ms)
+✔ taxi: the phone can be read on every screen (15162.374374ms)
+✔ lorry: the phone can be read on every screen (4571.040135ms)
+✔ commuter: the phone can be read on every screen (6452.530002ms)
+✔ courier: the phone can be read on every screen (3955.184007ms)
+✔ bus: the phone can be read on every screen (2637.004775ms)
+✔ ambulance: the phone can be read on every screen (4844.332759ms)
+✔ haul: the phone can be read on every screen (3845.311282ms)
+✔ transporter: the phone can be read on every screen (6466.291548ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65582.022668
+== sound
+✔ every vehicle is heard idling and pulling away, louder under load, and never distorts (884.955042ms)
+✔ the engine climbs through its gears, and a bus growls lower than a hatchback (11.969702ms)
+✔ rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound (662.494121ms)
+✔ the wind can be heard from the seat (319.525116ms)
+✔ every single sound is loud enough to hear and does not distort (1261.830432ms)
+✔ mute is silent, and so is a car nobody is driving (127.884626ms)
+✔ in the game the sound follows the job, the weather and the next turn, and the horn works (32047.912427ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35893.156834

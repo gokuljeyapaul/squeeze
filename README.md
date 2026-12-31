@@ -17,6 +17,14 @@ You’ll fit. Probably. A browser driving game where you are a different driver 
 
 ![New cars leaving the port](docs/evidence/S2/port.jpg)
 
+![Filling up at a truck stop](docs/evidence/S2/truck-stop.jpg)
+
+Every shift calls at a fuel station or a car park. You turn off the road, stop at the pump or in a bay, and pull back out into the traffic. Long-haul drivers do both.
+
+The weather can be sunny, wet, snowy, windy, misty, dark or thundery. Rain and snow make stopping longer, gusts push tall vehicles about, and the windscreen needs its wipers. Change the weather on the menu if you like.
+
+![Rain on the windscreen](docs/evidence/S2/wipers.jpg)
+
 Every day picks a job, a place, the weather and some trouble. You can also pick any job yourself, or one of nine tight streets. A crash costs 12 seconds, then you drive on.
 
 Every job also teaches one real habit, such as braking before a bend or keeping two seconds back. You are told how before you set off, reminded as it comes up, and scored on what you did.
@@ -36,6 +44,7 @@ You start each shift with 12 points on your licence. Speeding, the wrong side of
 | M, or click the phone | open the map and choose where to go |
 | Q, E, or drag | look around |
 | L | headlights |
+| F | wipers: auto, fast, off |
 | R | restart, or carry on after a crash |
 
 On a phone or tablet, held either way: wheel on the left, pedals on the right.

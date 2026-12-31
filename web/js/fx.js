@@ -13,20 +13,21 @@ float fbm3(vec3 p){ return noise3(p)*.5+noise3(p*2.03)*.27+noise3(p*4.1)*.15; }`
 // Road material. Water collects in low spots, darkens the tarmac around it, ripples under rain and
 // mirrors the street, all in one standard material so every lamp still lights it.
 export class WetRoad {
-  constructor() { this.u = { uTime: { value: 0 }, uWet: { value: 0 }, uRain: { value: 0 }, uReflect: { value: null }, uReflectOn: { value: 0 }, uReflectM: { value: new THREE.Matrix4() }, uPools: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0, 0)) } };
+  constructor() { this.u = { uTime: { value: 0 }, uWet: { value: 0 }, uRain: { value: 0 }, uLying: SNOW, uReflect: { value: null }, uReflectOn: { value: 0 }, uReflectM: { value: new THREE.Matrix4() }, uPools: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0, 0)) } };
     this.cam = new THREE.PerspectiveCamera(); this.plane = [new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.03)]; }
   resize(w, h) { this.rt?.dispose(); this.rt = new THREE.WebGLRenderTarget(Math.max(64, w >> 1), Math.max(64, h >> 1), { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); this.u.uReflect.value = this.rt.texture; }
   material(o) {
-    const m = new THREE.MeshStandardMaterial(o); m.customProgramCacheKey = () => 'wetroad';
+    const m = new THREE.MeshStandardMaterial(o); m.customProgramCacheKey = () => 'wetroad'; m.userData.road = true;
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, this.u);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRoad;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRoad=(modelMatrix*vec4(position,1.)).xyz;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying vec3 vRoad; uniform float uTime,uWet,uRain,uReflectOn; uniform sampler2D uReflect; uniform mat4 uReflectM; uniform vec4 uPools[6]; float gPool; vec2 gTilt; ${NOISE}
+        varying vec3 vRoad; uniform float uTime,uWet,uRain,uReflectOn,uLying; uniform sampler2D uReflect; uniform mat4 uReflectM; uniform vec4 uPools[6]; float gPool; vec2 gTilt; ${NOISE}
         vec2 rings(vec2 p){ vec2 t=vec2(0.); for(int k=0;k<2;k++){ vec2 q=p*(1.7+float(k)*1.1)+float(k)*7.3, c=floor(q), f=fract(q)-.5; float h=hash3(vec3(c,float(k))), a=fract(uTime*(.7+h*.5)+h*9.), d=length(f-(h-.5)*.5); t+=normalize(f+1e-4)*sin((d-a*.5)*46.)*smoothstep(.09,0.,abs(d-a*.5))*(1.-a); } return t; }`)
         .replace('#include <map_fragment>', `#include <map_fragment>
         float low=fbm3(vec3(vRoad.xz*.33,3.)); gPool=smoothstep(.47,.56,low); for(int i=0;i<6;i++){ vec4 b=uPools[i]; if(b.z>0.){ vec2 q=(vRoad.xz-b.xy)/b.zw; gPool=max(gPool,smoothstep(1.12,.86,length(q)+.12*noise3(vec3(vRoad.xz*1.7,1.)))); } }
         gPool*=uWet; float damp=uWet*(.55+.45*smoothstep(.3,.5,low)); diffuseColor.rgb*=1.-damp*.5; diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.55,gPool);
+        if(uLying>0.){ float lie=smoothstep(.3,.62,fbm3(vec3(vRoad.xz*.21,5.))+.22*noise3(vec3(vRoad.xz*2.7,2.))); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.82,.88),lie*.8*uLying); }
         gTilt=(rings(vRoad.xz)*.055*uRain+(vec2(noise3(vec3(vRoad.xz*2.4,uTime*.6)),noise3(vec3(vRoad.zx*2.4,uTime*.6+4.)))-.46)*.03)*gPool+(vec2(noise3(vec3(vRoad.xz*21.,1.)),noise3(vec3(vRoad.xz*21.,8.)))-.46)*.12*uWet*(1.-gPool);`)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(roughnessFactor,.34,damp),.05,gPool);')
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(normal+(viewMatrix*vec4(gTilt.x,0.,gTilt.y,0.)).xyz);')
@@ -68,13 +69,32 @@ export class Fire {
   get flicker() { const t = this.u.uTime.value * 11 + this.u.uSeed.value; return this.u.uPower.value * (0.82 + 0.1 * Math.sin(t) + 0.08 * Math.sin(t * 2.7) + 0.06 * Math.sin(t * 6.1)); }
 }
 
-export function rain(count) {
+export function rain(count, air) {
   const r = rng(5), pos = [], tip = []; for (let i = 0; i < count; i++) { const p = [r(), r(), r()]; pos.push(...p, ...p); tip.push(0, 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('tip', new THREE.Float32BufferAttribute(tip, 1));
-  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uTime: { value: 0 }, uAt: { value: new THREE.Vector3() } },
-    vertexShader: 'attribute float tip; uniform float uTime; uniform vec3 uAt; varying float vA; void main(){ vec3 s=vec3(26.,11.,26.); vec3 p=position*s; p.y-=uTime*(9.+position.x*4.); p.x+=uTime*.8; p=mod(p-uAt,s)-s*.5+uAt; p.y+=3.5-uAt.y+uAt.y*.0; p+=vec3(-.02,.34,0.)*tip; vA=(1.-tip)*.35+.1; float d=distance(p,cameraPosition); vA*=smoothstep(1.2,3.,d); gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }',
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uTime: { value: 0 }, uAt: { value: new THREE.Vector3() }, uAir: air },
+    vertexShader: 'attribute float tip; uniform vec3 uAir; uniform float uTime; uniform vec3 uAt; varying float vA; void main(){ vec3 s=vec3(26.,11.,26.); vec3 p=position*s; p.y-=uTime*(9.+position.x*4.); p.x+=uTime*.8; p=mod(p-uAt,s)-s*.5+uAt; p.y+=3.5; p+=vec3(-.02-uAir.x*.022,.34,-uAir.y*.022)*tip; vA=(1.-tip)*.35+.1; float d=distance(p,cameraPosition); vA*=smoothstep(1.2,3.,d); gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }',
     fragmentShader: 'varying float vA; void main(){ gl_FragColor=vec4(vec3(.72,.78,.84),vA); }' });
   const l = new THREE.LineSegments(g, m); l.frustumCulled = false; return l;
+}
+
+// Snow and blown leaves: soft specks that wander on the wind in a box that travels with you.
+export function flakes(count, air, { size, fall, drift, colours }) {
+  const r = rng(9), pos = [], col = [], c = new THREE.Color(); for (let i = 0; i < count; i++) { pos.push(r(), r(), r()); c.set(colours[Math.floor(r() * colours.length)]); col.push(c.r, c.g, c.b); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('tint', new THREE.Float32BufferAttribute(col, 3));
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uTime: { value: 0 }, uAt: { value: new THREE.Vector3() }, uAir: air, uSize: { value: size }, uScale: { value: 400 } },
+    vertexShader: `attribute vec3 tint; uniform float uTime,uSize,uScale; uniform vec3 uAt,uAir; varying vec4 vC; void main(){ vec3 s=vec3(30.,12.,30.), p=position*s; float k=.7+position.x*.6; p.y-=uTime*${fall.toFixed(2)}*k; p.xz+=uAir.xy*uTime*${drift.toFixed(2)}*k; p.x+=sin(uTime*1.3+position.z*40.)*.35; p.z+=cos(uTime*1.1+position.x*40.)*.35; p=mod(p-uAt,s)-s*.5+uAt; p.y+=4.; vec4 q=viewMatrix*vec4(p,1.); float d=-q.z; vC=vec4(tint,smoothstep(1.,2.4,d)*(1.-smoothstep(12.,17.,d))); gl_Position=projectionMatrix*q; gl_PointSize=clamp(uSize*(.6+position.z*.8)*uScale/max(d,.5),1.,40.); }`,
+    fragmentShader: 'varying vec4 vC; void main(){ float d=length(gl_PointCoord-.5); gl_FragColor=vec4(vC.rgb,vC.a*smoothstep(.5,.22,d)); }' });
+  const o = new THREE.Points(g, m); o.frustumCulled = false; return o;
+}
+// Snow that lies on whatever faces the sky, on any material the scenery uses.
+export const SNOW = { value: 0 };
+export function snowy(scene) {
+  scene.traverse(o => { for (const m of [o.material].flat()) { if (!m?.isMeshStandardMaterial || m.transparent && !m.alphaTest || m.onBeforeCompile.snow || m.userData.road) continue; const base = m.onBeforeCompile, key = base.toString() + 'snow';
+    m.onBeforeCompile = (s, r) => { base.call(m, s, r); s.uniforms.uSnow = SNOW; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uSnow;').replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      #ifndef FLAT_SHADED
+      if(uSnow>0.){ float lie=smoothstep(.35,.75,dot(normalize(vNormal),(viewMatrix*vec4(0.,1.,0.,0.)).xyz)*faceDirection)*uSnow; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.84,.88,.94),lie*.93); roughnessFactor=mix(roughnessFactor,.85,lie); }
+      #endif`); }; m.onBeforeCompile.snow = true; m.customProgramCacheKey = () => key; m.needsUpdate = true; } });
 }
 
 // Loose pieces: Voronoi chunks cut from what was hit, moved by the Blood debris solver.

@@ -2,10 +2,13 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { prop, cabin, mat, canvasTexture, stripes, box } from './models.js';
 import { gather, farOf, Fleet, vehicleOf, MODEL_OF } from './assets.js';
-import { drawTown, drawPass, drawPlots, metres, scaled, NEAR } from './scenery.js';
+import { drawTown, drawPass, drawPlots, metres, scaled, NEAR, AIR } from './scenery.js';
 import { Sky } from './sky.js';
 import { PROPS } from './level.js';
-import { WetRoad, Fire, Finish, Breakage, rain } from './fx.js';
+import { drawStations } from './station.js';
+import { WetRoad, Fire, Finish, Breakage, rain, flakes, snowy, SNOW } from './fx.js';
+import { Windscreen } from './screen.js';
+import { gust } from './shift.js';
 import { dent } from './carbody.js';
 import { X, Z, H, V, STEER, SLOPE, TRAIL, WHEELS, RAD, MOVER } from './core.js';
 
@@ -22,6 +25,8 @@ const THEMES = {
   nightfall: { sky: ['#070d1f', '#28304c'], fog: '#1d2742', near: 40, far: 330, sun: '#a9c0ff', power: 1.15, dir: [-9, 18, 8], fill: ['#7285bd', '#3a3530', 1.35], night: true, cover: 0.42, cloud: ['#2c3550', '#10162a'] },
   mist: { sky: ['#a9b9c3', '#dfe3e0'], fog: '#d5dad8', near: 8, far: 135, sun: '#fff3dc', power: 1.7, dir: [-18, 12, 12], fill: ['#dbe5ea', '#8d897c', 1.2], cover: 0.8, cloud: ['#eceeea', '#c3ccd0'], mist: true, dim: true },
   tempest: { sky: ['#0b111c', '#2a313d'], fog: '#1d2430', near: 14, far: 150, sun: '#b4c6e6', power: 0.9, dir: [7, 18, 9], fill: ['#7f90b5', '#3a3632', 1.5], night: true, wet: 1, rain: 1, cover: 1, cloud: ['#2b3340', '#10151e'] },
+  snow: { sky: ['#8f9dab', '#dbe1e6'], fog: '#ccd4db', near: 18, far: 200, sun: '#fff6e8', power: 1.25, dir: [-12, 20, 10], fill: ['#dfe8f0', '#aab0b6', 1.35], cover: 0.95, cloud: ['#d9dfe5', '#9aa6b2'], snow: 1, dim: true },
+  gale: { sky: ['#4b7fb4', '#d5dfe4'], fog: '#c9d3d6', near: 90, far: 520, sun: '#fff0d6', power: 2.7, dir: [-16, 20, 14], fill: ['#c3d6e4', '#7f7a68', 0.85], cover: 0.68, cloud: ['#f4f5f4', '#8794a2'], gale: 1 },
   basement: { sky: ['#34383c', '#34383c'], fog: '#34383c', near: 16, far: 46, sun: '#fff4dc', power: 0.9, dir: [2, 14, 3], fill: ['#e9efe9', '#6f6a60', 1.25], ground: '#83807a', road: '#83807a' },
 };
 
@@ -90,7 +95,7 @@ export class View {
     const beam = this.beam = new THREE.SpotLight('#fff0d0', 0, this.far ? 70 : 34, 0.5, 0.6, 1.25); beam.castShadow = true; beam.shadow.mapSize.set(1024, 1024); beam.shadow.bias = -0.002; beam.shadow.camera.near = 0.4; s.add(beam, beam.target);
     this.brakeGlow = new THREE.PointLight('#ff2a18', 0, 7, 1.8); s.add(this.brakeGlow);
     this.wet.u.uWet.value = T.wet ?? 0; this.wet.u.uRain.value = T.rain ?? 0; this.wet.setPools((level.zones ?? []).filter(z => z.t === 'water'));
-    if (T.rain) s.add(this.drops = rain(Math.round(1700 * T.rain))); else this.drops = null;
+    if (T.rain) s.add(this.drops = rain(Math.round(1700 * T.rain), AIR)); else if (T.snow) s.add(this.drops = flakes(4200, AIR, { size: 0.05, fall: 1.35, drift: 0.8, colours: ['#ffffff', '#f1f5fa'] })); else if (T.gale) s.add(this.drops = flakes(150, AIR, { size: 0.085, fall: 0.5, drift: 0.75, colours: ['#a4732c', '#7d8a3a', '#b8933f', '#6d4a22'] })); else this.drops = null; SNOW.value = T.snow ?? 0; this.air = AIR;
     this.broken.clear(); s.add(this.broken.group);
     if (built.map === 'town') drawTown(s, built, art, this.wet, T.night); else if (built.map === 'pass') { drawPass(s, built, art, this.wet); if (built.port) drawPort(s, built, art, T.night); } else {
       this.flat(0, 0, 500, 500, 0, -0.03, new THREE.MeshStandardMaterial({ ...scaled(art.surfaces.hill, 6), color: T.ground, roughness: 1 }), true);
@@ -101,19 +106,20 @@ export class View {
       });
       drawPlots(s, built.things, art, T.night);
     }
+    if (built.stations?.length) this.sources.push(...drawStations(s, built, art, this.wet, T.night));
     for (const b of level.bays ?? []) for (let i = 0; i <= b.n; i++) this.flat(b.x + (i - 0.5) * b.w, b.z, 0.09, b.l, 0, 0.006, mat('#efeadb'));
     for (const z of level.zones ?? []) this.zone(z);
     this.goal(level.goal);
-    this.tall = [];
-    this.fleet = new Fleet(art.models, built.things); s.add(this.fleet.group); this.still0 = built.things.map(p => [p.x, 0, p.z, (p.r ?? 0) * RAD, 0]);
+    snowy(s); this.tall = []; this.canopies = []; s.traverse(o => { if (o.userData.canopy) this.canopies.push(o); });
+    this.fleet = new Fleet(art.models, built.things); s.add(this.fleet.group); this.still0 = built.things.map(p => [p.x, p.model ? p.y ?? 0 : 0, p.z, (p.r ?? 0) * RAD, p.model ? p.pitch ?? 0 : 0]);
     this.things = built.things.map((p, i) => {
       const a = (p.r ?? 0) * RAD, night = T.night || T.dim; let g = null;
       if (p.t === 'cow') g = this.cow(art.models.cow);
       else if (p.t === 'tree' && !built.map) g = vehicleOf(art.models.t_ash, 0.7).group;
       else if (p.t === 'lamp' && !built.map) { g = new THREE.Group(); const l = vehicleOf(art.models.s_lamp).group; l.rotation.y = -Math.PI / 2; g.add(l); }
-      else if (!p.model && !['tree', 'lamp', 'building', 'stone', 'rail', 'bench'].includes(p.t) && !(p.t === 'wall' && p.h <= 2)) g = prop(p);
+      else if (!p.model && !['tree', 'lamp', 'building', 'stone', 'rail', 'bench', 'pump'].includes(p.t) && !(p.t === 'wall' && p.h <= 2)) g = prop(p);
       if (g) { g.position.set(p.x, built.map ? 0.0 : 0, p.z); g.rotation.y = a; s.add(g); if (g.userData.tall || p.t === 'tree' || p.t === 'lamp') this.tall.push(g); }
-      if (p.t === 'lamp' && T.night) this.sources.push({ p: new THREE.Vector3(p.x - Math.sin(a) * 1.2, 4.7, p.z - Math.cos(a) * 1.2), c: '#ffc27a', i: built.map ? 60 : 34 });
+      if (p.t === 'lamp' && !p.sign && T.night) this.sources.push({ p: new THREE.Vector3(p.x - Math.sin(a) * 1.2, 4.7, p.z - Math.cos(a) * 1.2), c: '#ffc27a', i: built.map ? 60 : 34 });
       if (p.t === 'brazier') { const f = new Fire(0.62); f.u.uPower.value = 1; f.mesh.position.set(p.x, 0.62, p.z); s.add(f.mesh); this.fires.push(f); this.sources.push({ p: new THREE.Vector3(p.x, 1.35, p.z), c: '#ff8a35', i: 16, fire: f }); }
       if (p.mover && p.model && p.model !== 'trailer' && night) { const h = new THREE.Group(); h.position.set(p.x, 0, p.z); this.headlamps(h, p); s.add(h); (this.halos ??= []); this.halos[i] = h; }
       return g;
@@ -127,7 +133,7 @@ export class View {
     if (v.color === '#c22a1e') this.shell.traverse(o => { if (/PaintClean/.test(o.material?.name)) { o.material = o.material.clone(); o.material.metalness = 0.4; o.material.roughness = 0.28; } });
     this.glow = new THREE.Mesh(new THREE.PlaneGeometry(9, 26).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: canvasTexture(128, 256, c => { const im = c.createImageData(128, 256); for (let y = 0; y < 256; y++) for (let x = 0; x < 128; x++) { const far = 1 - y / 256, w = 0.2 + far * 0.75, u = Math.abs(x / 64 - 1) / w, a = Math.max(0, 1 - u * u) ** 2 * Math.min(1, far * 9) * (1 - far) ** 1.4 * 0.62, k = (y * 128 + x) * 4; im.data[k] = 255; im.data[k + 1] = 230; im.data[k + 2] = 186; im.data[k + 3] = a * 255; } c.putImageData(im, 0, 0); }), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); this.glow.position.set(0, 0.05, -v.front - 11.5); this.car.add(this.glow);
     this.trailer = null; if (v.tow) { const own = v.tow.deck, t = own ? haulTrailer(v.tow, art.models, built.load) : vehicleOf(art.models[v.model], 1, { trailer: true }); this.trailer = new THREE.Group(); this.trailer.rotation.order = 'YXZ'; if (!own) t.group.position.z = -(5.04 - v.tow.axle); t.group.traverse(o => o.layers.set(EXTERIOR)); this.trailer.add(t.group); this.trailer.userData = t; s.add(this.trailer); }
-    this.cockpit = cabin(v, art.models, this.body); this.phone ??= new Phone(); this.cockpit.group.add(this.phone.group); this.phone.group.visible = !!built.map; this.spot = null; this.cockpit.group.traverse(o => o.layers.set(INTERIOR)); this.car.add(this.cockpit.group); this.panes = []; this.car.traverse(o => { if (o.userData.glass) { o.material = o.material.clone(); this.panes.push(o.material); o.userData.opacity = o.material.opacity; } });
+    this.cockpit = cabin(v, art.models, this.body); this.phone ??= new Phone(); this.cockpit.group.add(this.phone.group); this.phone.group.visible = !!built.map; this.spot = null; this.cockpit.group.traverse(o => o.layers.set(INTERIOR)); this.car.add(this.cockpit.group); this.screen = new Windscreen(v, this.cockpit.eye, T, INTERIOR); this.car.add(this.screen.group); this.panes = []; this.car.traverse(o => { if (o.userData.glass) { o.material = o.material.clone(); this.panes.push(o.material); o.userData.opacity = o.material.opacity; } });
     const e = this.cockpit.eye, place = { centre: v.cab ? [0, v.height - 0.35, v.rear + (v.tow ? v.tow.axle + v.tow.tail + 1.8 : 0.1), 0, -0.12] : [0, e.y + 0.12, e.z - 0.1, 0, -0.035], left: [-v.halfW - 0.16, e.y - 0.1, e.z - 0.62, -0.2, -0.13], right: [v.halfW + 0.16, e.y - 0.1, e.z - 0.62, 0.2, -0.13] };
     for (const m of this.mirrors) { const [x, y, z, yaw, pitch] = place[m.name]; this.car.add(m.cam); m.cam.position.set(x, y, z); m.cam.rotation.set(pitch, Math.PI + yaw, 0, 'YXZ'); }
     this.marks = []; this.topPos.set(0, 0, 0); s.traverse(o => { if (o.isLight) o.layers.enableAll(); }); this.look.yaw = this.look.pitch = 0; this.snap = this.snap2 = true; this.ignite = 0;
@@ -222,7 +228,7 @@ export class View {
     this.broken.burst({ ...base, at, y: 0.66, half: [0.28, 0.11, 0.05], turn: s[H], count: 16, material: lamps, spread: 1.6 });
     this.broken.burst({ ...base, seed: base.seed + 5, at, y: 0.42, half: [0.4, 0.09, 0.05], turn: s[H], count: 7, material: mat(v.color, { roughness: 0.5 }), spread: 1.4 });
     const deep = Math.min(o[2], o[3]), wide = Math.min(0.95, Math.max(o[2], o[3])), t = thing.t;
-    const colour = { wall: '#c9876a', building: thing.c ?? '#d9c48a', pillar: '#c7c4bb', kerb: '#8b8882', cone: '#e8541e', bin: '#2f7a45', bollard: '#f0bf2c', brazier: '#4a3b33', tree: '#6e5440', lamp: '#6b7478', stone: '#77736b', rail: '#b9bfc4', bench: '#6e4a30' }[t] ?? thing.c ?? '#d9d4c5';
+    const colour = { wall: '#c9876a', building: thing.c ?? '#d9c48a', pillar: '#c7c4bb', kerb: '#8b8882', cone: '#e8541e', bin: '#2f7a45', bollard: '#f0bf2c', brazier: '#4a3b33', tree: '#6e5440', lamp: '#6b7478', stone: '#77736b', rail: '#b9bfc4', bench: '#6e4a30', pump: '#c22f24' }[t] ?? thing.c ?? '#d9d4c5';
     if (t !== 'cow') {
       const solid = ['wall', 'building', 'pillar', 'stone'].includes(t), alongX = o[2] >= o[3], cu = Math.max(-o[2] + wide, Math.min(o[2] - wide, avg(a => a.u))), cw = Math.max(-o[3] + wide, Math.min(o[3] - wide, avg(a => a.w))), thick = solid ? Math.min(deep, 0.09) : Math.min(deep, 0.12), hgt = t === 'kerb' ? 0.08 : t === 'wall' ? Math.min((thing.h ?? 1.6) / 2, 0.62) : solid ? 0.6 : 0.3;
       // The slab that breaks is the face of the thing, facing the car.
@@ -269,15 +275,16 @@ export class View {
     this.fleet.draw(pose, i => i < first ? 0 : mv[(i - first) * MOVER + 12] * dt, [s[X], s[Z]], this.quality ? Math.min(this.T.far, 330) : 130, [8, 16, 24, 34][this.quality]);
     for (let i = 0; i < sim.nMover; i++) { const k = first + i, g = this.things[k], q = this.halos?.[k]; if (!g && !q) continue; const [x, y, z, h, p] = pose(k), v1 = mv[i * MOVER + 12]; if (q) { q.position.set(x, y, z); q.rotation.set(p, h, 0, 'YXZ'); } if (g) { g.position.set(x, y, z); g.rotation.y = h; g.userData.run = (g.userData.run ?? i * 0.3) + v1 * dt; g.userData.walk?.(g.userData.run, t + i, v1 > 0.02); } }
     for (const [i, g] of this.things.entries()) if (g?.userData.walk && !this.built.things[i].mover) g.userData.walk(0, t + i, false);
-    for (const m of this.panes) m.opacity = this.inside ? 0.07 : 0.42; this.sky.u.uTime.value = t;
+    for (const m of this.panes) m.opacity = this.inside ? 0.07 : 0.42; this.sky.u.uTime.value = t * (this.T.gale ? 7 : this.T.snow || this.T.rain ? 2 : 1); const [ax, az] = this.weather ? gust(this.weather, this.airTime ?? t, this.seed) : [0, 0]; AIR.value.set(ax || 0.9, az || 0.6, t); this.screen.update(dt);
     this.broken.step(Math.min(dt, 0.033) * 0.75); const w = this.wreck.u; w.uPower.value += ((this.ignite ?? 0) - w.uPower.value) * (1 - Math.exp(-dt * 2.2));
     for (const f of this.fires) { f.update(t); f.u.uSteps.value = [10, 14, 24, 34][this.quality]; f.u.uLight.value = this.T.night ? 0.5 : 2.2; } this.lights(s, t, braking);
-    this.wet.u.uTime.value = t; if (this.drops) { this.drops.material.uniforms.uTime.value = t; this.drops.material.uniforms.uAt.value.set(s[X], 0, s[Z]); }
+    this.wet.u.uTime.value = t; if (this.drops) { this.drops.material.uniforms.uTime.value = t; this.drops.material.uniforms.uAt.value.set(s[X], rise, s[Z]); if (this.drops.isPoints) this.drops.material.uniforms.uScale.value = this.r.domElement.height; }
     const k0 = this.far ? 3 : 1, gx = Math.round(s[X] / 2) * 2, gz = Math.round(s[Z] / 2) * 2; this.sun.position.set(gx + this.T.dir[0] * k0, rise + this.T.dir[1] * k0, gz + this.T.dir[2] * k0); this.sun.target.position.set(gx, rise, gz);
     this.shake *= Math.exp(-dt * 7);
     this.cam.clearViewOffset();
     const j = () => (Math.random() - 0.5) * this.shake, c = this.cam;
     for (const g of this.tall) g.scale.y = this.top && !this.hero ? 0.12 : 1;
+    for (const o of this.canopies) o.visible = this.hero || !this.top;
     if (this.roof) this.roof.visible = (this.hero || !this.top) && this.level.theme === 'basement';
     this.scene.updateMatrixWorld();
     if (this.hero) {

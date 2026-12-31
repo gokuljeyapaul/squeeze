@@ -138,7 +138,7 @@ test('the car transporter empties at three showrooms, and the lesson is taught, 
     for (let i = 0; i < 640 && game.state === 'drive'; i++) { game.frame(60); said.add(text('#note')); const n = game.view.trailer.userData.aboard(); if (n !== aboard.at(-1)) aboard.push(n); }
     return { aboard, said: [...said], state: game.state, taught: text('#taught'), saved: JSON.parse(localStorage.getItem('squeeze')).learned };
   });
-  assert.equal(r.state, 'won'); assert.deepEqual(r.aboard, [5, 4, 2]); assert.ok(r.said.some(t => /^Lesson: look left/.test(t)), r.said.join(' | ')); assert.match(r.taught, /^Lesson learned\. Look, then pull out: 3 of 3/); assert.equal(r.saved.transporter, true);
+  assert.equal(r.state, 'won'); assert.deepEqual(r.aboard, [5, 4, 2]); assert.ok(r.said.some(t => /^Lesson: look left/.test(t)), r.said.join(' | ')); assert.match(r.taught, /^Lesson learned\. Look, then pull out: 5 of 5/); assert.equal(r.saved.transporter, true);
   assert.deepEqual(p.errors, []); await p.close();
 });
 

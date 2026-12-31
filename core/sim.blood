@@ -11,6 +11,7 @@
 ///                  18 trailer: hitch to axle (0 none)  19 its heading  20 hitch ahead of rear axle
 ///                  21 its nose past the hitch  22 its tail past the axle  23 its half width
 ///                  24-27 wheel heights: front-left, front-right, rear-left, rear-right
+///                  28 grip of the road today (0 dry)  29 wind along x m/s  30 wind along z  31 how much wind it catches
 ///   obstacle (6)   0 x  1 z  2 half x  3 half z  4 angle  5 kind
 ///   zone (6)       same layout; kind 1 speed breaker, 2 pothole, 3 water, 4 gravel, 5 pavement
 ///   mover (16)     0 first lane point  1 lane points  2 closed lane  3 lane length  4 wanted speed
@@ -135,8 +136,9 @@ pub fn road_height(zones: [f64], p: Point) -> f64 {
     y
 }
 
-pub fn grip_at(zones: [f64], p: Point) -> f64 {
-    let grip: f64 = 0.85
+/// `today` is the grip of the whole road in this weather; 0 means dry.
+pub fn grip_at(zones: [f64], p: Point, today: f64) -> f64 {
+    let grip = if today > 0.0 { today } else { 0.85 }
     let i: u64 = 0
     while i + OBS <= zones.len() {
         let kind = zones[i + 5]
@@ -190,7 +192,7 @@ pub fn omd_step(mut s: [f64], obs: [f64], zones: [f64], steer: f64, throttle: f6
     let t0 = s[19]
     let v = s[3]
     let ahead = local_point(rect(x0, z0, 0.0, 0.0, h0), 0.0, -s[10] / 2.0)
-    let grip = grip_at(zones, ahead)
+    let grip = grip_at(zones, ahead, s[28])
     s[9] = grip
 
     // The steering rack is quick near centre-speed zero and calmer once rolling.
@@ -221,8 +223,10 @@ pub fn omd_step(mut s: [f64], obs: [f64], zones: [f64], steer: f64, throttle: f6
     if stop > 0.6 && std.f64.abs(v) > 1.0 && tyre < 7.0 { s[7] = std.f64.max(s[7], 0.6) }
     let h = h0 + yaw * dt
     let (sin, cos) = std.f64.sin_cos(h0 + yaw * dt / 2.0)
-    s[0] = x0 - sin * v * dt
-    s[1] = z0 - cos * v * dt
+    // Wind from the side carries a rolling vehicle off its line; standing still, the tyres hold it.
+    let drift = (s[29] * cos - s[30] * sin) * s[31] * std.f64.min(std.f64.abs(v) / 8.0, 1.0)
+    s[0] = x0 - sin * v * dt + cos * drift * dt
+    s[1] = z0 - cos * v * dt - sin * drift * dt
     s[2] = h
     s[3] = v
     if s[18] > 0.0 {

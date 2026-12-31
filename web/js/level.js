@@ -4,7 +4,7 @@ import { survey, Traffic } from './lanes.js';
 
 // Footprints in metres [width, length, height]; null means the pack gives w and l.
 export const PROPS = {
-  wall: null, building: null, kerb: null, stone: null, rail: null, bench: null,
+  wall: null, building: null, kerb: null, stone: null, rail: null, bench: null, pump: null,
   car: [1.72, 4.1, 1.5], suv: [1.94, 4.6, 2.1], auto: [1.36, 2.7, 1.75], bike: [0.6, 1.9, 1.1], cow: [0.75, 2.1, 1.5],
   pillar: [0.6, 0.6, 3], cone: [0.36, 0.36, 0.7], bin: [0.8, 0.8, 1.1], tree: [0.5, 0.5, 5], bollard: [0.24, 0.24, 0.9], lamp: [0.3, 0.3, 5.2], brazier: [0.7, 0.7, 0.8],
 };

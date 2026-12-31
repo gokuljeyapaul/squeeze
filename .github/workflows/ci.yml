@@ -9,13 +9,13 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: { suite: [host, e2e, effects, layout, phone, sound] }
+      matrix: { suite: [host, e2e, effects, sky, layout, phone, sound] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: bash scripts/setup.sh
       - if: matrix.suite == 'host'
-        run: bash scripts/verify.sh && node --test tests/core.test.mjs tests/spectacle.test.mjs tests/packs.test.mjs tests/shifts.test.mjs tests/lessons.test.mjs
+        run: bash scripts/verify.sh && node --test tests/core.test.mjs tests/spectacle.test.mjs tests/packs.test.mjs tests/shifts.test.mjs tests/lessons.test.mjs tests/stations.test.mjs tests/weather.test.mjs
       - if: matrix.suite != 'host'
         run: node --test tests/${{ matrix.suite }}.test.mjs

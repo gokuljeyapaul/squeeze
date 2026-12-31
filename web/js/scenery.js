@@ -23,7 +23,7 @@ export function drawTown(scene, w, art, wet, night) {
   add(scene, metres(new THREE.PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2).translate(cx, -0.08, cz)), new THREE.MeshStandardMaterial({ ...scaled(S.grass, 7), color: '#a9b27f', roughness: 1 }));
   // Pavements with a stone kerb and rounded corners.
   const tops = [], kerbs = [], grass = [], lines = [];
-  for (const a of w.walks) { corners.push([a.l, a.t], [a.r, a.t], [a.l, a.b], [a.r, a.b]); tops.push(flat(rounded(a.l + 0.18, a.t + 0.18, a.r - 0.18, a.b - 0.18, 2.6), 0.13)); const outer = rounded(a.l, a.t, a.r, a.b, 2.8), g = new THREE.ExtrudeGeometry(outer, { depth: 0.124, bevelEnabled: false, curveSegments: 6 }).rotateX(Math.PI / 2).translate(0, 0.124, 0); g.computeVertexNormals(); kerbs.push(metres(g)); }
+  for (const a of w.walks) { corners.push([a.l, a.t], [a.r, a.t], [a.l, a.b], [a.r, a.b]); const k = Math.min(2.8, Math.min(a.r - a.l, a.b - a.t) / 2 - 0.1); tops.push(flat(rounded(a.l + 0.18, a.t + 0.18, a.r - 0.18, a.b - 0.18, k - 0.1), 0.13)); const outer = rounded(a.l, a.t, a.r, a.b, k), g = new THREE.ExtrudeGeometry(outer, { depth: 0.124, bevelEnabled: false, curveSegments: 6 }).rotateX(Math.PI / 2).translate(0, 0.124, 0); g.computeVertexNormals(); kerbs.push(metres(g)); }
   // The outer pavement runs along the town wall.
   const { cx: X, cz: Z } = w.ring, hx = ex / 2, hz = ez / 2; for (const [x, z, a, b] of [[X, Z - hz + WALK / 2, ex, WALK], [X, Z + hz - WALK / 2, ex, WALK], [X - hx + WALK / 2, Z, WALK, ez - WALK * 2], [X + hx - WALK / 2, Z, WALK, ez - WALK * 2]]) { tops.push(metres(new THREE.PlaneGeometry(a, b).rotateX(-Math.PI / 2).translate(x, 0.13, z))); kerbs.push(metres(new THREE.BoxGeometry(a + 0.3, 0.124, b + 0.3).translate(x, 0.062, z))); }
   add(scene, join(tops), new THREE.MeshStandardMaterial({ ...scaled(S.pavement, 3), color: '#c9c5bd', roughness: 1 }));
@@ -47,15 +47,23 @@ export function drawTown(scene, w, art, wet, night) {
   if (night) for (const [m] of by) for (const p of M['b_' + m].parts) { p.material.emissiveMap = p.material.map; p.material.emissive.set('#ffcf8a'); p.material.emissiveIntensity = 0.1; } else for (const [m] of by) for (const p of M['b_' + m].parts) p.material.emissiveIntensity = 0;
   const r = rng(77), kinds = ['t_birch', 't_ash', 't_beech'], groups = kinds.map(() => []); for (const t of w.trees) groups[Math.floor(r() * 3)].push(at(t.x, 0.1, t.z, r() * 6.3, (t.street ? 0.62 : 0.85) + r() * 0.4)); kinds.forEach((k, i) => scene.add(patches(leafy(M[k]), groups[i])));
   scene.add(patches(M.s_lamp, w.lamps.map(l => at(l.x, 0.12, l.z, (l.r - 90) * RAD)))); const bench = w.things.filter(t => t.t === 'bench'); if (bench.length) scene.add(scatter(M.s_bench, bench.map(b => at(b.x, 0.16, b.z, b.r * RAD))));
-  scene.add(patches(M.s_hydrant, w.walks.map(a => at(a.l + 0.9, 0.12, a.t + 9)), 90, { shadow: false }));
+  scene.add(patches(M.s_hydrant, w.walks.filter(a => a.b - a.t > 20).map(a => at(a.l + 0.9, 0.12, a.t + 9)), 90, { shadow: false }));
   const walls = w.things.filter(t => t.t === 'stone'); add(scene, join(walls.map(t => wallBox(t.w, t.h, t.l).translate(t.x, t.h / 2 + 0.1, t.z))), new THREE.MeshStandardMaterial({ ...scaled(S.stone, 2.4), roughness: 1 }), true);
   hills(scene, cx, cz, S, night);
 }
 // A wall whose stones keep their size on every face.
 function wallBox(w, h, l) { const g = new THREE.BoxGeometry(w, h, l).toNonIndexed(), p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) { const a = Math.abs(n.getX(i)) > 0.5 ? p.getZ(i) : p.getX(i), b = Math.abs(n.getY(i)) > 0.5 ? p.getZ(i) : p.getY(i); uv.setXY(i, a, b); } return g; }
 // Trees between the camera and the car thin out, so following a tall vehicle never means looking at leaves.
-export const NEAR = { value: 0 };
-const thin = s => { s.uniforms.uNear = NEAR; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uNear;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+export const NEAR = { value: 0 }, AIR = { value: new THREE.Vector3() };   // the wind along x and z, and the time
+const thin = s => { s.uniforms.uNear = NEAR; s.uniforms.uAir = AIR; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec3 uAir;').replace('#include <project_vertex>', `vec4 mvPosition=vec4(transformed,1.);
+  #ifdef USE_INSTANCING
+  mvPosition=instanceMatrix*mvPosition; float seat=instanceMatrix[3].x+instanceMatrix[3].z;
+  #else
+  float seat=0.;
+  #endif
+  // Trees lean with the wind and shiver in it, more the higher you look.
+  { float up=max(transformed.y,0.), k=.0016*pow(up,1.55); mvPosition.xz+=uAir.xy*k*(.55+.45*sin(uAir.z*1.9+seat)+.16*sin(uAir.z*7.3+seat*3.+up)); }
+  mvPosition=modelViewMatrix*mvPosition; gl_Position=projectionMatrix*mvPosition;`); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uNear;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
   if (vViewPosition.z < uNear && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) >= smoothstep(uNear * 0.7, uNear, vViewPosition.z)) discard;`); };
 function leafy(kit) { for (const p of kit.parts) { p.material.onBeforeCompile = thin; p.material.needsUpdate = true; p.material.side = THREE.DoubleSide; if (p.material.alphaTest || p.material.transparent) { p.material.alphaTest = 0.4; p.material.transparent = false; } } return kit; }
 // Far-off ridges, faded by the haze.
