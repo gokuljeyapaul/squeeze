@@ -1,0 +1,278 @@
+✖ taxi: the phone can be read on every screen (9331.434472ms)
+✖ lorry: the phone can be read on every screen (3243.543568ms)
+✖ commuter: the phone can be read on every screen (4271.559414ms)
+✖ courier: the phone can be read on every screen (2844.6409ms)
+✖ bus: the phone can be read on every screen (2202.560603ms)
+✖ ambulance: the phone can be read on every screen (3571.352776ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31398.224667
+
+✖ failing tests:
+
+test at tests/phone.test.mjs:18:25
+✖ taxi: the phone can be read on every screen (9331.434472ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'small phone: nav covers it',
+  +   'small phone: dash covers it',
+  +   'small phone: 3 of 15 points behind the cabin at -1',
+  +   'small phone: 6 of 15 points behind the cabin at 0',
+  +   'small phone: 3 of 15 points behind the cabin at 1',
+  +   'phone: 2 of 15 points behind the cabin at -1',
+  +   'phone: 5 of 15 points behind the cabin at 0',
+  +   'phone: 2 of 15 points behind the cabin at 1',
+  +   'phone on its side: 6 of 15 points behind the cabin at -1',
+  +   'phone on its side: 9 of 15 points behind the cabin at 0',
+  +   'phone on its side: 6 of 15 points behind the cabin at 1',
+  +   'small phone on its side: dash covers it',
+  +   'small phone on its side: Back covers it',
+  +   'small phone on its side: 5 of 15 points behind the cabin at -1',
+  +   'small phone on its side: 9 of 15 points behind the cabin at 0',
+  +   'small phone on its side: 5 of 15 points behind the cabin at 1',
+  +   'tablet: 5 of 15 points behind the cabin at -1',
+  +   'tablet: 7 of 15 points behind the cabin at 0',
+  +   'tablet: 5 of 15 points behind the cabin at 1',
+  +   'tablet on its side: Back covers it',
+  +   'tablet on its side: Brake covers it',
+  +   'tablet on its side: 11 of 15 points behind the cabin at -1',
+  +   'tablet on its side: 13 of 15 points behind the cabin at 0',
+  +   'tablet on its side: 11 of 15 points behind the cabin at 1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/phone.test.mjs:33:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'small phone: nav covers it', 'small phone: dash covers it', 'small phone: 3 of 15 points behind the cabin at -1', 'small phone: 6 of 15 points behind the cabin at 0', 'small phone: 3 of 15 points behind the cabin at 1', 'phone: 2 of 15 points behind the cabin at -1', 'phone: 5 of 15 points behind the cabin at 0', 'phone: 2 of 15 points behind the cabin at 1', 'phone on its side: 6 of 15 points behind the cabin at -1', 'phone on its side: 9 of 15 points behind the cabin at 0', 'phone on its side: 6 of 15 points behind the cabin at 1', 'small phone on its side: dash covers it', 'small phone on its side: Back covers it', 'small phone on its side: 5 of 15 points behind the cabin at -1', 'small phone on its side: 9 of 15 points behind the cabin at 0', 'small phone on its side: 5 of 15 points behind the cabin at 1', 'tablet: 5 of 15 points behind the cabin at -1', 'tablet: 7 of 15 points behind the cabin at 0', 'tablet: 5 of 15 points behind the cabin at 1', 'tablet on its side: Back covers it', 'tablet on its side: Brake covers it', 'tablet on its side: 11 of 15 points behind the cabin at -1', 'tablet on its side: 13 of 15 points behind the cabin at 0', 'tablet on its side: 11 of 15 points behind the cabin at 1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phone.test.mjs:18:25
+✖ lorry: the phone can be read on every screen (3243.543568ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'small phone: nav covers it',
+  +   'small phone: dash covers it',
+  +   'small phone: 3 of 15 points behind the cabin at -1',
+  +   'small phone: 3 of 15 points behind the cabin at 0',
+  +   'small phone: 3 of 15 points behind the cabin at 1',
+  +   'phone: 3 of 15 points behind the cabin at -1',
+  +   'phone: 3 of 15 points behind the cabin at 0',
+  +   'phone: 3 of 15 points behind the cabin at 1',
+  +   'phone on its side: 2 of 15 points behind the cabin at -1',
+  +   'phone on its side: 2 of 15 points behind the cabin at 0',
+  +   'phone on its side: 3 of 15 points behind the cabin at 1',
+  +   'small phone on its side: dash covers it',
+  +   'small phone on its side: Back covers it',
+  +   'small phone on its side: 2 of 15 points behind the cabin at -1',
+  +   'small phone on its side: 2 of 15 points behind the cabin at 0',
+  +   'small phone on its side: 3 of 15 points behind the cabin at 1',
+  +   'tablet: 3 of 15 points behind the cabin at -1',
+  +   'tablet: 3 of 15 points behind the cabin at 0',
+  +   'tablet: 3 of 15 points behind the cabin at 1',
+  +   'tablet on its side: Back covers it',
+  +   'tablet on its side: Brake covers it',
+  +   'tablet on its side: 2 of 15 points behind the cabin at -1',
+  +   'tablet on its side: 2 of 15 points behind the cabin at 0',
+  +   'tablet on its side: 3 of 15 points behind the cabin at 1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/phone.test.mjs:33:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'small phone: nav covers it', 'small phone: dash covers it', 'small phone: 3 of 15 points behind the cabin at -1', 'small phone: 3 of 15 points behind the cabin at 0', 'small phone: 3 of 15 points behind the cabin at 1', 'phone: 3 of 15 points behind the cabin at -1', 'phone: 3 of 15 points behind the cabin at 0', 'phone: 3 of 15 points behind the cabin at 1', 'phone on its side: 2 of 15 points behind the cabin at -1', 'phone on its side: 2 of 15 points behind the cabin at 0', 'phone on its side: 3 of 15 points behind the cabin at 1', 'small phone on its side: dash covers it', 'small phone on its side: Back covers it', 'small phone on its side: 2 of 15 points behind the cabin at -1', 'small phone on its side: 2 of 15 points behind the cabin at 0', 'small phone on its side: 3 of 15 points behind the cabin at 1', 'tablet: 3 of 15 points behind the cabin at -1', 'tablet: 3 of 15 points behind the cabin at 0', 'tablet: 3 of 15 points behind the cabin at 1', 'tablet on its side: Back covers it', 'tablet on its side: Brake covers it', 'tablet on its side: 2 of 15 points behind the cabin at -1', 'tablet on its side: 2 of 15 points behind the cabin at 0', 'tablet on its side: 3 of 15 points behind the cabin at 1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phone.test.mjs:18:25
+✖ commuter: the phone can be read on every screen (4271.559414ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'small phone: nav covers it',
+  +   'small phone: 2 of 15 points behind the cabin at -1',
+  +   'small phone: 2 of 15 points behind the cabin at 0',
+  +   'small phone: 3 of 15 points behind the cabin at 1',
+  +   'phone: 2 of 15 points behind the cabin at -1',
+  +   'phone: 1 of 15 points behind the cabin at 0',
+  +   'phone: 2 of 15 points behind the cabin at 1',
+  +   'phone on its side: 2 of 15 points behind the cabin at -1',
+  +   'phone on its side: 3 of 15 points behind the cabin at 0',
+  +   'phone on its side: 2 of 15 points behind the cabin at 1',
+  +   'small phone on its side: dash covers it',
+  +   'small phone on its side: Back covers it',
+  +   'small phone on its side: 3 of 15 points behind the cabin at -1',
+  +   'small phone on its side: 4 of 15 points behind the cabin at 0',
+  +   'small phone on its side: 3 of 15 points behind the cabin at 1',
+  +   'tablet: 2 of 15 points behind the cabin at -1',
+  +   'tablet: 2 of 15 points behind the cabin at 0',
+  +   'tablet: 2 of 15 points behind the cabin at 1',
+  +   'tablet on its side: Back covers it',
+  +   'tablet on its side: Brake covers it',
+  +   'tablet on its side: 3 of 15 points behind the cabin at -1',
+  +   'tablet on its side: 3 of 15 points behind the cabin at 0',
+  +   'tablet on its side: 3 of 15 points behind the cabin at 1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/phone.test.mjs:33:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'small phone: nav covers it', 'small phone: 2 of 15 points behind the cabin at -1', 'small phone: 2 of 15 points behind the cabin at 0', 'small phone: 3 of 15 points behind the cabin at 1', 'phone: 2 of 15 points behind the cabin at -1', 'phone: 1 of 15 points behind the cabin at 0', 'phone: 2 of 15 points behind the cabin at 1', 'phone on its side: 2 of 15 points behind the cabin at -1', 'phone on its side: 3 of 15 points behind the cabin at 0', 'phone on its side: 2 of 15 points behind the cabin at 1', 'small phone on its side: dash covers it', 'small phone on its side: Back covers it', 'small phone on its side: 3 of 15 points behind the cabin at -1', 'small phone on its side: 4 of 15 points behind the cabin at 0', 'small phone on its side: 3 of 15 points behind the cabin at 1', 'tablet: 2 of 15 points behind the cabin at -1', 'tablet: 2 of 15 points behind the cabin at 0', 'tablet: 2 of 15 points behind the cabin at 1', 'tablet on its side: Back covers it', 'tablet on its side: Brake covers it', 'tablet on its side: 3 of 15 points behind the cabin at -1', 'tablet on its side: 3 of 15 points behind the cabin at 0', 'tablet on its side: 3 of 15 points behind the cabin at 1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phone.test.mjs:18:25
+✖ courier: the phone can be read on every screen (2844.6409ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'small phone: nav covers it',
+  +   'small phone: dash covers it',
+  +   'small phone: 2 of 15 points behind the cabin at -1',
+  +   'small phone: 2 of 15 points behind the cabin at 0',
+  +   'small phone: 2 of 15 points behind the cabin at 1',
+  +   'phone: 2 of 15 points behind the cabin at -1',
+  +   'phone: 2 of 15 points behind the cabin at 0',
+  +   'phone: 3 of 15 points behind the cabin at 1',
+  +   'phone on its side: 1 of 15 points behind the cabin at -1',
+  +   'phone on its side: 1 of 15 points behind the cabin at 0',
+  +   'phone on its side: 1 of 15 points behind the cabin at 1',
+  +   'small phone on its side: dash covers it',
+  +   'small phone on its side: Back covers it',
+  +   'small phone on its side: 1 of 15 points behind the cabin at -1',
+  +   'small phone on its side: 1 of 15 points behind the cabin at 0',
+  +   'small phone on its side: 2 of 15 points behind the cabin at 1',
+  +   'tablet: 1 of 15 points behind the cabin at -1',
+  +   'tablet: 1 of 15 points behind the cabin at 0',
+  +   'tablet: 1 of 15 points behind the cabin at 1',
+  +   'tablet on its side: Back covers it',
+  +   'tablet on its side: Brake covers it',
+  +   'tablet on its side: 1 of 15 points behind the cabin at -1',
+  +   'tablet on its side: 1 of 15 points behind the cabin at 0',
+  +   'tablet on its side: 1 of 15 points behind the cabin at 1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/phone.test.mjs:33:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'small phone: nav covers it', 'small phone: dash covers it', 'small phone: 2 of 15 points behind the cabin at -1', 'small phone: 2 of 15 points behind the cabin at 0', 'small phone: 2 of 15 points behind the cabin at 1', 'phone: 2 of 15 points behind the cabin at -1', 'phone: 2 of 15 points behind the cabin at 0', 'phone: 3 of 15 points behind the cabin at 1', 'phone on its side: 1 of 15 points behind the cabin at -1', 'phone on its side: 1 of 15 points behind the cabin at 0', 'phone on its side: 1 of 15 points behind the cabin at 1', 'small phone on its side: dash covers it', 'small phone on its side: Back covers it', 'small phone on its side: 1 of 15 points behind the cabin at -1', 'small phone on its side: 1 of 15 points behind the cabin at 0', 'small phone on its side: 2 of 15 points behind the cabin at 1', 'tablet: 1 of 15 points behind the cabin at -1', 'tablet: 1 of 15 points behind the cabin at 0', 'tablet: 1 of 15 points behind the cabin at 1', 'tablet on its side: Back covers it', 'tablet on its side: Brake covers it', 'tablet on its side: 1 of 15 points behind the cabin at -1', 'tablet on its side: 1 of 15 points behind the cabin at 0', 'tablet on its side: 1 of 15 points behind the cabin at 1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phone.test.mjs:18:25
+✖ bus: the phone can be read on every screen (2202.560603ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'small phone: nav covers it',
+  +   'small phone: dash covers it',
+  +   'small phone: 2 of 15 points behind the cabin at -1',
+  +   'small phone: 2 of 15 points behind the cabin at 0',
+  +   'small phone: 2 of 15 points behind the cabin at 1',
+  +   'phone: 2 of 15 points behind the cabin at -1',
+  +   'phone: 2 of 15 points behind the cabin at 0',
+  +   'phone: 3 of 15 points behind the cabin at 1',
+  +   'phone on its side: 1 of 15 points behind the cabin at -1',
+  +   'phone on its side: 1 of 15 points behind the cabin at 0',
+  +   'phone on its side: 1 of 15 points behind the cabin at 1',
+  +   'small phone on its side: dash covers it',
+  +   'small phone on its side: Back covers it',
+  +   'small phone on its side: 1 of 15 points behind the cabin at -1',
+  +   'small phone on its side: 1 of 15 points behind the cabin at 0',
+  +   'small phone on its side: 2 of 15 points behind the cabin at 1',
+  +   'tablet: 1 of 15 points behind the cabin at -1',
+  +   'tablet: 1 of 15 points behind the cabin at 0',
+  +   'tablet: 1 of 15 points behind the cabin at 1',
+  +   'tablet on its side: Back covers it',
+  +   'tablet on its side: Brake covers it',
+  +   'tablet on its side: 1 of 15 points behind the cabin at -1',
+  +   'tablet on its side: 1 of 15 points behind the cabin at 0',
+  +   'tablet on its side: 1 of 15 points behind the cabin at 1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/phone.test.mjs:33:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'small phone: nav covers it', 'small phone: dash covers it', 'small phone: 2 of 15 points behind the cabin at -1', 'small phone: 2 of 15 points behind the cabin at 0', 'small phone: 2 of 15 points behind the cabin at 1', 'phone: 2 of 15 points behind the cabin at -1', 'phone: 2 of 15 points behind the cabin at 0', 'phone: 3 of 15 points behind the cabin at 1', 'phone on its side: 1 of 15 points behind the cabin at -1', 'phone on its side: 1 of 15 points behind the cabin at 0', 'phone on its side: 1 of 15 points behind the cabin at 1', 'small phone on its side: dash covers it', 'small phone on its side: Back covers it', 'small phone on its side: 1 of 15 points behind the cabin at -1', 'small phone on its side: 1 of 15 points behind the cabin at 0', 'small phone on its side: 2 of 15 points behind the cabin at 1', 'tablet: 1 of 15 points behind the cabin at -1', 'tablet: 1 of 15 points behind the cabin at 0', 'tablet: 1 of 15 points behind the cabin at 1', 'tablet on its side: Back covers it', 'tablet on its side: Brake covers it', 'tablet on its side: 1 of 15 points behind the cabin at -1', 'tablet on its side: 1 of 15 points behind the cabin at 0', 'tablet on its side: 1 of 15 points behind the cabin at 1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phone.test.mjs:18:25
+✖ ambulance: the phone can be read on every screen (3571.352776ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'small phone: nav covers it',
+  +   'small phone: 3 of 15 points behind the cabin at -1',
+  +   'small phone: 3 of 15 points behind the cabin at 0',
+  +   'small phone: 3 of 15 points behind the cabin at 1',
+  +   'phone: 3 of 15 points behind the cabin at -1',
+  +   'phone: 3 of 15 points behind the cabin at 0',
+  +   'phone: 2 of 15 points behind the cabin at 1',
+  +   'phone on its side: 2 of 15 points behind the cabin at -1',
+  +   'phone on its side: 2 of 15 points behind the cabin at 0',
+  +   'phone on its side: 3 of 15 points behind the cabin at 1',
+  +   'small phone on its side: dash covers it',
+  +   'small phone on its side: Back covers it',
+  +   'small phone on its side: 1 of 15 points behind the cabin at -1',
+  +   'small phone on its side: 2 of 15 points behind the cabin at 0',
+  +   'small phone on its side: 4 of 15 points behind the cabin at 1',
+  +   'tablet: 2 of 15 points behind the cabin at -1',
+  +   'tablet: 2 of 15 points behind the cabin at 0',
+  +   'tablet: 2 of 15 points behind the cabin at 1',
+  +   'tablet on its side: Back covers it',
+  +   'tablet on its side: Brake covers it',
+  +   'tablet on its side: 3 of 15 points behind the cabin at -1',
+  +   'tablet on its side: 3 of 15 points behind the cabin at 0',
+  +   'tablet on its side: 3 of 15 points behind the cabin at 1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/phone.test.mjs:33:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'small phone: nav covers it', 'small phone: 3 of 15 points behind the cabin at -1', 'small phone: 3 of 15 points behind the cabin at 0', 'small phone: 3 of 15 points behind the cabin at 1', 'phone: 3 of 15 points behind the cabin at -1', 'phone: 3 of 15 points behind the cabin at 0', 'phone: 2 of 15 points behind the cabin at 1', 'phone on its side: 2 of 15 points behind the cabin at -1', 'phone on its side: 2 of 15 points behind the cabin at 0', 'phone on its side: 3 of 15 points behind the cabin at 1', 'small phone on its side: dash covers it', 'small phone on its side: Back covers it', 'small phone on its side: 1 of 15 points behind the cabin at -1', 'small phone on its side: 2 of 15 points behind the cabin at 0', 'small phone on its side: 4 of 15 points behind the cabin at 1', 'tablet: 2 of 15 points behind the cabin at -1', 'tablet: 2 of 15 points behind the cabin at 0', 'tablet: 2 of 15 points behind the cabin at 1', 'tablet on its side: Back covers it', 'tablet on its side: Brake covers it', 'tablet on its side: 3 of 15 points behind the cabin at -1', 'tablet on its side: 3 of 15 points behind the cabin at 0', 'tablet on its side: 3 of 15 points behind the cabin at 1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: { suite: [host, e2e, effects, layout] }
+      matrix: { suite: [host, e2e, effects, layout, phone] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

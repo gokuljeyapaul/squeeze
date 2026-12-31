@@ -59,7 +59,8 @@ function restart() {
   badUntil = 0; honked = -9; document.body.dataset.banned = false;
   $('note').classList.remove('on'); $('brief').classList.remove('faded'); licence();
 }
-function drive() { audio.start(); setState('drive'); document.activeElement?.blur(); }
+const CONTROLS = '#nav, #grip, #pedals button, #dash, #top > div:first-child, #top button', seatPhone = () => { if (shift && state === 'drive') view.seatPhone([...document.querySelectorAll(CONTROLS)]); };
+function drive() { audio.start(); setState('drive'); hud(sim.gap(0), sim.gap(1), DT); seatPhone(); document.activeElement?.blur(); }
 
 function crash(prop, speed, i, v) {
   dents++; save.dents = (save.dents ?? 0) + 1; store(); shift?.hit();
@@ -232,11 +233,11 @@ async function boot() {
     if (e.code === 'Space' && state === 'crash') { e.preventDefault(); primary(); }
     if (e.code === 'Enter' && state === 'menu' && document.activeElement === document.body) drive();
   });
-  addEventListener('resize', () => { view.resize(); if (state === 'map') showMap(); });
+  addEventListener('resize', () => { view.resize(); seatPhone(); if (state === 'map') showMap(); });
   $('scene').addEventListener('webglcontextlost', () => location.reload());
   document.addEventListener('visibilitychange', () => { if (document.hidden) { audio.run(0, 0, false); input.held.clear(); } });
   await menu(); requestAnimationFrame(frame);
-  if (TEST) window.game = { get state() { return state; }, get sim() { return sim; }, get level() { return level; }, get time() { return time; }, get dents() { return dents; }, get shift() { return shift; }, get plan() { return plan; }, view, levels, load, go: () => { stateAt = -1e4; primary(); }, take: (j, n) => take(planShift(j, n)), drive, menu, pilot(f) { auto = f; }, tick, frame(n) { for (let i = 0; i < n && state === 'drive'; i++) tick(DT); if (state === 'drive') hud(sim.gap(0), sim.gap(1), DT); }, get auto() { return auto; } };
+  if (TEST) window.game = { get state() { return state; }, get sim() { return sim; }, get level() { return level; }, get time() { return time; }, get dents() { return dents; }, get shift() { return shift; }, get plan() { return plan; }, view, levels, jobs: Object.keys(JOBS), load, go: () => { stateAt = -1e4; primary(); }, take: (j, n) => take(planShift(j, n)), drive, menu, pilot(f) { auto = f; }, tick, frame(n) { for (let i = 0; i < n && state === 'drive'; i++) tick(DT); if (state === 'drive') hud(sim.gap(0), sim.gap(1), DT); }, get auto() { return auto; } };
 }
 boot().catch(e => {
   console.error(e); document.body.dataset.state = 'error';
