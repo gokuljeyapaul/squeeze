@@ -41,7 +41,7 @@ export class Phone {
     if (out.length < 3 || Math.min(...out.map(p => p[1])) > cut - 1) return; const g = this.g; g.beginPath(); for (const p of out) g.lineTo(...this.lift(p)); g.closePath(); g.fillStyle = fill; g.fill();
   }
   ribbon(pts, wide, fill) { const l = [], r = []; pts.forEach((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], m = Math.hypot(dx, dz) || 1; l.push([p[0] - dz / m * wide, p[1] + dx / m * wide]); r.push([p[0] + dz / m * wide, p[1] - dx / m * wide]); }); for (let i = 0; i + 1 < pts.length; i++) this.shape([l[i], l[i + 1], r[i + 1], r[i]], fill); }
-  draw({ built, s, route, at, next, target, night, place, onto, left, secs }) {
+  draw({ now = new Date(), built, s, route, at, next, target, night, place, onto, left, secs }) {
     const g = this.g, P = night ? DARK : LIGHT; this.x = s[X]; this.z = s[Z]; this.k = 4.6; this.c = Math.cos(s[H]); this.n = Math.sin(s[H]); g.clearRect(0, 0, W, T); g.save(); g.beginPath(); g.roundRect(0, 0, W, T, 48); g.clip(); g.fillStyle = P.land; g.fillRect(0, 0, W, T);
     const close = (x, z, r = 0) => Math.hypot(x - s[X], z - s[Z]) < 330 + r;
     if (built.blocks) {
@@ -61,7 +61,7 @@ export class Phone {
     const kind = (next.hairpin ? 'hair' : '') + next.side, dist = COPY.near(next.d); g.fillStyle = P.bar; g.beginPath(); g.roundRect(12, 40, W - 24, 154, 24); g.fill(); g.save(); g.translate(28, 66); g.scale(2, 2); g.strokeStyle = '#fff'; g.lineWidth = 6; g.lineCap = g.lineJoin = 'round'; g.stroke(this.paths[kind]); g.restore();
     g.fillStyle = '#fff'; font(800, 62); g.fillText(dist ? COPY.far(dist) : COPY.phone.now, 144, 118); fit(onto, 600, 31, W - 168); g.fillText(onto, 144, 168); this.says = COPY.phone.say(COPY.nav[kind](dist), onto);
     // When you get there.
-    g.fillStyle = P.sheet; g.beginPath(); g.roundRect(0, 716, W, 170, 28); g.fill(); const when = new Date(Date.now() + secs * 1000), clock = d => `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; g.fillStyle = P.good; font(800, 50); const min = COPY.phone.min(Math.max(1, Math.round(secs / 60))); g.fillText(min, 26, 776); const x = 26 + g.measureText(min).width + 18; g.fillStyle = P.soft; fit(`${COPY.far(left)} · ${clock(when)}`, 600, 30, W - x - 20); g.fillText(`${COPY.far(left)} · ${clock(when)}`, x, 774); g.fillStyle = P.ink; fit(place, 600, 28, W - 52); g.fillText(place, 26, 822);
-    g.fillStyle = P.ink; font(600, 22); g.fillText(clock(new Date()), 26, 27); g.restore(); this.map.needsUpdate = true;
+    g.fillStyle = P.sheet; g.beginPath(); g.roundRect(0, 716, W, 170, 28); g.fill(); const when = new Date(+now + secs * 1000), clock = d => `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; g.fillStyle = P.good; font(800, 50); const min = COPY.phone.min(Math.max(1, Math.round(secs / 60))); g.fillText(min, 26, 776); const x = 26 + g.measureText(min).width + 18; g.fillStyle = P.soft; fit(`${COPY.far(left)} · ${clock(when)}`, 600, 30, W - x - 20); g.fillText(`${COPY.far(left)} · ${clock(when)}`, x, 774); g.fillStyle = P.ink; fit(place, 600, 28, W - 52); g.fillText(place, 26, 822);
+    g.fillStyle = P.ink; font(600, 22); g.fillText(clock(now), 26, 27); g.restore(); this.map.needsUpdate = true;
   }
 }

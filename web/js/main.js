@@ -1,6 +1,7 @@
 import { loadCore, Sim, V, H, STEER, SLIP, JOLT, RAD, MOVER } from './core.js';
 import { buildLevel, goalMet, skew } from './level.js';
 import { JOBS, daily, planShift, Shift } from './shift.js';
+import { Story } from './story.js';
 import { LICENCE, OFFENCES } from './law.js';
 import { View } from './view.js';
 import { along } from './lanes.js';
@@ -17,7 +18,7 @@ save.levels ??= {}; save.muted ??= false;
 const store = () => { try { localStorage.setItem('squeeze', JSON.stringify(save)); } catch {} };
 
 const THEME = { clear: 'clear', dusk: 'dusk', rain: 'rain', night: 'nightfall', mist: 'mist', storm: 'tempest', snow: 'snow', wind: 'gale' };
-let shift = null, plan = null, waiting = 0, sky = '', wiping = 'auto', swept = 0;
+let story, shift = null, plan = null, waiting = 0, sky = '', wiping = 'auto', swept = 0;
 let core, levels, view, cluster, brakes = false, input, audio = new Audio(), sim, level, built, index = 0;
 let badUntil = 0, honked = -9, state = 'loading', time = 0, scuffs = 0, dents = 0, settled = 0, noteUntil = 0, lastJolt = -9, stateAt = 0, auto = null;
 
@@ -36,10 +37,13 @@ async function open(l, b, name, brief) {
 function load(i) { index = i; shift = plan = null; view.weather = null; const l = levels[i]; return open(l, buildLevel(l), l.name, l.brief); }
 function take(p) {
   p = plan = sky ? { ...p, weather: sky, own: p.own ?? p.weather } : p.own ? { ...p, weather: p.own } : p; view.weather = p.weather; view.seed = p.seed; const s = shift = new Shift(p), c = COPY.job[p.job], w = s.world; w.start = s.start; w.bay = [0, 0, s.bay.w / 2, s.bay.l / 2, 0]; aimBay(w, s.stop);
-  return open({ id: p.job, theme: THEME[p.weather], vehicle: p.vehicle, zones: [], ground: [], goal: { ...s.stop, ...s.bay, type: 'stop' }, hero: 0.75 }, w, c.name, order());
+  // A day's drive brings its own dents along.
+  return open({ id: p.job, theme: THEME[p.weather], vehicle: p.vehicle, zones: [], ground: [], goal: { ...s.stop, ...s.bay, type: 'stop' }, hero: 0.75 }, w, c.name, order()).then(ok => { if (ok) view.scar(p.carry?.scars ?? []); return ok; });
 }
 // The sat-nav. Pick a place on the map and it takes you there; the job is one tap away again.
-const stopsOf = () => plan.port ? COPY.portPlaces : COPY.passPlaces, spot = q => shift.world.map === 'pass' ? stopsOf()[q.id] : `${COPY.blocks[q.block]}, ${COPY.sides[q.side]}`, seconds = m => m / 7;
+// Going down, the top of the road is where you start.
+const stopsOf = () => { const p = plan.port ? COPY.portPlaces : COPY.passPlaces; return plan.down ? { ...p, bottom: p.top, low: p.high, high: p.low, top: p.bottom } : p; };
+const spot = q => shift.world.map === 'pass' ? stopsOf()[q.id] : `${COPY.blocks[q.block]}, ${COPY.sides[q.side]}`, seconds = m => m / 7;
 let small, big, pickd = null, trip = null;
 const aim = () => { aimBay(built, shift.target); view.goal({ ...shift.target, ...shift.bay, type: 'stop' }); $('brief').classList.remove('faded'); text('brief', shift.side ? spot(shift.side) : order()); };
 const showMap = () => { const w = shift.world, names = w.map === 'pass' ? w.stops.map(q => ({ x: q.x, z: q.z, text: stopsOf()[q.id] })) : w.blocks.map(b => ({ x: b.x, z: b.z, text: COPY.blocks[b.n] })); big.draw({ built: w, s: sim.s, route: trip, target: pickd, night: view.T.night, whole: true, names, places: shift.places(sim) }); };
@@ -51,12 +55,12 @@ function openMap() {
 function closeMap(q) { if (state !== 'map') return; if (q !== undefined) { shift.visit(q, sim); aim(); } setState('drive'); document.activeElement?.blur(); hud(sim.gap(0), sim.gap(1), DT); }
 function tapMap(e) { const r = $('bigmap').getBoundingClientRect(), [x, z] = big.from(e.clientX - r.left, e.clientY - r.top), list = [...shift.places(sim), shift.stop]; choose(list.reduce((a, b) => Math.hypot(b.x - x, b.z - z) < Math.hypot(a.x - x, a.z - z) ? b : a)); }
 const aimBay = (w, q) => { w.bay[0] = q.x; w.bay[1] = q.z; w.bay[4] = q.r * RAD; };
-const order = () => { const c = COPY.job[plan.job], list = plan.map === 'pass' ? c.pass : c.pick; return shift.stop?.service ? COPY.service[shift.stop.service][plan.job] : list[Math.min(shift.nth, list.length - 1)]; };
+const order = () => { const c = COPY.job[plan.job], list = plan.leg?.orders ?? (plan.map === 'pass' ? c.pass : c.pick); return shift.stop?.service ? COPY.service[shift.stop.service][plan.job] : list[Math.min(shift.nth, list.length - 1)]; };
 function restart() {
   document.body.dataset.inside = !view.top && !view.chase;
   if (shift && (shift.time > 0 || shift.done)) { shift = new Shift(plan); shift.world = built; shift.guide({ x: shift.start.x, z: shift.start.z, h: shift.start.r * RAD }); }
   if (shift) { aimBay(built, shift.stop); view.goal({ ...shift.stop, ...shift.bay, type: 'stop' }); text('brief', order()); text('care-name', COPY.job[plan.job].care); dents = 0; }
-  view.trailer?.userData.unload?.(0); sim.reset(built.start); shift?.before(sim); sim.step(0, 0, 1, DT); time = scuffs = settled = 0; lastJolt = -9; auto = null; input.clear(); view.tidy(); view.shake = 0; view.v0 = 0; view.snap = true;
+  view.trailer?.userData.unload?.(plan?.dropped ?? 0); sim.reset(built.start); shift?.before(sim); sim.step(0, 0, 1, DT); time = scuffs = settled = 0; lastJolt = -9; auto = null; input.clear(); view.tidy(); view.shake = 0; view.v0 = 0; view.snap = true;
   badUntil = 0; honked = -9; document.body.dataset.banned = false;
   $('note').classList.remove('on'); $('brief').classList.remove('faded'); licence(); wipers('auto');
 }
@@ -71,18 +75,31 @@ function crash(prop, speed, i, v) {
   view.mark(sim.s); view.impact(sim, i, speed, Math.sign(v) || 1); view.shake = 0.35 + speed * 0.12; audio.crash(); brakes = true; hud(sim.gap(0), sim.gap(1), 1); setState('crash');
   const lines = COPY.crash[prop.t];
   const kmh = Math.max(1, Math.round(speed * 3.6)); text('sheet-title', lines[(dents - 1) % lines.length]); text('sheet-body', shift ? COPY.crashShift(kmh) : COPY.crashBody(dents, kmh));
-  text('taught', ''); $('marks').replaceChildren(); sheet(shift ? COPY.onward : COPY.again, null); crack(); licence();
+  text('taught', ''); text('next', ''); $('marks').replaceChildren(); sheet(shift ? COPY.onward : COPY.again, null); crack(); licence();
 }
 // The end of a shift: three marks, and what you were paid.
 function clockOff() {
   if (shift.banned) return pulled();
-  hud(sim.gap(0), sim.gap(1), 1); const { marks, got, pay, fines } = shift.result(), c = COPY.job[plan.job], key = 'job/' + plan.job; save.levels[key] = Math.max(got, save.levels[key] ?? 0); save.done = { ...save.done, [key]: true }; save.earned = (save.earned ?? 0) + pay; save.next = { ...save.next, [plan.job]: (save.next?.[plan.job] ?? 1) + 1 }; if (shift.lesson.passed) save.learned = { ...save.learned, [plan.job]: true }; store(); audio.win(); setState('won');
+  hud(sim.gap(0), sim.gap(1), 1); const { marks, got, pay, fines } = shift.result(), c = COPY.job[plan.job], key = 'job/' + plan.job; save.levels[key] = Math.max(got, save.levels[key] ?? 0); save.done = { ...save.done, [key]: true }; if (!plan.leg) { save.earned = (save.earned ?? 0) + pay; save.next = { ...save.next, [plan.job]: (save.next?.[plan.job] ?? 1) + 1 }; } if (shift.lesson.passed) save.learned = { ...save.learned, [plan.job]: true }; store(); audio.win(); setState('won');
   const l = COPY.lesson[plan.job], { good, total, passed } = shift.lesson; text('taught', total ? `${passed ? COPY.learnt : COPY.lessons}. ${COPY.lessonLine(l.name, good, total)} ${passed ? l.good : l.how}` : '');
+  text('next', ''); if (plan.leg) return tell(marks, pay, c);
   text('sheet-title', COPY.shiftWon[0]); text('sheet-body', `${COPY.paid(pay, COPY.mins(shift.time))} ${fines && plan.job !== 'commuter' ? COPY.fined(fines) : ''}`.trim()); tally([[marks[0], COPY.shiftMarks.time], [marks[1], c.mark], [marks[2], COPY.shiftMarks.licence]]); sheet(COPY.another, COPY.replay);
+}
+// The end of one drive of a working day: what it leaves behind, and what comes next.
+function tell(marks, pay, c) {
+  const end = story.finish(shift, view.dents), D = COPY.day, M = [COPY.shiftMarks.time, c.mark, COPY.shiftMarks.licence]; store(); sky = '';
+  if (!end.last) { text('sheet-title', plan.leg.title + '.'); text('sheet-body', `${plan.leg.done} ${COPY.paid(pay, COPY.mins(shift.time))}`); tally(marks.map((ok, i) => [ok, M[i]])); text('next', `${D.when(end.next.at, end.next.title)} ${end.next.story}`); return sheet(D.on, COPY.replay); }
+  const { got, of, legs, kept, repairs } = end.day, more = !!story.plan(plan.job); text('sheet-title', D.done); text('sheet-body', `${plan.day.end[got >= of - 1 && !repairs ? 'good' : got >= of / 2 ? 'fair' : 'rough']} ${D.pay(end.day.pay, repairs, kept)}`);
+  tally(end.day.marks.map((n, i) => [n === legs, D.count(M[i], n, legs)])); text('next', `${D.bank(save.earned)}${more ? '' : ' ' + D.more}`); sheet(more ? D.next : story.open(plan.job) ? D.other : COPY.menu, COPY.replay);
+}
+// After a drive: the next one of the day, the next day, or somebody else's.
+function onwards() {
+  const p = story.plan(plan.job); if (p) return take(p).then(ok => ok && drive());
+  const job = story.open(plan.job); return job ? take(story.plan(job)).then(ok => ok && menu()) : menu();
 }
 // No points left: blue lights in the mirror, and a list of what it was for.
 function pulled() {
-  hud(sim.gap(0), sim.gap(1), 1); licence(); $('crack').width = 0; const count = {}; for (const o of shift.offences) count[o.kind] = (count[o.kind] ?? 0) + 1; audio.blues(); text('taught', ''); document.body.dataset.banned = true; setState('won');
+  hud(sim.gap(0), sim.gap(1), 1); licence(); $('crack').width = 0; const count = {}; for (const o of shift.offences) count[o.kind] = (count[o.kind] ?? 0) + 1; audio.blues(); text('taught', ''); text('next', ''); document.body.dataset.banned = true; setState('won');
   text('sheet-title', COPY.pulled[0]); text('sheet-body', COPY.pulled[1]); tally(Object.entries(count).map(([k, n]) => [false, COPY.times(COPY.offence[k], n)])); sheet(COPY.replay, COPY.menu);
 }
 const tally = marks => $('marks').replaceChildren(...marks.map(([ok, name]) => { const li = document.createElement('li'); li.textContent = name; li.className = ok ? 'got' : 'missed'; if (!shift?.banned) li.setAttribute('aria-label', `${name}: ${ok ? 'yes' : 'no'}`); return li; }));
@@ -91,7 +108,7 @@ function win() {
   const off = skew(level.goal, sim.s[H]), marks = [[scuffs === 0, COPY.marks.clean], [time <= level.par, COPY.marks.quick(level.par)], level.goal.type === 'park' ? [off < 3 * RAD, COPY.marks.straight] : [dents === 0, COPY.marks.first]];
   const got = marks.filter(m => m[0]).length, old = save.levels[level.key] ?? 0;
   save.levels[level.key] = Math.max(got, old); save.done = { ...save.done, [level.key]: true }; store(); audio.win(); setState('won');
-  text('taught', ''); const [title, body] = COPY.won[level.goal.type];
+  text('taught', ''); text('next', ''); const [title, body] = COPY.won[level.goal.type];
   text('sheet-title', title); text('sheet-body', `${body} ${time.toFixed(1)} s, ${dents ? COPY.dents(dents) : COPY.noDents}.`);
   tally(marks);
   sheet(index + 1 < levels.length ? COPY.next : COPY.menu, COPY.replay);
@@ -100,9 +117,9 @@ function sheet(primary, second) { text('primary', primary); text('second', secon
 function primary() {
   if (performance.now() - stateAt < 380) return;   // swallow keys still held from the impact
   if (state === 'crash') { if (shift) { const at = shift.crash(sim); if (shift.banned) return pulled(); sim.place(at); input.clear(); view.tidy(); view.snap = true; view.snap2 = true; $('crack').width = 0; } else restart(); drive(); }
-  else if (state === 'won') { if (shift?.banned) { dents = 0; restart(); return drive(); } const go = shift ? take(planShift(plan.job, save.next[plan.job])) : index + 1 < levels.length ? load(index + 1) : null; if (go) go.then(ok => ok && drive()); else menu(); }
+  else if (state === 'won') { if (shift?.banned) { dents = 0; restart(); return drive(); } if (plan?.leg) return onwards(); const go = shift ? take(planShift(plan.job, save.next[plan.job])) : index + 1 < levels.length ? load(index + 1) : null; if (go) go.then(ok => ok && drive()); else menu(); }
 }
-function second() { if (state === 'won') { if (shift?.banned) return menu(); dents = 0; restart(); drive(); } }
+function second() { if (state === 'won') { if (shift?.banned) return menu(); if (plan?.leg) { story.undo(); store(); } dents = 0; restart(); if (plan?.leg) view.dents = [...plan.carry?.scars ?? []]; drive(); } }
 
 function crack() {
   const c = $('crack'), g = c.getContext('2d'), w = c.width = innerWidth, h = c.height = innerHeight, x = w * (0.35 + Math.random() * 0.3), y = h * (0.35 + Math.random() * 0.2);
@@ -116,12 +133,23 @@ function crack() {
   }
 }
 
-function menu() { audio.hush(); view.top = false; view.chase = false; if (!plan && !level) plan = TEST && ASK.get('job') ? planShift(ASK.get('job'), +ASK.get('shift') || 1) : daily(); labels(); const back = () => { setState('menu'); card(); list(); }; if (!level) return take(plan).then(back); restart(); back(); }
+function menu() { audio.hush(); view.top = false; view.chase = false; if (!plan && !level) plan = first(); if (plan?.leg) plan = story.plan(plan.job) ?? plan; labels(); const back = () => { setState('menu'); card(); list(); }; if (!level || plan && shift && plan.leg !== shift.plan.leg) return take(plan).then(back); restart(); back(); }
+// Whoever you left half way through a day, or else today's driver.
+function first() { const job = TEST && ASK.get('job'); if (job && ASK.get('shift')) return planShift(job, +ASK.get('shift')); const today = daily(), on = story.open(); return story.plan(job || (save.story[on]?.leg > 0 ? on : today.job)) ?? (job ? planShift(job, 1) : today); }
+// A job is its working day while there is one to do, and single drives after that.
+const pickJob = j => take(story.plan(j) ?? quick(j)), quick = j => daily().job === j ? daily() : planShift(j, save.next?.[j] ?? 1);
+function swap() { if (!shift || document.body.classList.contains('busy')) return; const j = plan.job; sky = ''; take(plan.leg ? quick(j) : story.plan(j) ?? story.again(j) ?? quick(j)).then(ok => { if (ok) { store(); setState('menu'); card(); list(); $('mode').focus({ preventScroll: true }); } }); }
 // The front of the menu: who you are, what for, and what it's like out there.
 function card() {
   const today = daily(), same = plan && plan.job === today.job && plan.seed === today.seed; text('when', shift ? same ? COPY.today + (save.day === today.seed ? '' : '') : '' : level.pack);
-  if (shift) { const c = COPY.job[plan.job]; text('role', c.name); text('story', c.stories[plan.story % c.stories.length]); chips(COPY.facts(COPY.place[plan.map], COPY.twist[plan.twist], COPY.allowed(COPY.mins(shift.limit)), plan.load ? COPY.load[plan.load] : plan.port ? COPY.load.cars : '')); $('facts').children[0].after(skies()); const l = COPY.lesson[plan.job]; text('lesson', `${l.name}. ${l.how}`); }
+  const l = plan?.leg, D = COPY.day, a = plan?.carry; $('mode').hidden = !shift || !story.days.some(d => d.job === plan.job); steps(l ? plan : null);
+  if (l) text('when', `${plan.job === today.job ? COPY.today + ': ' : ''}${plan.day.title}`); text('mode', l ? D.quick : shift && story.done(plan.job) ? D.again : D.story);
+  if (shift) { const c = COPY.job[plan.job]; text('role', c.name); text('story', l ? l.story : c.stories[plan.story % c.stories.length]); chips(COPY.facts(COPY.place[plan.map], COPY.twist[plan.twist], COPY.allowed(COPY.mins(shift.limit)), plan.load ? COPY.load[plan.load] : plan.port && !plan.dropped ? COPY.load.cars : '', shift.behind ? D.behind(shift.behind) : '', a?.points < LICENCE ? D.points(a.points) : '', a?.dents ? COPY.dents(a.dents) : '')); $('facts').children[0].after(skies()); const q = COPY.lesson[plan.job]; text('lesson', `${q.name}. ${q.how}`); }
   else { text('role', level.name); text('story', level.brief); chips([]); text('lesson', ''); } const known = Object.keys(save.learned ?? {}).length; text('learned', known ? COPY.learned(`${known} / ${Object.keys(JOBS).length}`) : '');
+}
+// The day at a glance: its drives in order, with the ones behind you ticked off.
+function steps(p) {
+  $('day').replaceChildren(...(p ? p.day.legs : []).map((l, i) => { const li = document.createElement('li'), at = document.createElement('b'), name = document.createElement('span'); at.textContent = l.at; name.textContent = l.title; li.className = i < p.n ? 'done' : ''; if (i === p.n) li.setAttribute('aria-current', 'step'); li.append(at, name); return li; }));
 }
 const chips = l => $('facts').replaceChildren(...l.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
 // Today's weather is a chip you can change: pick another and the same shift starts in it.
@@ -130,14 +158,14 @@ function skies() {
   s.onchange = () => { sky = s.value; const p = plan; take(p).then(ok => { if (ok) { setState('menu'); card(); $('weather').focus({ preventScroll: true }); } }); }; li.append(s); return li;
 }
 function list() {
-  const out = [], head = t => { const h = document.createElement('h2'); h.textContent = t; out.push(h); }, row = (name, key, on, pick) => {
+  const out = [], head = t => { const h = document.createElement('h2'); h.textContent = t; out.push(h); }, row = (name, key, on, pick, note = '') => {
     const b = document.createElement('button'), n = document.createElement('span'), m = document.createElement('span'), got = save.levels[key] ?? 0;
     n.textContent = name; m.className = 'tally'; m.setAttribute('aria-label', save.done?.[key] ? `${got} of 3 marks` : 'not finished');
     for (let k = 0; k < 3; k++) { const d = document.createElement('i'); if (k < got) d.className = 'got'; m.append(d); }
-    b.append(n, m); b.className = 'level'; b.setAttribute('aria-current', on); b.onclick = () => { if (!on) pick().then(ok => { if (ok) { setState('menu'); card(); list(); } }); }; b.ondblclick = drive; out.push(b);
+    const d = note ? document.createElement('em') : ''; if (d) d.textContent = note; b.append(n, d, m); b.className = 'level'; b.setAttribute('aria-current', on); b.onclick = () => { if (!on) pick().then(ok => { if (ok) { setState('menu'); card(); list(); } }); }; b.ondblclick = drive; out.push(b);
   };
-  const today = daily(); if (!shift || plan.job !== today.job || plan.seed !== today.seed) row(`${COPY.today}: ${COPY.job[today.job].name}`, 'job/' + today.job, false, () => take(daily()));
-  head(COPY.jobs); for (const j of Object.keys(JOBS)) row(COPY.job[j].name, 'job/' + j, !!shift && plan.job === j, () => take(planShift(j, save.next?.[j] ?? 1)));
+  const today = daily(), so = j => { const a = story.at(j); return a?.leg ? COPY.day.drive(a.leg + 1, a.day.legs.length) : story.done(j) ? COPY.day.doneShort : ''; }; if (!shift || plan.job !== today.job) row(`${COPY.today}: ${COPY.job[today.job].name}`, 'job/' + today.job, false, () => pickJob(today.job), so(today.job));
+  head(COPY.jobs); for (const j of Object.keys(JOBS)) row(COPY.job[j].name, 'job/' + j, !!shift && plan.job === j, () => pickJob(j), so(j));
   head(COPY.spots); levels.forEach((l, i) => row(l.name, l.key, !shift && i === index, () => load(i)));
   const at = $('levels').scrollTop; $('levels').replaceChildren(...out); $('levels').scrollTop = at;
 }
@@ -169,8 +197,8 @@ function tick(dt) {
 function work() {
   const c = COPY.job[plan.job];
   for (const e of shift.events.splice(0)) {
-    if (e === 'stop') { const q = shift.stop.service; note(q ? COPY.serviceAt[q].at : c.at[Math.min(shift.nth, c.at.length - 1)] ?? c.at[0], q === 'fuel' ? 4 : 2.2); audio.doors(); if (q === 'fuel') audio.fill(); }
-    if (e === 'go') { audio.doors(); const was = shift.stops[shift.n - 1].service; if (was) note(COPY.serviceAt[was].done, 2.6); view.trailer?.userData.unload?.(shift.nth); aimBay(built, shift.stop); view.goal({ ...shift.stop, ...shift.bay, type: 'stop' }); text('brief', order()); $('brief').classList.remove('faded'); }
+    if (e === 'stop') { const q = shift.stop.service; note(q ? COPY.serviceAt[q].at : (plan.leg?.arrive ?? c.at)[Math.min(shift.nth, (plan.leg?.arrive ?? c.at).length - 1)], q === 'fuel' ? 4 : 2.2); audio.doors(); if (q === 'fuel') audio.fill(); }
+    if (e === 'go') { audio.doors(); const was = shift.stops[shift.n - 1].service; if (was) note(COPY.serviceAt[was].done, 2.6); view.trailer?.userData.unload?.(shift.nth + (plan.dropped ?? 0)); aimBay(built, shift.stop); view.goal({ ...shift.stop, ...shift.bay, type: 'stop' }); text('brief', order()); $('brief').classList.remove('faded'); }
     if (e === 'arrived') { aim(); note(COPY.map.off, 2.6); audio.chime(); }
     if (e === 'late') note(COPY.late, 3); if (e === 'reroute') note(COPY.reroute, 1.4); if (e === 'done' || e === 'banned') return clockOff();
     if (e.startsWith('lesson:')) { const k = e.slice(7); note(COPY.lesson[plan.job][k], k === 'cue' ? 3.4 : 2.2); if (k === 'good') audio.chime(); }
@@ -212,7 +240,8 @@ let rang = 0;
 function ring() {
   if (!view.inside || view.phone === undefined) return; const now = performance.now(); if (!TEST && now - rang < 100) return; rang = now;
   const n = shift.next, q = n.side === 'stop' ? shift.target : along(shift.route, Math.min(shift.route.length, shift.at + n.d + 16)), [way, i] = built.street(q.x, q.z), road = way === 'pass' ? COPY.streets.pass : COPY.streets[way][i];
-  view.phone.draw({ built, s: sim.s, route: shift.route, at: shift.at, next: n, target: shift.target, night: view.T.night, place: spot(shift.target), onto: road, left: shift.left, secs: seconds(shift.left) });
+  const [h, m] = plan.leg?.at.split(':') ?? [], date = plan.leg ? new Date(2027, 0, 1, h, m, shift.time) : new Date();
+  view.phone.draw({ now: date, built, s: sim.s, route: shift.route, at: shift.at, next: n, target: shift.target, night: view.T.night, place: spot(shift.target), onto: road, left: shift.left, secs: seconds(shift.left) });
 }
 function hud(front, rear, dt) {
   const s = sim.s, kmh = Math.round(Math.abs(s[V]) * 3.6);
@@ -241,11 +270,13 @@ function frame(now) {
 
 async function boot() {
   const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.json(); };
-  [core, levels] = await Promise.all([loadCore(), get('packs/index.json').then(i => Promise.all(i.packs.map(p => get('packs/' + p)))).then(ps => ps.flatMap(p => p.levels.map(l => ({ ...l, pack: p.name, key: `${p.id}/${l.id}` }))))]);
+  const index = get('packs/index.json'), from = k => index.then(i => Promise.all((i[k] ?? []).map(p => get('packs/' + p)))); let tales;
+  [core, tales, levels] = await Promise.all([loadCore(), from('stories'), from('packs').then(ps => ps.flatMap(p => p.levels.map(l => ({ ...l, pack: p.name, key: `${p.id}/${l.id}` }))))]);
+  story = new Story(tales, save);
   await Promise.race([document.fonts?.load('800 40px Overpass'), new Promise(r => setTimeout(r, 1200))]).catch(() => {});
   view = new View($('scene'), core); cluster = new Hud($('gauge'), $('radar')); small = new SatNav($('satnav')); big = new SatNav($('bigmap')); input = new Input($('scene'), $('grip'), document.querySelectorAll('[data-pedal]'));
   text('help', matchMedia('(pointer: coarse)').matches ? COPY.controls.touch : COPY.controls.keys);
-  text('credits', COPY.credits); $('play').onclick = () => { if (!document.body.classList.contains('busy')) drive(); }; $('primary').onclick = primary; $('second').onclick = second; $('home').onclick = menu;
+  text('credits', COPY.credits); $('play').onclick = () => { if (!document.body.classList.contains('busy')) drive(); }; $('primary').onclick = primary; $('second').onclick = second; $('home').onclick = menu; $('mode').onclick = swap;
   for (const [id, t] of [['map-title', COPY.map.title], ['map-open', COPY.map.open], ['map-close', COPY.map.close], ['map-hint', COPY.map.hint], ['map-go', COPY.map.go], ['map-job', COPY.map.job]]) text(id, t); $('places').setAttribute('aria-label', COPY.map.place);
   $('nav').onclick = openMap; let press = null; $('scene').addEventListener('pointerdown', e => { press = [e.clientX, e.clientY]; }); $('scene').addEventListener('pointerup', e => { if (press && shift && view.inside && Math.hypot(e.clientX - press[0], e.clientY - press[1]) < 8 && view.phone.hit(view.cam, e.clientX, e.clientY, innerWidth, innerHeight)) openMap(); press = null; }); $('map-close').onclick = () => closeMap(); $('map-go').onclick = () => closeMap(pickd); $('map-job').onclick = () => closeMap(null); $('bigmap').onclick = tapMap; $('places').onchange = e => choose([...shift.places(sim), shift.stop].find(q => q.id === e.target.value));
   let tapped = null; $('grip').addEventListener('pointerdown', e => { tapped = [e.clientX, e.clientY, performance.now()]; }); $('grip').addEventListener('pointerup', e => { if (tapped && Math.hypot(e.clientX - tapped[0], e.clientY - tapped[1]) < 7 && performance.now() - tapped[2] < 260) audio.beep(); });
@@ -270,7 +301,7 @@ async function boot() {
   $('scene').addEventListener('webglcontextlost', () => location.reload());
   document.addEventListener('visibilitychange', () => { if (document.hidden) { audio.run({}); audio.hush(); input.held.clear(); } });
   await menu(); requestAnimationFrame(frame);
-  if (TEST) window.game = { get state() { return state; }, get sim() { return sim; }, get level() { return level; }, get time() { return time; }, get dents() { return dents; }, get shift() { return shift; }, get plan() { return plan; }, view, audio, hear, levels, jobs: Object.keys(JOBS), load, go: () => { stateAt = -1e4; primary(); }, take: (j, n) => take(planShift(j, n)), drive, menu, pilot(f) { auto = f; }, tick, frame(n) { for (let i = 0; i < n && state === 'drive'; i++) tick(DT); if (state === 'drive') hud(sim.gap(0), sim.gap(1), DT); }, get auto() { return auto; } };
+  if (TEST) window.game = { get state() { return state; }, get sim() { return sim; }, get level() { return level; }, get time() { return time; }, get dents() { return dents; }, get shift() { return shift; }, get plan() { return plan; }, get story() { return story; }, view, audio, hear, levels, jobs: Object.keys(JOBS), load, go: () => { stateAt = -1e4; primary(); }, take: (j, n) => take(planShift(j, n)), drive, menu, pilot(f) { auto = f; }, tick, frame(n) { for (let i = 0; i < n && state === 'drive'; i++) tick(DT); if (state === 'drive') hud(sim.gap(0), sim.gap(1), DT); }, get auto() { return auto; } };
 }
 boot().catch(e => {
   console.error(e); document.body.dataset.state = 'error';

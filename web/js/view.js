@@ -74,7 +74,7 @@ export class View {
   }
   // Fetch the models and surfaces a street needs, then build it.
   async load(level, built, tell) {
-    const want = new Set([built.vehicle.model, 'arms']); if (built.vehicle.cab) want.add('cab'); if (built.load) want.add(RIDES[built.load][0]); if (built.port) for (const m of ['modern', 'hatch', 'sedan_lo', 'classic_lo', 'safari_lo']) want.add(m);
+    const want = new Set([built.vehicle.model, 'arms']); if (built.vehicle.cab) want.add('cab'); if (built.load) want.add(RIDES[built.load][0]); if (built.port || built.vehicle.tow?.decks) for (const m of ['modern', 'hatch', 'sedan_lo', 'classic_lo', 'safari_lo']) want.add(m);
     built.things.forEach((t, i) => { t.model ??= { car: ['hatch', 'modern', 'sedan', 'classic'][i % 4], suv: 'safari', auto: 'auto', bike: 'bike' }[t.t]; if (t.model) { const m = MODEL_OF[t.model]; want.add(m); if (farOf(m)) want.add(farOf(m)); } if (t.t === 'cow') want.add('cow'); });
     for (const b of built.buildings ?? []) want.add('b_' + b.m); if (built.map === 'town') for (const m of ['t_birch', 't_ash', 't_beech', 's_lamp', 's_bench', 's_hydrant']) want.add(m); else if (built.map === 'pass') want.add('t_pine'); else { if (built.things.some(t => t.t === 'building')) for (const m of ['brick', 'villa', 'corner', 'loft', 'old']) want.add('b_' + m); if (built.things.some(t => t.t === 'tree')) want.add('t_ash'); if (built.things.some(t => t.t === 'lamp')) want.add('s_lamp'); }
     const run = this.run = (this.run ?? 0) + 1, art = await gather([...want], built.map === 'town' ? ['road', 'pavement', 'grass', 'stone'] : built.map === 'pass' ? ['road', 'hill', 'rock', 'stone'] : ['road', 'pavement', 'hill', 'stone'], tell); if (run !== this.run) return false;
@@ -224,7 +224,7 @@ export class View {
     const away = [-sh * sign, -ch * sign], depth = Math.min(0.34, 0.05 + speed * 0.035), y = 0.62;
     this.shell.updateMatrixWorld(true); const f = (m, p) => dent(m, p, inward, depth, 0.75);
     this.shell.traverse(m => { if (m.userData.skin) f(m, [local[0], y, local[1] + v.axle]); });
-    this.dents.push({ x: local[0] / v.halfW, z: (local[1] + mid) / (L / 2), k: Math.min(1, 0.35 + speed / 9) });
+    this.dents.push({ x: local[0] / v.halfW, z: (local[1] + mid) / (L / 2), k: Math.min(1, 0.35 + speed / 9), at: local, inward, depth });
     const base = { seed: 17 + n * 31 + index, away, speed, count: 0 }, hot = speed > 4.2, lamps = mat('#e8f2f6', { roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.75 });
     // Lamp glass and a strip of bumper always go.
     this.broken.burst({ ...base, at, y: 0.66, half: [0.28, 0.11, 0.05], turn: s[H], count: 16, material: lamps, spread: 1.6 });
@@ -245,6 +245,8 @@ export class View {
     const s = new THREE.Shape(); for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2, r = 0.62 + 0.36 * Math.abs(Math.sin(seed + i * 2.7)); s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r * wide, Math.sin(a) * r * y * 0.92); }
     const m = new THREE.Mesh(new THREE.ShapeGeometry(s), mat('#5d4c43', { roughness: 1, side: 2, polygonOffset: true, polygonOffsetFactor: -2 })); m.position.set(p[0] + Math.sin(turn) * out, y + (this.wreckY ?? 0), p[1] + Math.cos(turn) * out); m.rotation.y = turn; m.receiveShadow = true; this.scene.add(m); this.broken.holes.push(() => this.scene.remove(m));
   }
+  // Dents brought along from an earlier drive of the day.
+  scar(list) { this.shell.updateMatrixWorld(true); this.dents = [...list]; for (const { at, inward, depth } of list) if (at) this.shell.traverse(m => { if (m.userData.skin) dent(m, [at[0], 0.62, at[1] + this.built.vehicle.axle], inward, depth, 0.75); }); }
   // New attempt: rubble swept up, fire out. Dents stay.
   tidy() { this.broken.clear(); this.ignite = 0; if (this.wreck) this.wreck.u.uPower.value = 0; }
   lights(s, t, braking) {

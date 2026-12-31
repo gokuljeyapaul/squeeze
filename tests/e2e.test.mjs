@@ -30,7 +30,7 @@ const state = p => p.evaluate(() => game.state);
 describe('the game in Chromium', { concurrency: 2 }, () => {
 test('the menu says who you are today, lists every job and street, and Drive starts', async () => {
   const p = await open();
-  assert.equal(await p.textContent('#when'), 'Today'); assert.match(await p.textContent('#role'), /driver|commuter|Courier/i); assert.ok((await p.textContent('#story')).length > 20);
+  assert.match(await p.textContent('#when'), /^Today: \w/); assert.ok(await p.locator('#day li').count() >= 3, 'the drives of the day'); assert.match(await p.textContent('#role'), /driver|commuter|Courier/i); assert.ok((await p.textContent('#story')).length > 20);
   assert.equal(await p.locator('.level').count(), 8 + pack.levels.length + 3);
   assert.ok((await p.textContent('#lesson')).length > 30, 'today’s lesson');
   await p.screenshot({ path: shots + 'menu.png' });
@@ -153,7 +153,7 @@ test('the sat-nav shows the way on a map, and takes you anywhere you tap', async
   const p = await open('?test&job=commuter&shift=1'); await p.evaluate(() => { game.drive(); game.view.chase = true; document.body.dataset.inside = false; game.frame(60); });
   const ink = sel => p.evaluate(q => { const c = document.querySelector(q), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let blue = 0, red = 0; for (let i = 0; i < d.length; i += 4) { if (d[i] < 60 && d[i + 1] < 130 && d[i + 2] > 170) blue++; if (d[i] > 170 && d[i + 1] < 70 && d[i + 2] < 60) red++; } return [blue, red]; }, sel);
   const [route, pin] = await ink('#satnav'); assert.ok(route > 200 && pin > 100, `dashboard map: ${route} route, ${pin} pin pixels`); assert.match(await p.textContent('#dest'), /(m|km), about \d+ min/);
-  await p.screenshot({ path: shots + 'satnav.png' }); const clock = await p.evaluate(() => game.shift.time); await p.keyboard.press('m'); assert.equal(await state(p), 'map'); await p.waitForTimeout(200);
+  await p.screenshot({ path: shots + 'satnav.png' }); await p.keyboard.press('m'); assert.equal(await state(p), 'map'); const clock = await p.evaluate(() => game.shift.time); await p.waitForTimeout(200);
   const was = await p.inputValue('#places'), full = await ink('#bigmap'); assert.ok(full[0] > 500 && full[1] > 100); const box = await p.locator('#bigmap').boundingBox(); await p.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.5); const chosen = await p.inputValue('#places'); assert.notEqual(chosen, was); await p.screenshot({ path: shots + 'map.png' });
   assert.equal(await p.evaluate(() => game.shift.time), clock, 'looking at the map costs no time'); await p.click('#map-go'); assert.equal(await state(p), 'drive'); assert.deepEqual(await p.evaluate(() => [game.shift.target.id, !!game.shift.side]), [chosen, true]);
   await p.click('#nav'); await p.click('#map-job'); assert.equal(await p.evaluate(() => game.shift.target === game.shift.stop), true); assert.deepEqual(p.errors, []); await p.close();

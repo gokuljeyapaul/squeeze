@@ -25,7 +25,11 @@
     "A37": "PASS",
     "A38": "PASS",
     "A39": "PASS",
-    "A40": "PASS"
+    "A40": "PASS",
+    "A41": "PASS",
+    "A42": "PASS",
+    "A43": "PASS",
+    "A44": "PASS"
   },
   "commands": {
     "red": {
@@ -102,6 +106,11 @@
       "command": "node --test tests/intro.test.mjs (stopped after 60 s, most checks still waiting for a page that did not exist)",
       "exit_code": 124,
       "evidence": "red-intro.log"
+    },
+    "red_stories": {
+      "command": "node --test tests/stories.test.mjs",
+      "exit_code": 1,
+      "evidence": "red-stories.log"
     }
   },
   "limitations": [

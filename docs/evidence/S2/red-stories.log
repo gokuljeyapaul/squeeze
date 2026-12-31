@@ -1,0 +1,130 @@
+✖ there is a working day for every job, in at least three drives (0.981892ms)
+✖ each drive starts where the last one ended, later the same day (6.140586ms)
+✖ packs only use places, weather and loads that exist, and every stop has its words (0.450824ms)
+✖ the words keep the voice of the game, and are short enough for a phone (0.693142ms)
+✖ what happens in the morning is still true in the evening (0.322808ms)
+✖ the end of the day adds up, pays out, and leads to the next day (0.213338ms)
+✖ a new pack is one more file: its day comes after the ones you have done (0.13859ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97.712306
+
+✖ failing tests:
+
+test at tests/stories.test.mjs:17:3
+✖ there is a working day for every job, in at least three drives (0.981892ms)
+  AssertionError [ERR_ASSERTION]: no day for taxi
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/stories.test.mjs:18:99)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/stories.test.mjs:21:3
+✖ each drive starts where the last one ended, later the same day (6.140586ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(all.length)
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/stories.test.mjs:22:97)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/stories.test.mjs:29:3
+✖ packs only use places, weather and loads that exist, and every stop has its words (0.450824ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(all.length)
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/stories.test.mjs:30:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/stories.test.mjs:36:3
+✖ the words keep the voice of the game, and are short enough for a phone (0.693142ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(said.length > 50)
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/stories.test.mjs:38:61)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/stories.test.mjs:42:3
+✖ what happens in the morning is still true in the evening (0.322808ms)
+  TypeError: Story is not a constructor
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/stories.test.mjs:43:30)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at tests/stories.test.mjs:49:3
+✖ the end of the day adds up, pays out, and leads to the next day (0.213338ms)
+  TypeError: Story is not a constructor
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/stories.test.mjs:50:43)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at tests/stories.test.mjs:55:3
+✖ a new pack is one more file: its day comes after the ones you have done (0.13859ms)
+  TypeError: Cannot read properties of undefined (reading '1')
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/stories.test.mjs:56:97)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+exit code 1
