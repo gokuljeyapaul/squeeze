@@ -1,0 +1,63 @@
+✔ every vehicle is heard idling and pulling away, louder under load, and never distorts (676.524327ms)
+✔ the engine climbs through its gears, and a bus growls lower than a hatchback (6.616115ms)
+✖ rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound (430.54412ms)
+✖ every single sound is loud enough to hear and does not distort (550.10522ms)
+✔ mute is silent, and so is a car nobody is driving (101.222988ms)
+✖ in the game the sound follows the job, the weather and the next turn, and the horn works (10474.995077ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 3
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12630.435617
+
+✖ failing tests:
+
+test at tests/sound.test.mjs:36:1
+✖ rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound (430.54412ms)
+  AssertionError [ERR_ASSERTION]: sliding
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/sound.test.mjs:39:56)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/sound.test.mjs:42:1
+✖ every single sound is loud enough to hear and does not distort (550.10522ms)
+  AssertionError [ERR_ASSERTION]: tap peaks at 0.01788492128252983
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/sound.test.mjs:43:246)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/sound.test.mjs:48:1
+✖ in the game the sound follows the job, the weather and the next turn, and the horn works (10474.995077ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Sound off'
+  - 'Mute'
+  
+      at TestContext.<anonymous> (file:///home/user/squeeze/tests/sound.test.mjs:50:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Sound off',
+    expected: 'Mute',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

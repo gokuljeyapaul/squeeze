@@ -2,8 +2,8 @@
 export const COPY = {
   title: 'Squeeze', tagline: 'You\u2019ll fit. Probably.',
   play: 'Drive', next: 'Next street', again: 'Try again', onward: 'Back on the road', replay: 'Drive it again', menu: 'All jobs', another: 'Another shift',
-  view: { seat: 'Seat view', chase: 'Chase view', top: 'Top view' }, sound: { on: 'Sound on', off: 'Sound off' }, restart: 'Restart',
-  controls: { keys: 'Arrow keys or WASD drive. Space brakes. V changes view. M opens the map. Q and E look left and right. L is headlights. R restarts.', touch: 'Turn the wheel with your left thumb. Pedals are on the right. Drag the view to look around. Tap the blue sign for the map.' },
+  view: { seat: 'Seat view', chase: 'Chase view', top: 'Top view' }, sound: { on: 'Unmute', off: 'Mute' }, restart: 'Restart',
+  controls: { keys: 'Arrow keys or WASD drive. Space brakes. V changes view. M opens the map. H sounds the horn. Q and E look left and right. L is headlights. R restarts.', touch: 'Turn the wheel with your left thumb. Pedals are on the right. Drag the view to look around. Tap the blue sign for the map, tap the wheel for the horn.' },
   loading: 'Warming up the engine…',
   error: { title: 'The car would not start', body: 'This game needs WebGL and WebAssembly. Try a current version of Chrome, Edge, Firefox or Safari.', action: 'Try again' },
   beams: { on: 'Lights on', off: 'Lights off' },
@@ -24,6 +24,8 @@ export const COPY = {
   map: { title: 'Where to?', open: 'Map', go: 'Take me there', job: 'Back to the job', close: 'Close', hint: 'Tap any place, or pick it from the list. The clock is stopped while you look.', off: 'You\u2019re there. Back to the job.', place: 'Place', now: 'Next on the job' },
   blocks: ['Mill Row', 'Quay Offices', 'Rose Park', 'Baker Row', 'North Tower', 'Canal Row', 'Timber Yard', 'Court Offices', 'Station Row', 'Lower Park', 'Garden Row', 'South Tower'], sides: { n: 'north side', s: 'south side', e: 'east side', w: 'west side' },
   passPlaces: { bottom: 'Village', low: 'Lower lay-by', mid: 'Viewpoint', high: 'Upper lay-by', top: 'Depot' },
+  // Read aloud by the sat-nav.
+  voice: { left: 'turn left', right: 'turn right', hairleft: 'hairpin left', hairright: 'hairpin right', stop: 'your stop', onto: s => ` onto ${s}`, soon: (d, what) => `In ${d} metres, ${what}.`, now: what => `${what[0].toUpperCase()}${what.slice(1)}.`, pull: 'Pull in here. Your stop is on the right.' },
   streets: { x: ['Harbour Road', 'Mill Street', 'Market Street', 'Park Avenue', 'Eastern Way'], z: ['Quay Street', 'Church Lane', 'Station Road', 'Garden Lane'], pass: 'Mountain Road' },
   phone: { now: 'Now', min: n => `${n} min`, say: (turn, onto) => `${turn} onto ${onto}`, here: 'Your stop' },
   near: d => d > 100 ? Math.round(d / 50) * 50 : Math.max(0, Math.round(d / 10) * 10),

@@ -1,11 +1,11 @@
-import { loadCore, Sim, V, H, STEER, SLIP, JOLT, RAD } from './core.js';
+import { loadCore, Sim, V, H, STEER, SLIP, JOLT, RAD, MOVER } from './core.js';
 import { buildLevel, goalMet, skew } from './level.js';
 import { JOBS, daily, planShift, Shift } from './shift.js';
 import { LICENCE, OFFENCES } from './law.js';
 import { View } from './view.js';
 import { along } from './lanes.js';
 import { Input } from './input.js';
-import { Audio } from './audio.js';
+import { Audio, ENGINE_OF } from './audio.js';
 import { Hud } from './hud.js';
 import { SatNav } from './satnav.js';
 import { COPY } from './copy.js';
@@ -60,7 +60,7 @@ function restart() {
   $('note').classList.remove('on'); $('brief').classList.remove('faded'); licence();
 }
 const CONTROLS = '#nav, #grip, #pedals button, #dash, #top > div:first-child, #top button', seatPhone = () => { if (shift && state === 'drive') view.seatPhone([...document.querySelectorAll(CONTROLS)]); };
-function drive() { audio.start(); setState('drive'); hud(sim.gap(0), sim.gap(1), DT); seatPhone(); document.activeElement?.blur(); }
+function drive() { audio.start(); scene(); setState('drive'); hud(sim.gap(0), sim.gap(1), DT); seatPhone(); document.activeElement?.blur(); }
 
 function crash(prop, speed, i, v) {
   dents++; save.dents = (save.dents ?? 0) + 1; store(); shift?.hit();
@@ -111,7 +111,7 @@ function crack() {
   }
 }
 
-function menu() { view.top = false; view.chase = false; if (!plan && !level) plan = TEST && ASK.get('job') ? planShift(ASK.get('job'), +ASK.get('shift') || 1) : daily(); labels(); const back = () => { setState('menu'); card(); list(); }; if (!level) return take(plan).then(back); restart(); back(); }
+function menu() { audio.hush(); view.top = false; view.chase = false; if (!plan && !level) plan = TEST && ASK.get('job') ? planShift(ASK.get('job'), +ASK.get('shift') || 1) : daily(); labels(); const back = () => { setState('menu'); card(); list(); }; if (!level) return take(plan).then(back); restart(); back(); }
 // The front of the menu: who you are, what for, and what it's like out there.
 function card() {
   const today = daily(), same = plan && plan.job === today.job && plan.seed === today.seed; text('when', shift ? same ? COPY.today + (save.day === today.seed ? '' : '') : '' : level.pack);
@@ -159,9 +159,9 @@ function tick(dt) {
 function work() {
   const c = COPY.job[plan.job];
   for (const e of shift.events.splice(0)) {
-    if (e === 'stop') { note(c.at[Math.min(shift.n, c.at.length - 1)] ?? c.at[0], 2.2); audio.sensor(9); }
-    if (e === 'go') { aimBay(built, shift.stop); view.goal({ ...shift.stop, ...shift.bay, type: 'stop' }); text('brief', order()); $('brief').classList.remove('faded'); }
-    if (e === 'arrived') { aim(); note(COPY.map.off, 2.6); audio.sensor(9); }
+    if (e === 'stop') { note(c.at[Math.min(shift.n, c.at.length - 1)] ?? c.at[0], 2.2); audio.doors(); }
+    if (e === 'go') { audio.doors(); aimBay(built, shift.stop); view.goal({ ...shift.stop, ...shift.bay, type: 'stop' }); text('brief', order()); $('brief').classList.remove('faded'); }
+    if (e === 'arrived') { aim(); note(COPY.map.off, 2.6); audio.chime(); }
     if (e === 'late') note(COPY.late, 3); if (e === 'reroute') note(COPY.reroute, 1.4); if (e === 'done' || e === 'banned') return clockOff();
     const kind = e.startsWith('offence:') && e.slice(8); if (kind) { const o = OFFENCES[kind]; licence(); if (kind !== 'crash') { note(COPY.ticket(COPY.offence[kind], o.points, o.fine), 3, true); audio.ticket(); if (kind === 'side' || kind === 'weave') horn(); } }
   }
@@ -170,7 +170,24 @@ function work() {
   if (shift.dwell > 0) input.throttle = 0;
 }
 // Whoever is near enough to mind leans on the horn.
-function horn() { if (time - honked < 2.6) return; const o = sim.obs, s = sim.s; for (let i = sim.nObs - sim.nMover; i < sim.nObs; i++) if (Math.hypot(o[i * 6] - s[0], o[i * 6 + 1] - s[1]) < 24) { honked = time; return audio.honk(); } }
+// Everything the ears need to know, once a frame.
+function hear(dt = 0) {
+  const s = sim.s, o = sim.obs, first = sim.nObs - sim.nMover, live = state === 'drive', at = []; let cow = false;
+  if (live) for (let i = first; i < sim.nObs; i++) { const dx = o[i * 6] - s[0], dz = o[i * 6 + 1] - s[1], away = Math.hypot(dx, dz); if (away > 34) continue; const t = built.things[i]; if (t?.t === 'cow') { cow ||= away < 24; continue; } const v = sim.movers[(i - first) * MOVER + 12], h = o[i * 6 + 4], c = Math.cos(s[H]), n = Math.sin(s[H]); at.push({ away, speed: v, side: (dx * c - dz * n) / Math.max(2, away), closing: ((Math.sin(h) * v - n * s[V]) * dx + (Math.cos(h) * v - c * s[V]) * dz) / Math.max(1, away), big: o[i * 6 + 3] > 3.2 }); }
+  at.sort((a, b) => a.away - b.away); const n = shift?.next, swing = Math.abs(s[V] * s[V] * Math.tan(s[STEER]) / built.vehicle.wheelbase);
+  audio.run({ speed: s[V], throttle: input.throttle || -(input.reverse ?? 0), slide: Math.max(s[SLIP] > 0.12 ? s[SLIP] * 1.6 : 0, (swing - 5) * 0.3, shift && shift.push < -6.2 ? 0.6 : 0), live, inside: view.inside, near: at, signal: live && !!n && !n.hairpin && n.side !== 'stop' && n.d < 38, reverse: s[V] < -0.1 });
+  if (cow && time - mooed > 11) { mooed = time; audio.moo(); }
+  if (live && shift && !shift.dwell) speak(n);
+}
+// The sat-nav speaks twice for each turn: once with time to think, once when it is time.
+let mooed = -9, told = '';
+function speak(n) {
+  if (!n || !shift.target) return; const kind = (n.hairpin ? 'hair' : '') + n.side, spotAt = Math.round((shift.at + n.d) / 6), W = COPY.voice, far = n.d > 26, key = `${shift.n}${shift.side?.id ?? ''}/${kind}/${spotAt}/${far}`; if (told === key || !far && n.d < 5 || far && n.d > 170) return;
+  const q = n.side === 'stop' ? null : along(shift.route, Math.min(shift.route.length, shift.at + n.d + 16)), [way, i] = q ? built.street(q.x, q.z) : [], what = W[kind] + (q && way !== 'pass' ? W.onto(COPY.streets[way][i]) : '');
+  if (audio.say(far ? W.soon(Math.max(30, Math.round(n.d / 10) * 10), what) : n.side === 'stop' ? W.pull : W.now(what), !far) || !far) told = key; else if (n.d < 40) told = key;
+}
+function scene() { const w = plan?.weather, th = level.theme; audio.set(ENGINE_OF[level.vehicle] ?? 'car', { rain: w === 'storm' || th === 'storm' ? 1 : w === 'rain' || th === 'wet' ? 0.6 : 0, wet: w === 'storm' || w === 'rain' || th === 'wet' || th === 'storm', storm: w === 'storm' || th === 'storm', town: built.map !== 'pass', birds: !w || w === 'clear' || w === 'dusk', crickets: w === 'night', siren: !!shift?.job.siren }); told = ''; mooed = -9; }
+function horn() { if (time - honked < 2.6) return; const o = sim.obs, s = sim.s; for (let i = sim.nObs - sim.nMover; i < sim.nObs; i++) if (Math.hypot(o[i * 6] - s[0], o[i * 6 + 1] - s[1]) < 24) { honked = time; return audio.honk(o[i * 6 + 3] > 3.2); } }
 const ARROWS = { left: 'M36 42V26a10 10 0 0 0-10-10H8M18 6 8 16l10 10', right: 'M12 42V26a10 10 0 0 1 10-10h18M30 6l10 10-10 10', hairleft: 'M38 44V20a12 12 0 0 0-24 0v18M4 28l10 10 10-10', hairright: 'M10 44V20a12 12 0 0 1 24 0v18M44 28 34 38 24 28', stop: 'M24 42V8M10 22 24 8l14 14' };
 let drawn = '';
 function guide() {
@@ -204,7 +221,7 @@ function frame(now) {
     const front = sim.gap(0), rear = sim.gap(1); hud(front, rear, dt);
     if (Math.abs(sim.s[V]) > 0.03) audio.sensor(sim.s[V] < 0 ? rear : front);
   }
-  if (!sim) return; audio.run(sim.s[V], input.throttle || -(input.reverse ?? 0), state === 'drive');
+  if (!sim) return; hear(dt);
   const h = input.held, yaw = h.has('lookL') ? 1.0 : h.has('lookR') ? -1.0 : input.drag.yaw, k = 1 - Math.exp(-dt * (input.drag.on ? 25 : 9));
   view.look.yaw += (Math.max(-1.5, Math.min(1.5, yaw)) - view.look.yaw) * k; view.look.pitch += (Math.max(-0.5, Math.min(0.4, input.drag.pitch)) - view.look.pitch) * k;
   if (level && state !== 'map') view.draw(sim, dt, brakes && state !== 'menu');
@@ -220,6 +237,8 @@ async function boot() {
   text('credits', COPY.credits); $('play').onclick = () => { if (!document.body.classList.contains('busy')) drive(); }; $('primary').onclick = primary; $('second').onclick = second; $('home').onclick = menu;
   for (const [id, t] of [['map-title', COPY.map.title], ['map-open', COPY.map.open], ['map-close', COPY.map.close], ['map-hint', COPY.map.hint], ['map-go', COPY.map.go], ['map-job', COPY.map.job]]) text(id, t); $('places').setAttribute('aria-label', COPY.map.place);
   $('nav').onclick = openMap; let press = null; $('scene').addEventListener('pointerdown', e => { press = [e.clientX, e.clientY]; }); $('scene').addEventListener('pointerup', e => { if (press && shift && view.inside && Math.hypot(e.clientX - press[0], e.clientY - press[1]) < 8 && view.phone.hit(view.cam, e.clientX, e.clientY, innerWidth, innerHeight)) openMap(); press = null; }); $('map-close').onclick = () => closeMap(); $('map-go').onclick = () => closeMap(pickd); $('map-job').onclick = () => closeMap(null); $('bigmap').onclick = tapMap; $('places').onchange = e => choose([...shift.places(sim), shift.stop].find(q => q.id === e.target.value));
+  let tapped = null; $('grip').addEventListener('pointerdown', e => { tapped = [e.clientX, e.clientY, performance.now()]; }); $('grip').addEventListener('pointerup', e => { if (tapped && Math.hypot(e.clientX - tapped[0], e.clientY - tapped[1]) < 7 && performance.now() - tapped[2] < 260) audio.beep(); });
+  addEventListener('pointerdown', () => { if (audio.ctx && audio.ctx.state !== 'running') audio.start(); });
   $('view').onclick = () => { toggleView(); $('view').blur(); }; $('restart').onclick = () => { restart(); drive(); };
   $('sound').onclick = () => { save.muted = !save.muted; store(); labels(); $('sound').blur(); };
   addEventListener('keydown', e => {
@@ -227,7 +246,8 @@ async function boot() {
     if (e.code === 'KeyM' || e.code === 'Escape' && state === 'map') return state === 'map' ? closeMap() : openMap();
     if (state === 'map') return;
     if (e.code === 'KeyV' && state !== 'menu') toggleView();
-    if (e.code === 'KeyL') view.lit = !view.lit;
+    if (e.code === 'KeyL') { view.lit = !view.lit; audio.tap(); }
+    if (e.code === 'KeyH' && state === 'drive') audio.beep();
     if (e.code === 'KeyR') { if (state === 'crash') primary(); else if (state === 'drive') restart(); else if (state === 'won') { if (shift?.banned) primary(); else second(); } }
     if (e.code === 'Escape' && state !== 'menu') menu();
     if (e.code === 'Space' && state === 'crash') { e.preventDefault(); primary(); }
@@ -235,9 +255,9 @@ async function boot() {
   });
   addEventListener('resize', () => { view.resize(); seatPhone(); if (state === 'map') showMap(); });
   $('scene').addEventListener('webglcontextlost', () => location.reload());
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { audio.run(0, 0, false); input.held.clear(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { audio.run({}); audio.hush(); input.held.clear(); } });
   await menu(); requestAnimationFrame(frame);
-  if (TEST) window.game = { get state() { return state; }, get sim() { return sim; }, get level() { return level; }, get time() { return time; }, get dents() { return dents; }, get shift() { return shift; }, get plan() { return plan; }, view, levels, jobs: Object.keys(JOBS), load, go: () => { stateAt = -1e4; primary(); }, take: (j, n) => take(planShift(j, n)), drive, menu, pilot(f) { auto = f; }, tick, frame(n) { for (let i = 0; i < n && state === 'drive'; i++) tick(DT); if (state === 'drive') hud(sim.gap(0), sim.gap(1), DT); }, get auto() { return auto; } };
+  if (TEST) window.game = { get state() { return state; }, get sim() { return sim; }, get level() { return level; }, get time() { return time; }, get dents() { return dents; }, get shift() { return shift; }, get plan() { return plan; }, view, audio, hear, levels, jobs: Object.keys(JOBS), load, go: () => { stateAt = -1e4; primary(); }, take: (j, n) => take(planShift(j, n)), drive, menu, pilot(f) { auto = f; }, tick, frame(n) { for (let i = 0; i < n && state === 'drive'; i++) tick(DT); if (state === 'drive') hud(sim.gap(0), sim.gap(1), DT); }, get auto() { return auto; } };
 }
 boot().catch(e => {
   console.error(e); document.body.dataset.state = 'error';
