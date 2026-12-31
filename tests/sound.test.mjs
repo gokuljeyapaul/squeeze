@@ -16,8 +16,8 @@ await p.evaluate(async () => {
     const rate = 32000, c = new OfflineAudioContext(2, secs * rate, rate), a = new Audio(() => c); a.start(); setup(a); for (let t = 1 / 32; t < secs; t += 1 / 32) c.suspend(t).then(() => { drive(a, t); c.resume(); }); drive(a, 0);
     const b = await c.startRendering(), L = b.getChannelData(0).slice(from * rate), R = b.getChannelData(1).slice(from * rate), rms = x => Math.sqrt(x.reduce((n, v) => n + v * v, 0) / x.length), n = 8192, bins = [];
     // Energy in bands, by Goertzel.
-    const band = (lo, hi) => { let e = 0, k = 0; for (let f = lo; f < hi; f *= 1.06) { const w = 2 * Math.cos(2 * Math.PI * f / rate); for (let s0 = 0; s0 + n < L.length; s0 += n * 2) { let p1 = 0, p2 = 0; for (let i = 0; i < n; i++) { const q = L[s0 + i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / n)) + w * p1 - p2; p2 = p1; p1 = q; } e += p1 * p1 + p2 * p2 - w * p1 * p2; k++; } } return e / k; };
-    let peak = 0; for (const x of [L, R]) for (const v of x) peak = Math.max(peak, Math.abs(v)); return { l: rms(L), r: rms(R), peak, low: band(20, 90), mid: band(250, 1200), high: band(2500, 9000), ok: L.every(Number.isFinite) };
+    const band = (lo, hi, step) => { let e = 0, k = 0; for (let f = lo; f < hi; f = step ? f + step : f * 1.06) { const w = 2 * Math.cos(2 * Math.PI * f / rate); for (let s0 = 0; s0 + n < L.length; s0 += n * 2) { let p1 = 0, p2 = 0; for (let i = 0; i < n; i++) { const q = L[s0 + i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / n)) + w * p1 - p2; p2 = p1; p1 = q; } e += p1 * p1 + p2 * p2 - w * p1 * p2; k++; } } return e / k; };
+    let peak = 0; for (const x of [L, R]) for (const v of x) peak = Math.max(peak, Math.abs(v)); return { l: rms(L), r: rms(R), peak, low: band(20, 90), mid: band(250, 1200), high: band(2500, 9000), tones: band(581, 600, 3) + band(803, 820, 3), ok: L.every(Number.isFinite) };
   };
 });
 const rec = (secs, setup, drive, from) => p.evaluate(`record(${secs}, ${setup}, ${drive}, ${from ?? 0.5})`);
@@ -36,7 +36,7 @@ test('the engine climbs through its gears, and a bus growls lower than a hatchba
 test('rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound', async () => {
   const base = await rec(2, `a => a.set('car', {})`, `a => a.run({ live: true, speed: 12 })`), at = (scene, more = '') => rec(2, `a => a.set('car', ${scene})`, `a => a.run({ live: true, speed: 12 ${more} })`);
   const rain = await at('{ rain: 1, wet: true }'), slide = await at('{}', ', slide: 1'), siren = await at('{ siren: true }'), still = await rec(2, `a => a.set('car', {})`, `a => a.run({ live: true, speed: 0 })`);
-  assert.ok(rain.high > base.high * 3, 'rain'); assert.ok(slide.mid > base.mid * 1.5, 'sliding'); assert.ok(siren.mid > base.mid * 1.3, 'siren'); assert.ok(base.mid > still.mid, 'road noise');
+  assert.ok(rain.high > base.high * 3, 'rain'); assert.ok(slide.mid > base.mid * 1.5, 'sliding'); assert.ok(siren.tones > base.tones * 5, `siren: its two notes at ${siren.tones}, ${base.tones} without`); assert.ok(base.mid > still.mid, 'road noise');
   const left = await at('{}', ', near: [{ side: -1, away: 3, speed: 12, closing: 5 }]'); assert.ok(left.l > left.r * 1.15, `a car on the left: ${left.l} left, ${left.r} right`);
 });
 test('every single sound is loud enough to hear and does not distort', async () => {

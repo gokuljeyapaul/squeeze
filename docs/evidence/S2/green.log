@@ -323,12 +323,13 @@ plan_lint OK: 5 use cases, 35 acceptance IDs, 6 slices, 5 owner-visual items
 ℹ todo 0
 ℹ duration_ms 37239.891139
 == phone: exit 0
-✔ every vehicle is heard idling and pulling away, louder under load, and never distorts (666.403075ms)
-✔ the engine climbs through its gears, and a bus growls lower than a hatchback (4.856103ms)
-✔ rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound (474.023721ms)
-✔ every single sound is loud enough to hear and does not distort (803.552563ms)
-✔ mute is silent, and so is a car nobody is driving (93.361426ms)
-✔ in the game the sound follows the job, the weather and the next turn, and the horn works (20031.158463ms)
+(sound was run again after the siren check was pointed at the siren's real notes)
+✔ every vehicle is heard idling and pulling away, louder under load, and never distorts (714.507481ms)
+✔ the engine climbs through its gears, and a bus growls lower than a hatchback (5.492657ms)
+✔ rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound (525.660226ms)
+✔ every single sound is loud enough to hear and does not distort (863.501162ms)
+✔ mute is silent, and so is a car nobody is driving (112.048914ms)
+✔ in the game the sound follows the job, the weather and the next turn, and the horn works (20726.880156ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -336,5 +337,5 @@ plan_lint OK: 5 use cases, 35 acceptance IDs, 6 slices, 5 owner-visual items
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 22453.80799
+ℹ duration_ms 23335.855295
 == sound: exit 0

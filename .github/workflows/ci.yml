@@ -16,6 +16,6 @@ jobs:
         with: { node-version: 22 }
       - run: bash scripts/setup.sh
       - if: matrix.suite == 'host'
-        run: bash scripts/verify.sh && node --test tests/core.test.mjs tests/spectacle.test.mjs tests/packs.test.mjs tests/shifts.test.mjs
+        run: bash scripts/verify.sh && node --test tests/core.test.mjs tests/spectacle.test.mjs tests/packs.test.mjs tests/shifts.test.mjs tests/lessons.test.mjs
       - if: matrix.suite != 'host'
         run: node --test tests/${{ matrix.suite }}.test.mjs
