@@ -57,6 +57,11 @@ function make(p) {
 
 // What the driver sees from the seat: the car's own inside where the model has one, or a borrowed
 // dashboard with its own pillars and roof, and two hands on the wheel.
+// A souvenir made of a few plain shapes: [shape, colour, size, place, turn]. Balls, cones and cans are sized by radius.
+const SHAPES = { box: () => new THREE.BoxGeometry(1, 1, 1), ball: () => new THREE.SphereGeometry(1, 20, 14), cone: () => new THREE.ConeGeometry(1, 1, 20), can: () => new THREE.CylinderGeometry(1, 1, 1, 20) };
+export function souvenir(parts) {
+  const g = new THREE.Group(); for (const [shape, colour, size, at, turn = [0, 0, 0]] of parts) { const m = new THREE.Mesh(SHAPES[shape](), new THREE.MeshStandardMaterial({ color: colour, roughness: 0.55 })); m.scale.set(...size); m.position.set(...at); m.rotation.set(...turn); g.add(m); } return g;
+}
 export function cabin(v, kits, own) {
   const g = new THREE.Group(), kit = v.cab ? kits.cab : kits[v.model], eye = { x: v.eye[0], y: v.eye[1], z: v.eye[2] - v.axle }, steer = kit.parts.filter(p => p.steer).reduce((a, b) => a && a.r > b.r ? a : b, null), tilt = 0.36, axis = new THREE.Vector3(0, Math.sin(tilt), Math.cos(tilt)); let turner = own, hub, r;
   if (v.cab) {

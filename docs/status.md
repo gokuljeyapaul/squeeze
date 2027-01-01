@@ -10,7 +10,7 @@
 | S2 A different driver every day | BUILT | [evidence/S2](evidence/S2): `red.log` (6 of 7 shift tests failing on stubs), `red-licence.log`, `red-licence-ui.log`, `red-satnav.log`, `red-phone.log`, `red-phone-view.log`, `red-sound.log`, `red-lessons.log`, `red-stations.log`, `red-weather.log`, `red-layout-wet.log`, `red-intro.log`, `red-stories.log`, `green.log`, `verify.log`, `demo.log`, `summary.json`, screenshots |
 | S3–S5 | NOT_STARTED | - |
 
-A01–A10 and A14–A46 `PASS`; A11–A13 `NOT_RUN`.
+A01–A10 and A14–A49 `PASS`; A11–A13 `NOT_RUN`.
 
 ## Known limits
 - RED evidence for S2 covers jobs, shifts and hills. The licence was tested first; the new hands and drawing tests were written with the code, not before it. `red-lessons.log` fails because the lesson and long-haul code did not exist yet, not on an assertion; `red-sound.log` shows real failed assertions, some for sounds that already existed in the new engine.
@@ -32,8 +32,8 @@ A01–A10 and A14–A46 `PASS`; A11–A13 `NOT_RUN`.
 - `red-stations.log` and `red-weather.log` were run before the code. The browser tests for snow, glass and wipers (`sky.test`) were written with it.
 - The title page leaves as soon as the game is ready, so a fast connection shows it only briefly; About on the menu brings it back. Its pictures are stills taken from the game and do not change by themselves when the game does.
 - There are five working days per job, in two story packs: 40 days, 120 drives. After them the job offers quick drives, or the same day again.
-- Savings are counted but there is nothing to spend them on yet. Fuel is a stop in the story, not a gauge.
+- The garage has five things to buy. Once they are all bought, savings only add up. Fuel is a stop in the story, not a gauge.
 - A drive never starts with fewer than 4 licence points, and lateness takes at most 15% (30 s) off the next clock, so a bad morning does not make the evening impossible.
-- `red-stories.log` was run before the code. The browser tests (`days.test`) were written with it.
+- `red-stories.log` was run before the code. The browser tests (`days.test`) were written with it, and `garage.test` with the garage.
 - Lessons are judged by simple rules (a speed, a distance, a look to the left). They are a game's version of good habits, not driving tuition.
 - The brake now builds up over about half a second, so a quick tap is gentle and an emergency stop takes slightly longer.

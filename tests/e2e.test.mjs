@@ -40,8 +40,9 @@ test('the menu says who you are today, lists every job and street, and Drive sta
 
 test('arrow keys drive the car', async () => {
   const p = await open('?test&job=courier&shift=1'); await p.click('#play');
-  const from = await p.evaluate(() => [game.sim.s[0], game.sim.s[1]]);
-  await p.keyboard.down('ArrowUp'); await p.waitForFunction(q => Math.hypot(game.sim.s[0] - q[0], game.sim.s[1] - q[1]) > 0.4, from, { timeout: 20000 }); await p.keyboard.up('ArrowUp');
+  // Real time, drawn in software: a frame can take seconds, so draw little and allow for it.
+  const from = await p.evaluate(() => { game.view.quality = 0; return [game.sim.s[0], game.sim.s[1]]; });
+  await p.keyboard.down('ArrowUp'); await p.waitForFunction(q => Math.hypot(game.sim.s[0] - q[0], game.sim.s[1] - q[1]) > 0.4, from, { timeout: 60000 }); await p.keyboard.up('ArrowUp');
   await p.close();
 });
 

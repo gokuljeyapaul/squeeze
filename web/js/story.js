@@ -32,7 +32,7 @@ export class Story {
     const { job, day, n } = shift.plan, s = this.save, a = { ...this.at(job) }, { marks, pay, fines } = shift.result(); this.was = JSON.stringify([s.story, s.days, s.earned ?? 0]);
     const now = { day: day.id, leg: n + 1, points: Math.max(SPARE, shift.points), late: Math.max(0, Math.round(shift.time - shift.limit)), dents: a.dents + shift.dents, scars: scars.slice(-SCARS), pay: a.pay + pay, fines: a.fines + fines, marks: a.marks.map((k, i) => k + (marks[i] ? 1 : 0)) }, last = n + 1 >= day.legs.length;
     if (!last) { s.story[job] = now; return { last, next: day.legs[n + 1] }; }
-    const repairs = now.dents * REPAIR, got = now.marks.reduce((x, y) => x + y, 0), kept = Math.max(0, now.pay - repairs); delete s.story[job]; s.days[day.id] = Math.max(got, s.days[day.id] ?? 0); s.earned = (s.earned ?? 0) + kept;
+    const repairs = Math.round(now.dents * REPAIR * (shift.plan.kit?.repair ?? 1)), got = now.marks.reduce((x, y) => x + y, 0), kept = Math.max(0, now.pay - repairs); delete s.story[job]; s.days[day.id] = Math.max(got, s.days[day.id] ?? 0); s.earned = (s.earned ?? 0) + kept;
     return { last, day: { pay: now.pay, repairs, kept, marks: now.marks, got, of: day.legs.length * 3, legs: day.legs.length } };
   }
   // A job's week, from its last Monday to this day, whichever packs they came in: marks won, out of all there were.

@@ -2,6 +2,7 @@ import { loadCore, Sim, V, H, STEER, SLIP, JOLT, RAD, MOVER } from './core.js';
 import { buildLevel, goalMet, skew } from './level.js';
 import { JOBS, daily, planShift, Shift } from './shift.js';
 import { Story } from './story.js';
+import { Garage } from './garage.js';
 import { LICENCE, OFFENCES } from './law.js';
 import { View } from './view.js';
 import { along } from './lanes.js';
@@ -20,7 +21,7 @@ const store = () => { try { localStorage.setItem('squeeze', JSON.stringify(save)
 const THEME = { clear: 'clear', dusk: 'dusk', rain: 'rain', night: 'nightfall', mist: 'mist', storm: 'tempest', snow: 'snow', wind: 'gale' };
 let story, shift = null, plan = null, waiting = 0, sky = '', wiping = 'auto', swept = 0;
 let core, levels, view, cluster, brakes = false, input, audio = new Audio(), sim, level, built, index = 0;
-let badUntil = 0, honked = -9, state = 'loading', time = 0, scuffs = 0, dents = 0, settled = 0, noteUntil = 0, lastJolt = -9, stateAt = 0, auto = null;
+let garage = null, badUntil = 0, honked = -9, state = 'loading', time = 0, scuffs = 0, dents = 0, settled = 0, noteUntil = 0, lastJolt = -9, stateAt = 0, auto = null;
 
 function text(id, t) { const e = $(id); if (e.textContent !== t) e.textContent = t; }
 function setState(s) { state = s; stateAt = performance.now(); document.body.dataset.state = s; input.live = s === 'drive'; view.hero = s === 'menu'; }
@@ -36,8 +37,9 @@ async function open(l, b, name, brief) {
 }
 function load(i) { index = i; shift = plan = null; view.weather = null; const l = levels[i]; return open(l, buildLevel(l), l.name, l.brief); }
 function take(p) {
-  p = plan = sky ? { ...p, weather: sky, own: p.own ?? p.weather } : p.own ? { ...p, weather: p.own } : p; view.weather = p.weather; view.seed = p.seed; const s = shift = new Shift(p), c = COPY.job[p.job], w = s.world; w.start = s.start; w.bay = [0, 0, s.bay.w / 2, s.bay.l / 2, 0]; aimBay(w, s.stop);
+  p = { ...p, kit: garage.kit }; p = plan = sky ? { ...p, weather: sky, own: p.own ?? p.weather } : p.own ? { ...p, weather: p.own } : p; view.weather = p.weather; view.seed = p.seed; const s = shift = new Shift(p), c = COPY.job[p.job], w = s.world; w.start = s.start; w.bay = [0, 0, s.bay.w / 2, s.bay.l / 2, 0]; aimBay(w, s.stop);
   // A day's drive brings its own dents along.
+  view.charm = garage.up;
   return open({ id: p.job, theme: THEME[p.weather], vehicle: p.vehicle, zones: [], ground: [], goal: { ...s.stop, ...s.bay, type: 'stop' }, hero: 0.75 }, w, c.name, order()).then(ok => { if (ok) view.scar(p.carry?.scars ?? []); return ok; });
 }
 // The sat-nav. Pick a place on the map and it takes you there; the job is one tap away again.
@@ -90,8 +92,22 @@ function tell(marks, pay, c) {
   const end = story.finish(shift, view.dents), D = COPY.day, M = [COPY.shiftMarks.time, c.mark, COPY.shiftMarks.licence]; store(); sky = '';
   if (!end.last) { text('sheet-title', plan.leg.title + '.'); text('sheet-body', `${plan.leg.done} ${COPY.paid(pay, COPY.mins(shift.time))}`); tally(marks.map((ok, i) => [ok, M[i]])); text('next', `${D.when(end.next.at, end.next.title)} ${end.next.story}`); return sheet(D.on, COPY.replay); }
   const { got, of, legs, kept, repairs } = end.day, more = !!story.plan(plan.job); text('sheet-title', D.done); text('sheet-body', `${plan.day.end[got >= of - 1 && !repairs ? 'good' : got >= of / 2 ? 'fair' : 'rough']} ${D.pay(end.day.pay, repairs, kept)}`);
-  tally(end.day.marks.map((n, i) => [n === legs, D.count(M[i], n, legs)])); const w = plan.day.week && story.week(plan.day); text('next', `${w ? `${plan.day.week[w.got >= w.of * 0.9 ? 'good' : w.got >= w.of * 0.6 ? 'fair' : 'rough']} ${D.week(w.got, w.of)} ` : ''}${D.bank(save.earned)}${more || w ? '' : ' ' + D.more}`); sheet(more ? D.next : story.open(plan.job) ? D.other : COPY.menu, COPY.replay);
+  tally(end.day.marks.map((n, i) => [n === legs, D.count(M[i], n, legs)])); const w = plan.day.week && story.week(plan.day), gift = garage.from(plan.day.id); if (gift && !garage.up) garage.put(gift.id); store(); text('next', `${w ? `${plan.day.week[w.got >= w.of * 0.9 ? 'good' : w.got >= w.of * 0.6 ? 'fair' : 'rough']} ${D.week(w.got, w.of)} ` : ''}${gift ? COPY.garage.found(gift.name) + ' ' : ''}${D.bank(save.earned)}${garage.tempts ? ' ' + COPY.garage.tempt : more || w ? '' : ' ' + D.more}`); sheet(more ? D.next : story.open(plan.job) ? D.other : COPY.menu, COPY.replay);
 }
+// The garage: spend what you saved, and choose what rides on the dashboard.
+let was = '';
+const inGarage = () => document.body.classList.contains('garage');
+function shop(show) {
+  document.body.classList.toggle('garage', show); $('menu').inert = show; if (show) { was = JSON.stringify(save.garage); shelves(); return $('garage-close').focus({ preventScroll: true }); }
+  $('garage-open').focus({ preventScroll: true }); if (shift && was !== JSON.stringify(save.garage)) take(plan).then(ok => { if (ok) { setState('menu'); card(); } });
+}
+function shelves() {
+  const G = COPY.garage, row = (o, label, off, act, on) => { const li = document.createElement('li'), d = document.createElement('div'), n = document.createElement('strong'), w = document.createElement('p'), b = document.createElement('button'); n.textContent = o.name; w.textContent = o.what; b.textContent = label; b.disabled = off; b.dataset.id = o.id; if (on !== undefined) b.setAttribute('aria-pressed', on); b.onclick = () => { act(); store(); shelves(); $('garage').querySelector(`[data-id=${o.id}]:enabled`)?.focus({ preventScroll: true }); }; d.append(n, w); li.append(d, b); return li; };
+  text('saved', G.saved(save.earned)); $('items').replaceChildren(...garage.items.map(i => { const own = garage.has(i.id), need = garage.short(i.id); return row(i, own ? G.own : need ? G.short(need) : G.buy(i.price), own || need > 0, () => { if (garage.buy(i.id)) { audio.start(); i.does.tune ? audio.tune(i.does.tune) : audio.win(); } }); }));
+  $('finds').replaceChildren(...garage.finds.map(f => { const on = garage.up === f; if (garage.found(f)) return row(f, on ? G.down : G.put, false, () => garage.put(f.id), on); const li = row({ id: f.id, name: f.name, what: G.after(COPY.job[f.job].name) }, '', true, () => {}); li.lastChild.remove(); li.className = 'later'; return li; }));
+}
+const toot = () => garage.kit.tune ? audio.tune(garage.kit.tune) : audio.beep();
+
 // After a drive: the next one of the day, the next day, or somebody else's.
 function onwards() {
   const p = story.plan(plan.job); if (p) return take(p).then(ok => ok && drive());
@@ -270,28 +286,29 @@ function frame(now) {
 
 async function boot() {
   const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.json(); };
-  const index = get('packs/index.json'), from = k => index.then(i => Promise.all((i[k] ?? []).map(p => get('packs/' + p)))); let tales;
-  [core, tales, levels] = await Promise.all([loadCore(), from('stories'), from('packs').then(ps => ps.flatMap(p => p.levels.map(l => ({ ...l, pack: p.name, key: `${p.id}/${l.id}` }))))]);
-  story = new Story(tales, save);
+  const index = get('packs/index.json'), from = k => index.then(i => Promise.all((i[k] ?? []).map(p => get('packs/' + p)))); let tales, goods;
+  [core, tales, goods, levels] = await Promise.all([loadCore(), from('stories'), from('garage'), from('packs').then(ps => ps.flatMap(p => p.levels.map(l => ({ ...l, pack: p.name, key: `${p.id}/${l.id}` }))))]);
+  story = new Story(tales, save); garage = new Garage(goods, save);
   await Promise.race([document.fonts?.load('800 40px Overpass'), new Promise(r => setTimeout(r, 1200))]).catch(() => {});
   view = new View($('scene'), core); cluster = new Hud($('gauge'), $('radar')); small = new SatNav($('satnav')); big = new SatNav($('bigmap')); input = new Input($('scene'), $('grip'), document.querySelectorAll('[data-pedal]'));
   text('help', matchMedia('(pointer: coarse)').matches ? COPY.controls.touch : COPY.controls.keys);
-  text('credits', COPY.credits); $('play').onclick = () => { if (!document.body.classList.contains('busy')) drive(); }; $('primary').onclick = primary; $('second').onclick = second; $('home').onclick = menu; $('mode').onclick = swap;
+  text('credits', COPY.credits); for (const [id, t] of [['garage-open', COPY.garage.open], ['garage-title', COPY.garage.title], ['garage-close', COPY.garage.close], ['finds-title', COPY.garage.finds]]) text(id, t); $('garage-open').onclick = () => shop(true); $('garage-close').onclick = () => shop(false); $('play').onclick = () => { if (!document.body.classList.contains('busy')) drive(); }; $('primary').onclick = primary; $('second').onclick = second; $('home').onclick = menu; $('mode').onclick = swap;
   for (const [id, t] of [['map-title', COPY.map.title], ['map-open', COPY.map.open], ['map-close', COPY.map.close], ['map-hint', COPY.map.hint], ['map-go', COPY.map.go], ['map-job', COPY.map.job]]) text(id, t); $('places').setAttribute('aria-label', COPY.map.place);
   $('nav').onclick = openMap; let press = null; $('scene').addEventListener('pointerdown', e => { press = [e.clientX, e.clientY]; }); $('scene').addEventListener('pointerup', e => { if (press && shift && view.inside && Math.hypot(e.clientX - press[0], e.clientY - press[1]) < 8 && view.phone.hit(view.cam, e.clientX, e.clientY, innerWidth, innerHeight)) openMap(); press = null; }); $('map-close').onclick = () => closeMap(); $('map-go').onclick = () => closeMap(pickd); $('map-job').onclick = () => closeMap(null); $('bigmap').onclick = tapMap; $('places').onchange = e => choose([...shift.places(sim), shift.stop].find(q => q.id === e.target.value));
-  let tapped = null; $('grip').addEventListener('pointerdown', e => { tapped = [e.clientX, e.clientY, performance.now()]; }); $('grip').addEventListener('pointerup', e => { if (tapped && Math.hypot(e.clientX - tapped[0], e.clientY - tapped[1]) < 7 && performance.now() - tapped[2] < 260) audio.beep(); });
+  let tapped = null; $('grip').addEventListener('pointerdown', e => { tapped = [e.clientX, e.clientY, performance.now()]; }); $('grip').addEventListener('pointerup', e => { if (tapped && Math.hypot(e.clientX - tapped[0], e.clientY - tapped[1]) < 7 && performance.now() - tapped[2] < 260) toot(); });
   addEventListener('pointerdown', () => { if (audio.ctx && audio.ctx.state !== 'running') audio.start(); });
   $('view').onclick = () => { toggleView(); $('view').blur(); }; $('wipers').onclick = () => { nextWipe(); $('wipers').blur(); }; $('restart').onclick = () => { restart(); drive(); };
   $('sound').onclick = () => { save.muted = !save.muted; store(); labels(); $('sound').blur(); };
   addEventListener('keydown', e => {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (reading()) { if (e.code === 'Escape') about(false); return; }
+    if (inGarage()) { if (e.code === 'Escape') shop(false); return; }
     if (e.code === 'KeyM' || e.code === 'Escape' && state === 'map') return state === 'map' ? closeMap() : openMap();
     if (state === 'map') return;
     if (e.code === 'KeyV' && state !== 'menu') toggleView();
     if (e.code === 'KeyL') { view.lit = !view.lit; audio.tap(); }
     if (e.code === 'KeyF' && state === 'drive') nextWipe();
-    if (e.code === 'KeyH' && state === 'drive') audio.beep();
+    if (e.code === 'KeyH' && state === 'drive') toot();
     if (e.code === 'KeyR') { if (state === 'crash') primary(); else if (state === 'drive') restart(); else if (state === 'won') { if (shift?.banned) primary(); else second(); } }
     if (e.code === 'Escape' && state !== 'menu') menu();
     if (e.code === 'Space' && state === 'crash') { e.preventDefault(); primary(); }
@@ -301,7 +318,7 @@ async function boot() {
   $('scene').addEventListener('webglcontextlost', () => location.reload());
   document.addEventListener('visibilitychange', () => { if (document.hidden) { audio.run({}); audio.hush(); input.held.clear(); } });
   await menu(); requestAnimationFrame(frame);
-  if (TEST) window.game = { get state() { return state; }, get sim() { return sim; }, get level() { return level; }, get time() { return time; }, get dents() { return dents; }, get shift() { return shift; }, get plan() { return plan; }, get story() { return story; }, view, audio, hear, levels, jobs: Object.keys(JOBS), load, go: () => { stateAt = -1e4; primary(); }, take: (j, n) => take(planShift(j, n)), drive, menu, pilot(f) { auto = f; }, tick, frame(n) { for (let i = 0; i < n && state === 'drive'; i++) tick(DT); if (state === 'drive') hud(sim.gap(0), sim.gap(1), DT); }, get auto() { return auto; } };
+  if (TEST) window.game = { get state() { return state; }, get sim() { return sim; }, get level() { return level; }, get time() { return time; }, get dents() { return dents; }, get shift() { return shift; }, get plan() { return plan; }, get story() { return story; }, get garage() { return garage; }, view, audio, hear, levels, jobs: Object.keys(JOBS), load, go: () => { stateAt = -1e4; primary(); }, take: (j, n) => take(planShift(j, n)), drive, menu, pilot(f) { auto = f; }, tick, frame(n) { for (let i = 0; i < n && state === 'drive'; i++) tick(DT); if (state === 'drive') hud(sim.gap(0), sim.gap(1), DT); }, get auto() { return auto; } };
 }
 boot().catch(e => {
   console.error(e); document.body.dataset.state = 'error';

@@ -82,6 +82,8 @@ export class Audio {
   // The pump: a motor, fuel running, and the click when the tank is full.
   fill() { this.tone(98, 3.4, 0.07, 'sawtooth', 98, 0.6); this.hiss(3.4, 0.12, 900, 0.7); this.hiss(0.05, 1.2, 1500, 4.05, 2); }
   honk(deep = false) { for (const h of deep ? [185, 233] : [392, 494]) { this.tone(h, 0.42, 0.15, 'sawtooth'); this.tone(h, 0.24, 0.12, 'sawtooth', h, 0.55); } }
+  // A horn that plays a tune: [hertz, seconds] for each note.
+  tune(notes) { let at = 0; for (const [h, s] of notes) { for (const k of [1, 1.26]) this.tone(h * k, s * 0.95, 0.1, 'sawtooth', h * k, at); at += s + 0.02; } }
   beep(deep = ENGINES[this.kind].air) { for (const h of deep ? [147, 185, 220] : [415, 523]) this.tone(h, 0.5, 0.16, 'sawtooth'); }
   tap() { this.click(1200); }
   chime() { this.tone(880, 0.16, 0.12, 'sine'); this.tone(1175, 0.26, 0.12, 'sine', 1175, 0.12); }

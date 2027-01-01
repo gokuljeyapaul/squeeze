@@ -1,6 +1,6 @@
 // Draws a level: driver's seat with three working mirrors, or straight down from above.
 import * as THREE from '../vendor/three.module.min.js';
-import { prop, cabin, mat, canvasTexture, stripes, box } from './models.js';
+import { prop, cabin, souvenir, mat, canvasTexture, stripes, box } from './models.js';
 import { gather, farOf, Fleet, vehicleOf, MODEL_OF } from './assets.js';
 import { drawTown, drawPass, drawPlots, metres, scaled, NEAR, AIR } from './scenery.js';
 import { Sky } from './sky.js';
@@ -135,7 +135,7 @@ export class View {
     if (v.color === '#c22a1e') this.shell.traverse(o => { if (/PaintClean/.test(o.material?.name)) { o.material = o.material.clone(); o.material.metalness = 0.4; o.material.roughness = 0.28; } });
     this.glow = new THREE.Mesh(new THREE.PlaneGeometry(9, 26).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: canvasTexture(128, 256, c => { const im = c.createImageData(128, 256); for (let y = 0; y < 256; y++) for (let x = 0; x < 128; x++) { const far = 1 - y / 256, w = 0.2 + far * 0.75, u = Math.abs(x / 64 - 1) / w, a = Math.max(0, 1 - u * u) ** 2 * Math.min(1, far * 9) * (1 - far) ** 1.4 * 0.62, k = (y * 128 + x) * 4; im.data[k] = 255; im.data[k + 1] = 230; im.data[k + 2] = 186; im.data[k + 3] = a * 255; } c.putImageData(im, 0, 0); }), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); this.glow.position.set(0, 0.05, -v.front - 11.5); this.car.add(this.glow);
     this.trailer = null; if (v.tow) { const own = v.tow.deck, t = own ? haulTrailer(v.tow, art.models, built.load) : vehicleOf(art.models[v.model], 1, { trailer: true }); this.trailer = new THREE.Group(); this.trailer.rotation.order = 'YXZ'; if (!own) t.group.position.z = -(5.04 - v.tow.axle); t.group.traverse(o => o.layers.set(EXTERIOR)); this.trailer.add(t.group); this.trailer.userData = t; s.add(this.trailer); }
-    this.cockpit = cabin(v, art.models, this.body); this.phone ??= new Phone(); this.cockpit.group.add(this.phone.group); this.phone.group.visible = !!built.map; this.spot = null; this.cockpit.group.traverse(o => o.layers.set(INTERIOR)); this.car.add(this.cockpit.group); this.screen = new Windscreen(v, this.cockpit.eye, T, INTERIOR); this.car.add(this.screen.group); this.panes = []; this.car.traverse(o => { if (o.userData.glass) { o.material = o.material.clone(); this.panes.push(o.material); o.userData.opacity = o.material.opacity; } });
+    this.cockpit = cabin(v, art.models, this.body); this.phone ??= new Phone(); this.cockpit.group.add(this.phone.group); this.phone.group.visible = !!built.map; this.spot = null; this.cockpit.group.traverse(o => o.layers.set(INTERIOR)); this.car.add(this.cockpit.group); this.keepsake(); this.screen = new Windscreen(v, this.cockpit.eye, T, INTERIOR); this.car.add(this.screen.group); this.panes = []; this.car.traverse(o => { if (o.userData.glass) { o.material = o.material.clone(); this.panes.push(o.material); o.userData.opacity = o.material.opacity; } });
     const e = this.cockpit.eye, place = { centre: v.cab ? [0, v.height - 0.35, v.rear + (v.tow ? v.tow.axle + v.tow.tail + 1.8 : 0.1), 0, -0.12] : [0, e.y + 0.12, e.z - 0.1, 0, -0.035], left: [-v.halfW - 0.16, e.y - 0.1, e.z - 0.62, -0.2, -0.13], right: [v.halfW + 0.16, e.y - 0.1, e.z - 0.62, 0.2, -0.13] };
     for (const m of this.mirrors) { const [x, y, z, yaw, pitch] = place[m.name]; this.car.add(m.cam); m.cam.position.set(x, y, z); m.cam.rotation.set(pitch, Math.PI + yaw, 0, 'YXZ'); }
     this.marks = []; this.topPos.set(0, 0, 0); s.traverse(o => { if (o.isLight) o.layers.enableAll(); }); this.look.yaw = this.look.pitch = 0; this.snap = this.snap2 = true; this.ignite = 0;
@@ -177,6 +177,15 @@ export class View {
     const b = new THREE.Mesh(new THREE.ShapeGeometry(s).rotateX(-Math.PI / 2), m); b.position.set(z.x, y, z.z); b.receiveShadow = true; this.scene.add(b);
   }
   // `controls` lists what is on the screen in front of the road; the mirrors are ours to add.
+  // The souvenir stands on the dashboard: drop a line onto it at a few places ahead of the driver, and take the first flat one
+  // the hands on the wheel don't hide. A car's dashboard sits low, so there it gets a small stand.
+  keepsake() {
+    this.charm3d = null; if (!this.charm) return; const ck = this.cockpit, e = ck.eye, g = souvenir(this.charm.parts), ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0); ray.layers.enableAll(); ck.group.updateWorldMatrix(true, true); this.car.updateWorldMatrix(true, false);
+    const q = new THREE.Quaternion(); ck.group.getWorldQuaternion(q); const spots = []; for (const dx of [-0.22, -0.18, -0.12, -0.05, 0.02, 0.08]) for (const dz of [0.95, 0.85, 1.05, 0.75, 0.65, 0.55]) { const from = ck.group.localToWorld(new THREE.Vector3(e.x + dx, e.y - 0.05, e.z - dz)); ray.set(from, down.clone().applyQuaternion(q)); ray.far = 0.6; const h = ray.intersectObject(this.car, true).find(h => h.object.visible && !h.object.isSkinnedMesh && h.object.parent !== this.phone.group); if (h?.face) { const at = ck.group.worldToLocal(h.point.clone()), n = h.face.normal.clone().transformDirection(h.object.matrixWorld); spots.push({ at, flat: Math.abs(n.y), dx, dz }); } }
+    const low = s => (e.y - s.at.y) / s.dz, s = spots.find(s => s.flat > 0.75 && low(s) < 0.17) ?? spots.find(s => s.dx === -0.22 && s.dz === 0.85); g.position.copy(s?.at ?? new THREE.Vector3(e.x - 0.22, e.y - 0.3, e.z - 0.85)); g.rotation.y = Math.atan2(e.x - g.position.x, e.z - g.position.z) * 0.8; g.traverse(o => o.layers.set(INTERIOR)); const tall = e.y - 0.16 * (e.z - g.position.z) - g.position.y; if (tall > 0.02) { g.add(souvenir([['can', '#26282b', [0.03, 0.006, 0.03], [0, -0.003, 0]], ['can', '#26282b', [0.006, tall, 0.006], [0, -tall / 2, 0]]])); g.position.y += tall; g.traverse(o => o.layers.set(INTERIOR)); } ck.group.add(g); this.charm3d = { g, lean: 0, rate: 0, v: 0 };
+  }
+  // It nods when you brake and pull away.
+  nod(v, dt) { const c = this.charm3d; if (!c || !(dt > 0)) return; const a = Math.max(-9, Math.min(9, (v - c.v) / dt)); c.v = v; c.rate += (a * -2.2 - c.lean * 160 - c.rate * 5) * Math.min(dt, 0.03); c.lean = Math.max(-0.3, Math.min(0.3, c.lean + c.rate * Math.min(dt, 0.03))); c.g.rotation.x = c.lean; }
   seatPhone(controls) { const w = this.w, h = this.h, taken = controls.map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => ({ l: r.left, r: r.right, t: r.top, b: r.bottom })); for (const m of this.mirrors) { const { x, y } = m.g.position, k = m.g.scale.y; taken.push({ l: x - k * m.aspect / 2, r: x + k * m.aspect / 2, t: h - y - k / 2, b: h - y + k / 2 }); } this.spot = Phone.spot(w, h, taken); }
   goal(g) {
     for (const o of [this.bay, this.sign]) if (o) o.removeFromParent(); const y = this.built.height?.(g.x, g.z) ?? 0; this.signY = y;
@@ -312,7 +321,7 @@ export class View {
       c.quaternion.copy(this.car.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(this.look.pitch - (this.w > this.h ? 0.07 : 0.2) + j() * 0.06, this.look.yaw - 0.05, j() * 0.06, 'YXZ')));
       c.layers.set(0); c.layers.enable(INTERIOR);
     }
-    this.snap = false;
+    this.snap = false; this.nod(s[V], dt);
     this.sign.position.y = this.signY + (this.far ? 4.2 : 2.35) + Math.sin(performance.now() / 500) * 0.05;
     c.updateProjectionMatrix();
     const T = this.scene, cut = this.snap2 ?? true; this.snap2 = false; c.updateMatrixWorld();

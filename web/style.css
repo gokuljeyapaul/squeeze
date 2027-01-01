@@ -13,7 +13,7 @@ button:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 6px var(--acce
 .primary { background: var(--accent); color: var(--accent-text); font-size: 20px; font-weight: 800; padding: 10px 28px; min-height: 52px; }
 .primary:hover { background: #164f9f; }
 
-#menu, #top, #dash, #touch, #sheet, #error, #intro { position: fixed; display: none; }
+#menu, #top, #dash, #touch, #sheet, #error, #intro, #garage { position: fixed; display: none; }
 [data-state=menu] #menu { display: flex; }
 [data-state=drive] :is(#top, #dash), [data-state=crash] :is(#top, #dash), [data-state=won] :is(#top, #dash) { display: flex; }
 [data-state=crash] #sheet, [data-state=won] #sheet { display: block; }
@@ -29,7 +29,7 @@ button:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 6px var(--acce
 #intro-foot { display: grid; grid-template-columns: 1fr minmax(200px, 300px); align-items: center; gap: 6px 40px; min-height: 48px; } #intro-more { grid-row: span 2; font-size: 15px; max-width: 60ch; text-wrap: balance; } #loading { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 #bar { appearance: none; width: 100%; height: 10px; border: 0; border-radius: 5px; overflow: hidden; background: #0f3f86; } #bar::-webkit-progress-bar { background: #0f3f86; } #bar::-webkit-progress-value { background: #ffd23e; transition: width .3s; } #bar::-moz-progress-bar { background: #ffd23e; }
 #intro-close, .about #loading, .about #bar { display: none; } .about #intro-close { display: block; grid-row: span 2; justify-self: end; min-width: 120px; }
-#about { position: absolute; top: 22px; right: 22px; z-index: 1; font-size: 15px; background: #ffffff2b; color: #fff; padding: 6px 14px; } #about:hover { background: #ffffff45; }
+.tabs { position: absolute; top: 22px; right: 22px; z-index: 1; display: grid; gap: 6px; } .tabs button { font-size: 15px; background: #ffffff2b; color: #fff; padding: 6px 14px; } .tabs button:hover { background: #ffffff45; }
 
 /* The menu is a road sign planted beside the street. */
 #menu { flex-direction: column; left: 0; top: 0; bottom: 0; width: min(430px, 44vw); padding: 32px 32px 24px; gap: 8px; background: var(--accent); color: #fff; box-shadow: inset 0 0 0 8px var(--accent), inset 0 0 0 11px #fff; overflow: hidden; }
@@ -168,3 +168,12 @@ button:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 6px var(--acce
 @media (max-width: 720px) and (min-height: 481px), (max-aspect-ratio: 1/1) and (min-height: 481px) { #menu:has(#day li) { max-height: 82vh; } }
 @media (max-height: 480px) { #menu:has(#day li) { gap: 4px; } #menu:has(#day li) #card { gap: 2px; padding: 2px 0; } #menu:has(#day li) #lesson { display: none; } }
 @media (max-height: 700px) and (max-width: 480px) { #menu:has(#day li) #lesson { display: none; } }
+/* The garage: savings on one side of the page, what they buy and what you were given below. */
+[data-state=menu].garage #garage { display: flex; }
+#garage { inset: 0; margin: auto; z-index: 6; width: min(760px, calc(100vw - 20px)); height: fit-content; max-height: calc(100dvh - 20px); flex-direction: column; gap: 12px; padding: 24px 28px; background: var(--surface); border-radius: 12px; box-shadow: 0 18px 60px #0007; }
+#garage header { display: flex; justify-content: space-between; align-items: start; gap: 12px; } #saved { font-weight: 600; } #garage h3 { font-size: 20px; margin: 14px 0 4px; }
+.shelves { overflow-y: auto; touch-action: pan-y; min-height: 0; margin: 0 -8px; padding: 0 8px; } .shelves ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.shelves li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #0002; min-height: 72px; } .shelves p { font-size: 15px; } #garage-close, .shelves button { background: #0000000f; } #garage-close:hover, .shelves button:hover { background: #0000001f; } .shelves button { flex: none; font-size: 15px; min-width: 88px; } .shelves button:disabled { opacity: 1; background: none; cursor: default; } .shelves .later { opacity: .72; }
+.shelves button[aria-pressed=true] { background: var(--success); color: #fff; }
+@media (max-width: 720px) { #garage { padding: 18px 20px; } .shelves ul { grid-template-columns: 1fr; } .tabs { display: flex; flex-direction: row-reverse; } .tabs button { padding: 6px 11px; } }
+@media (max-height: 480px) { #garage { padding: 14px 22px; gap: 6px; } .tabs { top: 16px; display: flex; flex-direction: row-reverse; } .tabs button { padding: 6px 11px; } .shelves li { padding: 6px 0; min-height: 60px; } }

@@ -23,7 +23,7 @@
 </section>
 
 <main id="menu">
-  <button id="about"></button>
+  <div class="tabs"><button id="about"></button><button id="garage-open"></button></div>
   <h1>Squeeze</h1>
   <p class="tag">You’ll fit. Probably.</p>
   <section id="card" aria-live="polite"><p id="when"></p><h2 id="role"></h2><p id="story"></p><ol id="day"></ol><ul id="facts"></ul><p id="lesson"></p><p id="learned"></p></section>
@@ -58,6 +58,10 @@
 <section id="map" role="dialog" aria-labelledby="map-title">
   <header><h2 id="map-title"></h2><button id="map-close"></button></header><canvas id="bigmap" aria-hidden="true"></canvas>
   <footer><p id="map-hint"></p><select id="places"></select><strong id="map-eta"></strong><button id="map-go" class="primary"></button><button id="map-job"></button></footer>
+</section>
+<section id="garage" role="dialog" aria-labelledby="garage-title">
+  <header><div><h2 id="garage-title"></h2><p id="saved" role="status"></p></div><button id="garage-close"></button></header>
+  <div class="shelves"><ul id="items"></ul><h3 id="finds-title"></h3><ul id="finds"></ul></div>
 </section>
 <section id="error" role="alert"><h2 id="error-title"></h2><p id="error-body"></p><button id="reload" class="primary">Try again</button></section>
 <script type="module" src="js/intro.js"></script>

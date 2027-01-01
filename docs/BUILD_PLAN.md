@@ -78,6 +78,9 @@ A browser driving game in which you are a different driver every day: taxi, moun
 | A44 | P0 | web | UC03 | A new story pack is one JSON file and one line in the list: its days follow the ones already done, with no code change | stories.test, days.test |
 | A45 | P0 | host | UC05 | Every job has a week, Monday to Friday; every drive of it can be finished without a dent with a tenth of the clock to spare | stories.test |
 | A46 | P0 | web | UC05 | One day leads to the next, the menu says which day each job is on, and Friday sums up the week | stories.test, days.test |
+| A47 | P0 | web | UC05 | Savings buy things in the garage, each does what it says on every later drive, and they are kept | garage.test |
+| A48 | P0 | web | UC05 | Finishing a job's week puts its souvenir on the dashboard, where the driver can see it in every vehicle | garage.test |
+| A49 | P0 | web | UC03 | A later pack can add things to buy and souvenirs without a code change | garage.test |
 | A11 | P1 | host | UC03 | Valet streets: move several cars, and tow a trailer | packs.test |
 | A12 | P1 | web | UC01 | UI audit clean on every screen, phone and desktop | ui audit |
 | A13 | P1 | web | UC01 | 60 frames a second on the owner's phone with mirrors on | owner device |
@@ -99,7 +102,7 @@ Observable result: six streets, three vehicles, seat and top views, crash and re
 **Acceptance IDs:** A09 A14 A15 A16 A17 A18 A19 A20 A21
 Observable result: three night streets in a second pack, with hard-surface vehicles, a driver whose arms follow the wheel, generated buildings, flowing traffic, wet reflections, live lights, breakage, fire, motion blur and a new instrument cluster.
 ### S2 — A different driver every day
-**Acceptance IDs:** A10 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35 A36 A37 A38 A39 A40 A41 A42 A43 A44 A45 A46
+**Acceptance IDs:** A10 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35 A36 A37 A38 A39 A40 A41 A42 A43 A44 A45 A46 A47 A48 A49
 Observable result: open the page and you are today's driver, in a realistic vehicle, in a living town or on a mountain pass.
 ### S3 — Valet and trailer
 **Acceptance IDs:** A11

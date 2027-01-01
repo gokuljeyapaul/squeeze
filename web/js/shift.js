@@ -58,7 +58,7 @@ export class Shift {
     this.stops = plan.stops.map(find); const s = find(plan.start); this.start = { x: s.x + Math.sin(s.r * RAD) * mid, z: s.z + Math.cos(s.r * RAD) * mid, r: s.r }; this.bay = { w: v.halfW * 2 + 1.5, l: v.front + v.rear + 3.4 };
     this.n = 0; this.time = 0; this.care = 100; this.dents = 0; this.dwell = 0; this.done = false; this.v0 = 0; this.push = 0; this.late = false; this.events = []; this.law = new Law(w, !!this.job.siren); if (plan.carry) this.law.points = plan.carry.points; this.began = this.law.points; this.banned = false; this.lesson = new Lesson(this);
     let from = { x: this.start.x, z: this.start.z, h: s.r * RAD }, total = 0; for (const q of this.stops) { total += w.route(from, q).length; from = { x: q.x, z: q.z, h: q.r * RAD }; }
-    this.length = total; this.limit = Math.ceil((total / this.job.pace / CLIMATE[plan.weather].pace / (plan.map === 'pass' ? 1 : plan.twist === 'jam' ? 0.58 : plan.busy > 1.3 ? 0.85 : 1) + this.stops.length * 9 + this.stops.filter(q => q.service).length * (plan.twist === 'jam' ? 30 : 18) + 14 + (plan.leg?.extra ?? 0)) / 5) * 5;
+    this.length = total; this.limit = Math.ceil((total / this.job.pace / CLIMATE[plan.weather].pace / (plan.map === 'pass' ? 1 : plan.twist === 'jam' ? 0.58 : plan.busy > 1.3 ? 0.85 : 1) + this.stops.length * 9 + this.stops.filter(q => q.service).length * (plan.twist === 'jam' ? 30 : 18) + 14 + (plan.leg?.extra ?? 0)) / 5) * 5 + (plan.kit?.spare ?? 0);
     // Late on the last drive of the day? This one starts with less on the clock.
     this.behind = Math.min(plan.carry?.late ?? 0, 30, Math.floor(this.limit * 0.15)); this.limit -= this.behind;
     this.guide({ x: this.start.x, z: this.start.z, h: s.r * RAD });
@@ -80,7 +80,7 @@ export class Shift {
   guide(from) { this.route = this.stop ? this.world.route(from, this.target) : null; this.at = 0; this.lost = 0; }
   // What the road does to the car this instant, before the physics step.
   // Today's grip and wind, for this vehicle: the taller it stands, the more it catches.
-  climate(sim) { const s = sim.s, w = this.plan.weather, [x, z] = gust(w, this.time, this.plan.seed); s[GRIP] = CLIMATE[w].grip; s[WIND] = x; s[WIND + 1] = z; s[SAIL] = 0.0085 * (this.world.vehicle.height - 0.3); }
+  climate(sim) { const s = sim.s, w = this.plan.weather, [x, z] = gust(w, this.time, this.plan.seed); const g = CLIMATE[w].grip; s[GRIP] = g && g + (1 - g) * (this.plan.kit?.grip ?? 0); s[WIND] = x; s[WIND + 1] = z; s[SAIL] = 0.0085 * (this.world.vehicle.height - 0.3); }
   before(sim) {
     this.climate(sim);
     const s = sim.s, w = this.world, L = s[10]; if (w.height) { const f = w.height(s[X] - Math.sin(s[H]) * L, s[Z] - Math.cos(s[H]) * L), b = w.height(s[X], s[Z]); s[SLOPE] = (f - b) / L; }
@@ -105,7 +105,7 @@ export class Shift {
     // Took another road? The sat-nav does not argue, it just finds another way.
     this.lost = p.off > 9 ? this.lost + dt : 0; if (this.lost > 1.2 && Math.abs(v) > 0.5) { this.guide({ x: s[X], z: s[Z], h: s[H] }); this.events.push('reroute'); }
   }
-  lose(k) { this.care = Math.max(0, this.care - k); }
+  lose(k) { this.care = Math.max(0, this.care - k * (this.plan.kit?.care ?? 1)); }
   get next() { if (!this.route) return null; const t = this.route.turns.find(t => t.d > this.at + 1), left = this.route.length - this.at; return t ? { ...t, d: t.d - this.at } : { side: 'stop', d: Math.max(0, left) }; }
   get left() { return this.route ? Math.max(0, this.route.length - this.at) : 0; }
   // After a crash: back up the road to somewhere clear, with time and goodwill gone.

@@ -20,6 +20,10 @@ export const COPY = {
     when: (at, title) => `${at}. ${title}.`, behind: s => `${s} s behind`, points: n => n === 1 ? '1 point left' : `${n} points left`, week: (got, of) => `Your week: ${got} marks of ${of}.`, title: (on, title) => on ? `${on}. ${title}` : title, count: (what, n, of) => `${what} ${n} of ${of}`,
     pay: (pay, repairs, kept) => repairs ? `You earned ${pay}. Repairs took ${repairs}. You keep ${kept}.` : `You earned ${pay}, and nothing needs fixing.`, bank: n => `Saved so far: ${n}.`, more: 'That was the last day for this job. More are on the way.',
   },
+  garage: {
+    open: 'Garage', title: 'The garage', close: 'Back', saved: n => `You have ${n} saved.`, buy: n => `Buy for ${n}`, short: n => `${n} to go`, own: 'Yours', finds: 'Souvenirs', put: 'Put it up', down: 'On the dashboard', after: job => `Finish the week: ${job}.`,
+    tempt: 'The garage has something you can afford.', found: name => `New on your dashboard: ${name}.`,
+  },
   today: 'Today', jobs: 'Pick any job', spots: 'Tight spots', loadingShift: 'Getting the keys…', credits: 'Credits',
   job: {
     taxi: { name: 'Taxi driver', you: 'a taxi driver', care: 'Passenger’s mood', mark: 'Smooth ride', stories: ['Four fares, one shift. The first one is already checking a watch.', 'The meter is running. So is the passenger’s patience.', 'Everyone in the back seat has an opinion about your route.'], pick: ['Pick up a passenger', 'Drop them off', 'One more pick-up', 'Drop them off'], at: ['They’re getting in.', 'They’re getting out.'], pass: ['Pick them up in the lay-by', 'Take them to the far end'] },

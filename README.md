@@ -81,6 +81,15 @@ New days are released as packs. A story pack is one JSON file in `web/packs/`, n
 
 Then run `node --test tests/stories.test.mjs`. It checks that each drive starts where the last one ended, checks the wording, and drives every one of them itself, with a tenth of the clock to spare.
 
+## Add to the garage
+
+Savings are spent in the garage, and finishing a job's week leaves a souvenir on the dashboard. Both come from a file named under `garage` in `index.json`, with `items` and `finds`.
+
+- An **item** has `id`, `name`, `what`, `price` and `does`: `spare` seconds on every clock, `repair` and `care` to multiply repair costs and bumps (0.5 is half), `grip` from 0 to 1 on wet and snowy roads, or `tune`, a horn as `[hertz, seconds]` notes.
+- A **find** has `id`, `name`, `what`, `job`, `after` (`pack id/day id`) and `parts`: `["box", colour, size, place, turn]` in metres. Shapes are `box ball cone can`.
+
+Keep released ids: what players own is saved under them. Then run `node --test tests/garage.test.mjs`.
+
 ## Add a tight street
 
 Packs are JSON files in `web/packs/`, listed in `index.json`. Metres; `+x` is right, `-z` is up in the top view; `r` is degrees, 0 facing up, positive turning left.
