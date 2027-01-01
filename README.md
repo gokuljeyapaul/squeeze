@@ -58,6 +58,10 @@ You start each shift with 12 points on your licence. Speeding, the wrong side of
 
 On a phone or tablet, held either way: wheel on the left, pedals on the right.
 
+The road comes first. The mirrors sit above the horizon and the navigation phone stands on the dashboard below it. Tap it for the map. `tests/sight.test.mjs` measures how much of your lane anything hides, in every vehicle on every screen.
+
+![The view from the lorry: clear road, mirrors above, phone below](docs/evidence/S2/clear-view.jpg)
+
 ## Add a story pack
 
 New days are released as packs. A story pack is one JSON file in `web/packs/`, named under `stories` in `index.json`. No code changes. Its days come after the ones a player has already finished.

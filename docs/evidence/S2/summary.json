@@ -37,7 +37,8 @@
     "A49": "PASS",
     "A50": "PASS",
     "A51": "PASS",
-    "A52": "PASS"
+    "A52": "PASS",
+    "A53": "PASS"
   },
   "commands": {
     "red": {
@@ -124,6 +125,11 @@
       "command": "node --test tests/sound.test.mjs",
       "exit_code": 1,
       "evidence": "red-window.log"
+    },
+    "red_sight": {
+      "command": "node --test tests/sight.test.mjs",
+      "exit_code": 1,
+      "evidence": "red-sight.log"
     }
   },
   "limitations": [

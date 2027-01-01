@@ -5,8 +5,8 @@ import * as THREE from '../vendor/three.module.min.js';
 const SHEEN = () => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = 'rgba(150,196,206,.27)'; g.fillRect(0, 0, 128, 128); g.fillStyle = 'rgba(235,246,250,.17)'; for (const [x, w] of [[18, 26], [56, 9]]) { g.beginPath(); g.moveTo(x, 128); g.lineTo(x + w, 128); g.lineTo(x + w + 52, 0); g.lineTo(x + 52, 0); g.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 export class SideWindow {
   constructor(v, eye, { night = false }, layer) {
-    const long = 1.0, side = Math.sign(eye.x) || -1, tall = this.tall = Math.min(0.62, v.height - eye.y + 0.28), m = new THREE.MeshBasicMaterial({ map: SHEEN(), transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: night ? 0.35 : 1 });
-    this.group = new THREE.Group(); this.group.position.set(side * (v.halfW - 0.06), eye.y - 0.3, eye.z - 0.3); this.glass = new THREE.Mesh(new THREE.PlaneGeometry(long, tall).rotateY(Math.PI / 2).translate(0, tall / 2, 0), m); this.glass.renderOrder = 2; this.glass.userData.glass = true;
+    const long = 1.0, side = Math.sign(eye.x) || -1, tall = this.tall = Math.min(0.62, v.height - eye.y + 0.28) + (v.sit ?? 0), m = new THREE.MeshBasicMaterial({ map: SHEEN(), transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: night ? 0.35 : 1 });
+    this.group = new THREE.Group(); this.group.position.set(side * (v.halfW - 0.06), eye.y - 0.3 - (v.sit ?? 0), eye.z - 0.3); this.glass = new THREE.Mesh(new THREE.PlaneGeometry(long, tall).rotateY(Math.PI / 2).translate(0, tall / 2, 0), m); this.glass.renderOrder = 2; this.glass.userData.glass = true;
     this.edge = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.006, long), new THREE.MeshBasicMaterial({ color: night ? '#40565a' : '#a9c9c6' })); this.group.add(this.glass, this.edge); this.group.traverse(o => { o.layers.set(layer); o.castShadow = o.receiveShadow = false; }); this.set(0);
   }
   // 0 shut, 1 right down inside the door.
@@ -15,7 +15,7 @@ export class SideWindow {
 const REST = 0.05, TOP = 1.75, SWEEP = 1.15;   // the blades' lowest and highest angle, and seconds for one trip up and back
 export class Windscreen {
   constructor(v, eye, { rain = 0, snow = 0, night = false, dim = false }, layer) {
-    const w = (v.halfW - 0.07) * 2, low = new THREE.Vector3(0, eye.y - 0.4, eye.z - 1.02), high = new THREE.Vector3(0, eye.y + 0.52, eye.z - 0.34), h = low.distanceTo(high), long = Math.min(h * 0.93, w * 0.5), at = [-w * 0.44, w * 0.02];
+    const w = (v.halfW - 0.07) * 2, low = new THREE.Vector3(0, eye.y - 0.4 - (v.sit ?? 0), eye.z - 1.02), high = new THREE.Vector3(0, eye.y + 0.52, eye.z - 0.34), h = low.distanceTo(high), long = Math.min(h * 0.93, w * 0.5), at = [-w * 0.44, w * 0.02];
     this.speed = 0; this.phase = 0; this.off = 0; this.turns = 0; this.age = 0; this.run = 0; this.wet = rain || snow; this.group = new THREE.Group(); this.group.position.copy(low).lerp(high, 0.5); this.group.rotation.x = Math.atan2(high.z - low.z, high.y - low.y);
     this.u = { uTime: { value: 0 }, uPhase: { value: 0 }, uPeriod: { value: SWEEP }, uSweep: { value: SWEEP }, uOff: { value: 0 }, uRun: { value: 0 }, uAge: { value: 0 }, uRain: { value: rain }, uSnow: { value: snow }, uSize: { value: new THREE.Vector2(w, h) }, uArm: { value: new THREE.Vector3(at[0], at[1], long) }, uLight: { value: night ? 0.3 : dim ? 0.8 : 1 } };
     const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: this.u, vertexShader: 'varying vec2 vP; uniform vec2 uSize; void main(){ vP=(uv-vec2(.5,0.))*uSize; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',

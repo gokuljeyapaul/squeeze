@@ -63,16 +63,20 @@ export function souvenir(parts) {
   const g = new THREE.Group(); for (const [shape, colour, size, at, turn = [0, 0, 0]] of parts) { const m = new THREE.Mesh(SHAPES[shape](), new THREE.MeshStandardMaterial({ color: colour, roughness: 0.55 })); m.scale.set(...size); m.position.set(...at); m.rotation.set(...turn); g.add(m); } return g;
 }
 export function cabin(v, kits, own) {
-  const g = new THREE.Group(), kit = v.cab ? kits.cab : kits[v.model], eye = { x: v.eye[0], y: v.eye[1], z: v.eye[2] - v.axle }, steer = kit.parts.filter(p => p.steer).reduce((a, b) => a && a.r > b.r ? a : b, null), tilt = 0.36, axis = new THREE.Vector3(0, Math.sin(tilt), Math.cos(tilt)); let turner = own, hub, r;
+  const g = new THREE.Group(), kit = v.cab ? kits.cab : kits[v.model], eye = { x: v.eye[0], y: v.eye[1], z: v.eye[2] - v.axle }, steer = kit.parts.filter(p => p.steer).reduce((a, b) => a && a.r > b.r ? a : b, null), tilt = 0.36, axis = new THREE.Vector3(0, Math.sin(tilt), Math.cos(tilt)), sit = v.sit ?? 0; let turner = own, hub, r;
+  // `sit` is how much higher than the cab was modelled the driver sits: the dashboard, wheel and arms go down by that much, and the road comes into view.
   if (v.cab) {
-    const sx = (v.halfW - 0.05) / 0.87, inside = vehicleOf(kit); inside.group.scale.set(sx, 1, 1); inside.group.position.set(eye.x + 0.38 * sx, eye.y - 1.17, eye.z + 0.12); g.add(inside.group); turner = inside; hub = new THREE.Vector3(steer.hub.x * sx, steer.hub.y, steer.hub.z).add(inside.group.position); r = steer.r;
+    const sx = (v.halfW - 0.05) / 0.87, inside = vehicleOf(kit); inside.group.scale.set(sx, 1, 1); inside.group.position.set(eye.x + 0.38 * sx, eye.y - 1.17 - sit, eye.z + 0.12); g.add(inside.group); turner = inside; hub = new THREE.Vector3(steer.hub.x * sx, steer.hub.y, steer.hub.z).add(inside.group.position); r = steer.r;
     const w = v.halfW, trim = mat('#1d1e20', { roughness: 0.95 }), cloth = mat('#8d8a83', { roughness: 1 }), cowl = eye.z - 1.05, head = eye.z - 0.35, roof = eye.y + 0.52;
-    for (const s of [-1, 1]) { const from = new THREE.Vector3(s * (w - 0.03), eye.y - 0.42, cowl), to = new THREE.Vector3(s * (w - 0.1), roof, head), p = box(0.075, from.distanceTo(to), 0.1, trim); p.position.copy(from).lerp(to, 0.5); p.lookAt(to); p.rotateX(Math.PI / 2); g.add(p, box(0.06, 0.09, 1.7, trim, s * (w - 0.08), roof - 0.02, eye.z + 0.5), box(0.07, 0.5, 1.9, trim, s * (w - 0.02), eye.y - 0.62, eye.z), box(0.07, 0.9, 0.09, trim, s * (w - 0.04), eye.y, eye.z + 0.42)); }
-    g.add(box(w * 2, 0.1, 0.12, trim, 0, roof, head), box(w * 2 - 0.1, 0.05, 1.7, cloth, 0, roof + 0.04, eye.z + 0.45), box(0.5, 0.17, 0.02, cloth, eye.x, roof - 0.1, head + 0.07), box(w * 2, 0.06, 0.35, trim, 0, eye.y - 0.4, cowl - 0.02));
+    for (const s of [-1, 1]) { const from = new THREE.Vector3(s * (w - 0.03), eye.y - 0.42 - sit, cowl), to = new THREE.Vector3(s * (w - 0.1), roof, head), p = box(0.05, from.distanceTo(to), 0.085, trim); p.position.copy(from).lerp(to, 0.5); p.lookAt(to); p.rotateX(Math.PI / 2); g.add(p, box(0.06, 0.09, 1.7, trim, s * (w - 0.08), roof - 0.02, eye.z + 0.5), box(0.07, 0.5, 1.9, trim, s * (w - 0.02), eye.y - 0.62 - sit, eye.z), box(0.07, 0.9, 0.09, trim, s * (w - 0.04), eye.y, eye.z + 0.42)); }
+    g.add(box(w * 2, 0.1, 0.12, trim, 0, roof, head), box(w * 2 - 0.1, 0.05, 1.7, cloth, 0, roof + 0.04, eye.z + 0.45), box(0.5, 0.17, 0.02, cloth, eye.x, roof - 0.1, head + 0.07), box(w * 2, 0.06, 0.35, trim, 0, eye.y - 0.4 - sit, cowl - 0.02));
+    // The modelled dashboard stops short of the doors; these ends join it to them.
+    const shelf = new THREE.Shape(); shelf.moveTo(0.4, -0.34); shelf.lineTo(0.4, -0.12); shelf.quadraticCurveTo(0.36, -0.01, 0.16, 0); shelf.lineTo(-0.25, -0.05); shelf.lineTo(-0.25, -0.34);
+    for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.ExtrudeGeometry(shelf, { depth: 0.25 * sx, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2, curveSegments: 6 }).translate(0, 0, -0.125 * sx).rotateY(-Math.PI / 2), mat('#45413a', { roughness: 0.95 })); m.position.set(s * (w - 0.1 * sx), eye.y - 0.15 - sit, eye.z - 1.1); g.add(m); }
   } else { hub = steer ? steer.hub.clone() : new THREE.Vector3(v.eye[0], v.eye[1] - 0.27, v.eye[2] - 0.42); hub.z -= v.axle; r = steer?.r ?? 0.18; }
   const wheelTilt = new THREE.Group(); wheelTilt.position.copy(hub); wheelTilt.rotation.x = -tilt; wheelTilt.updateMatrix(); const R = r / Math.cos(tilt) * 0.97;
   // The driver's hands on the rim as it turns.
-  const { rig, arms, place } = driverArms(kits.arms, [-1, 1].map(s => [eye.x + s * 0.2, eye.y - 0.3, eye.z + 0.02])); g.add(rig);
+  const { rig, arms, place } = driverArms(kits.arms, [-1, 1].map(s => [eye.x + s * 0.2, eye.y - 0.3 - sit, eye.z + 0.02])); g.add(rig);
   const grip = new THREE.Vector3(), up = new THREE.Vector3(), reach = new THREE.Vector3(), LIMIT = 1.05;
   const drive = turn => {
     for (const a of arms) {

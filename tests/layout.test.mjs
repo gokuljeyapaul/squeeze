@@ -29,6 +29,9 @@ test('one page, turned and resized through every screen size, keeps everything v
         for (const m of game.view.mirrors) { const { x, y } = m.g.position, k = m.g.scale.y; seen.push({ n: m.name + ' mirror', l: x - k * m.aspect / 2, r: x + k * m.aspect / 2, t: innerHeight - y - k / 2, b: innerHeight - y + k / 2 }); }
         seen.forEach((a, i) => { inside(a); for (const b of seen.slice(i + 1)) if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 1) bad.push(`${a.n} covers ${b.n}`); });
         for (const q of seen.filter(q => /pedal|#view|#restart|#sound|#home|#wipers/.test(q.n))) if (Math.min(q.r - q.l, q.b - q.t) < 43.5) small.push(q.n);
+        // Outside the cab there is no phone, so the sign is back: it needs its own place.
+        document.body.dataset.inside = false; const out = ['#nav', '#grip', '#pedals [data-pedal=go]', '#pedals [data-pedal=back]', '#dash', '#top > div:first-child', '#view', '#home'].map(s => box(s, document.querySelector(s))).filter(q => q.r > q.l); document.body.dataset.inside = true;
+        if (!out.some(q => q.n === '#nav')) bad.push('no sign outside the cab'); out.forEach((a, i) => { inside(a); for (const b of out.slice(i + 1)) if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 1) bad.push(`outside: ${a.n} covers ${b.n}`); });
         return { bad, small, title };
       });
       assert.deepEqual(bad, []); assert.deepEqual(small, []); assert.equal(title, 'Squeeze');

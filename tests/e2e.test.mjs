@@ -157,7 +157,7 @@ test('the sat-nav shows the way on a map, and takes you anywhere you tap', async
   await p.screenshot({ path: shots + 'satnav.png' }); await p.keyboard.press('m'); assert.equal(await state(p), 'map'); const clock = await p.evaluate(() => game.shift.time); await p.waitForTimeout(200);
   const was = await p.inputValue('#places'), full = await ink('#bigmap'); assert.ok(full[0] > 500 && full[1] > 100); const box = await p.locator('#bigmap').boundingBox(); await p.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.5); const chosen = await p.inputValue('#places'); assert.notEqual(chosen, was); await p.screenshot({ path: shots + 'map.png' });
   assert.equal(await p.evaluate(() => game.shift.time), clock, 'looking at the map costs no time'); await p.click('#map-go'); assert.equal(await state(p), 'drive'); assert.deepEqual(await p.evaluate(() => [game.shift.target.id, !!game.shift.side]), [chosen, true]);
-  await p.click('#nav'); await p.click('#map-job'); assert.equal(await p.evaluate(() => game.shift.target === game.shift.stop), true); assert.deepEqual(p.errors, []); await p.close();
+  assert.equal(await p.isVisible('#nav'), true, 'outside the cab the sign gives directions'); await p.click('#nav'); await p.click('#map-job'); assert.equal(await p.evaluate(() => game.shift.target === game.shift.stop), true); assert.deepEqual(p.errors, []); await p.close();
 });
 
 test('bad driving is called out at once, costs points and pay, and an empty licence ends the shift', async () => {

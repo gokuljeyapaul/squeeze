@@ -1,0 +1,94 @@
+# The test against the design before it, two of the eight jobs.
+commuter
+  desktop: lane 2%, view 9% {"cabin":8,"phone":1}, wheel at 0.44
+  laptop: lane 8%, view 23% {"phone":14,"cabin":6,"mirrors":4}, wheel at 0.44
+  phone on its side: lane 6%, view 21% {"phone":13,"cabin":8}, wheel at 0.44
+  phone: lane 11%, view 19% {"phone":19}, wheel at 0.38
+  small phone: lane 5%, view 12% {"phone":12}, wheel at 0.38
+  tablet on its side: lane 19%, view 40% {"mirrors":20,"phone":19,"cabin":1}, wheel at 0.44
+  tablet: lane 4%, view 14% {"phone":9,"cabin":4}, wheel at 0.38
+✖ commuter: the road ahead is in plain sight on every screen (18272.263746ms)
+courier
+  desktop: lane 35%, view 30% {"cabin":24,"phone":4,"arms":2}, wheel at 0.44
+  laptop: lane 38%, view 39% {"cabin":18,"phone":14,"mirrors":5,"arms":2}, wheel at 0.44
+  phone on its side: lane 36%, view 29% {"cabin":20,"dials":4,"phone":3,"arms":2}, wheel at 0.44
+  phone: lane 37%, view 36% {"cabin":18,"phone":17,"arms":1}, wheel at 0.38
+  small phone: lane 35%, view 30% {"cabin":11,"phone":10,"sign":7,"arms":2}, wheel at 0.38
+  tablet on its side: lane 43%, view 54% {"mirrors":19,"phone":19,"cabin":15,"arms":2}, wheel at 0.44
+  tablet: lane 36%, view 30% {"cabin":20,"phone":8,"arms":2}, wheel at 0.38
+✖ courier: the road ahead is in plain sight on every screen (7969.428819ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57066.607261
+
+✖ failing tests:
+
+test at tests/sight.test.mjs:33:63
+✖ commuter: the road ahead is in plain sight on every screen (18272.263746ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'laptop: the phone hides 14% of the view',
+  +   'laptop: the mirrors hide 4% of the view',
+  +   'phone on its side: the phone hides 13% of the view',
+  +   'phone: the phone hides 19% of the view',
+  +   'small phone: the phone hides 12% of the view',
+  +   'tablet on its side: the phone hides 19% of the view',
+  +   'tablet on its side: the mirrors hide 20% of the view',
+  +   'tablet: the phone hides 9% of the view'
+  + ]
+  - []
+
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'laptop: the phone hides 14% of the view', 'laptop: the mirrors hide 4% of the view', 'phone on its side: the phone hides 13% of the view', 'phone: the phone hides 19% of the view', 'small phone: the phone hides 12% of the view', 'tablet on its side: the phone hides 19% of the view', 'tablet on its side: the mirrors hide 20% of the view', 'tablet: the phone hides 9% of the view' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/sight.test.mjs:33:63
+✖ courier: the road ahead is in plain sight on every screen (7969.428819ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'desktop: 35% of your own lane is hidden',
+  +   'desktop: the phone hides 4% of the view',
+  +   'desktop: the arms hide 2% of the view',
+  +   'laptop: 38% of your own lane is hidden',
+  +   'laptop: the phone hides 14% of the view',
+  +   'laptop: the mirrors hide 5% of the view',
+  +   'laptop: the arms hide 2% of the view',
+  +   'phone on its side: 36% of your own lane is hidden',
+  +   'phone on its side: the phone hides 3% of the view',
+  +   'phone on its side: the arms hide 2% of the view',
+  +   'phone: 37% of your own lane is hidden',
+  +   'phone: the phone hides 17% of the view',
+  +   'small phone: 35% of your own lane is hidden',
+  +   'small phone: the phone hides 10% of the view',
+  +   'small phone: the sign hides 7% of the view',
+  +   'small phone: the arms hide 2% of the view',
+  +   'tablet on its side: 43% of your own lane is hidden',
+  +   'tablet on its side: the phone hides 19% of the view',
+  +   'tablet on its side: the mirrors hide 19% of the view',
+  +   'tablet on its side: the arms hide 2% of the view',
+  +   'tablet: 36% of your own lane is hidden',
+  +   'tablet: the phone hides 8% of the view',
+  +   'tablet: the arms hide 2% of the view'
+  + ]
+  - []
+
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'desktop: 35% of your own lane is hidden', 'desktop: the phone hides 4% of the view', 'desktop: the arms hide 2% of the view', 'laptop: 38% of your own lane is hidden', 'laptop: the phone hides 14% of the view', 'laptop: the mirrors hide 5% of the view', 'laptop: the arms hide 2% of the view', 'phone on its side: 36% of your own lane is hidden', 'phone on its side: the phone hides 3% of the view', 'phone on its side: the arms hide 2% of the view', 'phone: 37% of your own lane is hidden', 'phone: the phone hides 17% of the view', 'small phone: 35% of your own lane is hidden', 'small phone: the phone hides 10% of the view', 'small phone: the sign hides 7% of the view', 'small phone: the arms hide 2% of the view', 'tablet on its side: 43% of your own lane is hidden', 'tablet on its side: the phone hides 19% of the view', 'tablet on its side: the mirrors hide 19% of the view', 'tablet on its side: the arms hide 2% of the view', 'tablet: 36% of your own lane is hidden', 'tablet: the phone hides 8% of the view', 'tablet: the arms hide 2% of the view' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
