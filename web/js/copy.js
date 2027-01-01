@@ -2,8 +2,9 @@
 export const COPY = {
   title: 'Squeeze', tagline: 'You\u2019ll fit. Probably.',
   play: 'Drive', next: 'Next street', again: 'Try again', onward: 'Back on the road', replay: 'Drive it again', menu: 'All jobs', another: 'Another shift',
+  pane: { up: 'Window: up', down: 'Window: down', hint: 'Open the window to hear the road.' },
   view: { seat: 'Seat view', chase: 'Chase view', top: 'Top view' }, sound: { on: 'Unmute', off: 'Mute' }, restart: 'Restart',
-  controls: { keys: 'Arrow keys or WASD drive. Space brakes. V changes view. M opens the map. H sounds the horn. Q and E look left and right. L is headlights. F is wipers. R restarts.', touch: 'Turn the wheel with your left thumb. Pedals are on the right. Drag the view to look around. Tap the blue sign for the map, tap the wheel for the horn.' },
+  controls: { keys: 'Arrow keys or WASD drive. Space brakes. V changes view. M opens the map. H sounds the horn. Q and E look left and right. L is headlights. F is wipers. O is the window. R restarts.', touch: 'Turn the wheel with your left thumb. Pedals are on the right. Drag the view to look around. Tap the blue sign for the map, tap the wheel for the horn.' },
   // The title page: shown while the game loads, and from the menu.
   intro: {
     about: 'About', close: 'Close', what: 'A driving game where you\u2019re a different driver every day. Do the job, mind the kerbs, keep your licence.', more: 'Town streets and mountain bends. Sun, rain, snow, wind and night. Every job teaches one good habit.',

@@ -1,58 +1,68 @@
-▶ the game in Chromium
-  ✖ a phone on the dashboard runs live navigation, and tapping it opens the map (23859.569048ms)
-  ✖ the sat-nav shows the way on a map, and takes you anywhere you tap (54241.471448ms)
-✖ the game in Chromium (54243.39385ms)
+✖ lorry: the phone can be read on every screen (23447.306793ms)
+✖ courier: the phone can be read on every screen (15762.629038ms)
 ℹ tests 2
-ℹ suites 1
+ℹ suites 0
 ℹ pass 0
 ℹ fail 2
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 54621.571095
+ℹ duration_ms 49648.64729
 
 ✖ failing tests:
 
-test at tests/e2e.test.mjs:131:1
-✖ a phone on the dashboard runs live navigation, and tapping it opens the map (23859.569048ms)
-  page.evaluate: TypeError: Cannot read properties of undefined (reading 'canvas')
-      at eval (eval at evaluate (:311:30), <anonymous>:1:114)
-      at UtilityScript.evaluate (<anonymous>:313:16)
-      at UtilityScript.<anonymous> (<anonymous>:1:44)
-      at TestContext.<anonymous> (/home/user/smll/projects/squeeze/tests/e2e.test.mjs:133:21) {
-    log: []
+test at tests/phone.test.mjs:18:25
+✖ lorry: the phone can be read on every screen (23447.306793ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'phone on its side: 1 of 15 points covered with the wheel at -1',
+  +   'desktop: 5 of 15 points covered with the wheel at -1',
+  +   'desktop: 3 of 15 points covered with the wheel at 0',
+  +   'desktop: 2 of 15 points covered with the wheel at 1',
+  +   'big desktop: 5 of 15 points covered with the wheel at -1',
+  +   'big desktop: 5 of 15 points covered with the wheel at 0',
+  +   'big desktop: 4 of 15 points covered with the wheel at 1',
+  +   'very wide: 1 of 15 points covered with the wheel at -1',
+  +   'very wide: 1 of 15 points covered with the wheel at 0',
+  +   'very wide: 1 of 15 points covered with the wheel at 1'
+  + ]
+  - []
+  
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'phone on its side: 1 of 15 points covered with the wheel at -1', 'desktop: 5 of 15 points covered with the wheel at -1', 'desktop: 3 of 15 points covered with the wheel at 0', 'desktop: 2 of 15 points covered with the wheel at 1', 'big desktop: 5 of 15 points covered with the wheel at -1', 'big desktop: 5 of 15 points covered with the wheel at 0', 'big desktop: 4 of 15 points covered with the wheel at 1', 'very wide: 1 of 15 points covered with the wheel at -1', 'very wide: 1 of 15 points covered with the wheel at 0', 'very wide: 1 of 15 points covered with the wheel at 1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
   }
 
-test at tests/e2e.test.mjs:138:1
-✖ the sat-nav shows the way on a map, and takes you anywhere you tap (54241.471448ms)
-  page.click: Timeout 30000ms exceeded.
-  Call log:
-  [2m  - waiting for locator('#nav')[22m
-  [2m    - locator resolved to <button id="nav" aria-live="off">…</button>[22m
-  [2m  - attempting click action[22m
-  [2m    2 × waiting for element to be visible, enabled and stable[22m
-  [2m      - element is visible, enabled and stable[22m
-  [2m      - scrolling into view if needed[22m
-  [2m      - done scrolling[22m
-  [2m      - <canvas id="scene" width="640" height="360" aria-label="The road ahead" data-engine="three.js r180"></canvas> intercepts pointer events[22m
-  [2m    - retrying click action[22m
-  [2m    - waiting 20ms[22m
-  [2m    2 × waiting for element to be visible, enabled and stable[22m
-  [2m      - element is visible, enabled and stable[22m
-  [2m      - scrolling into view if needed[22m
-  [2m      - done scrolling[22m
-  [2m      - <canvas id="scene" width="640" height="360" aria-label="The road ahead" data-engine="three.js r180"></canvas> intercepts pointer events[22m
-  [2m    - retrying click action[22m
-  [2m      - waiting 100ms[22m
-  [2m    32 × waiting for element to be visible, enabled and stable[22m
-  [2m       - element is visible, enabled and stable[22m
-  [2m       - scrolling into view if needed[22m
-  [2m       - done scrolling[22m
-  [2m       - <canvas id="scene" width="640" height="360" aria-label="The road ahead" data-engine="three.js r180"></canvas> intercepts pointer events[22m
-  [2m     - retrying click action[22m
-  [2m       - waiting 500ms[22m
+test at tests/phone.test.mjs:18:25
+✖ courier: the phone can be read on every screen (15762.629038ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
   
-      at TestContext.<anonymous> (/home/user/smll/projects/squeeze/tests/e2e.test.mjs:145:11) {
-    name: 'TimeoutError',
-    log: [ "  - waiting for locator('#nav')", '    - locator resolved to <button id="nav" aria-live="off">…</button>', '  - attempting click action', '    2 × waiting for element to be visible, enabled and stable', '      - element is visible, enabled and stable', '      - scrolling into view if needed', '      - done scrolling', '      - <canvas id="scene" width="640" height="360" aria-label="The road ahead" data-engine="three.js r180"></canvas> intercepts pointer events', '    - retrying click action', '    - waiting 20ms', '    2 × waiting for element to be visible, enabled and stable', '      - element is visible, enabled and stable', '      - scrolling into view if needed', '      - done scrolling', '      - <canvas id="scene" width="640" height="360" aria-label="The road ahead" data-engine="three.js r180"></canvas> intercepts pointer events', '    - retrying click action', '      - waiting 100ms', '    32 × waiting for element to be visible, enabled and stable', '       - element is visible, enabled and stable', '       - scrolling into view if needed', '       - done scrolling', '       - <canvas id="scene" width="640" height="360" aria-label="The road ahead" data-engine="three.js r180"></canvas> intercepts pointer events', '     - retrying click action', '       - waiting 500ms' ]
+  + [
+  +   'phone on its side: 2 of 15 points covered with the wheel at 1',
+  +   'small phone on its side: 1 of 15 points covered with the wheel at 1',
+  +   'laptop: 1 of 15 points covered with the wheel at 1',
+  +   'desktop: 4 of 15 points covered with the wheel at -1',
+  +   'desktop: 2 of 15 points covered with the wheel at 0',
+  +   'desktop: 7 of 15 points covered with the wheel at 1',
+  +   'big desktop: 6 of 15 points covered with the wheel at -1',
+  +   'big desktop: 5 of 15 points covered with the wheel at 0',
+  +   'big desktop: 8 of 15 points covered with the wheel at 1',
+  +   'very wide: 2 of 15 points covered with the wheel at -1',
+  +   'very wide: 1 of 15 points covered with the wheel at 0',
+  +   'very wide: 3 of 15 points covered with the wheel at 1'
+  + ]
+  - []
+  
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'phone on its side: 2 of 15 points covered with the wheel at 1', 'small phone on its side: 1 of 15 points covered with the wheel at 1', 'laptop: 1 of 15 points covered with the wheel at 1', 'desktop: 4 of 15 points covered with the wheel at -1', 'desktop: 2 of 15 points covered with the wheel at 0', 'desktop: 7 of 15 points covered with the wheel at 1', 'big desktop: 6 of 15 points covered with the wheel at -1', 'big desktop: 5 of 15 points covered with the wheel at 0', 'big desktop: 8 of 15 points covered with the wheel at 1', 'very wide: 2 of 15 points covered with the wheel at -1', 'very wide: 1 of 15 points covered with the wheel at 0', 'very wide: 3 of 15 points covered with the wheel at 1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
   }

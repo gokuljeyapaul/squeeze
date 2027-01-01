@@ -34,7 +34,10 @@
     "A46": "PASS",
     "A47": "PASS",
     "A48": "PASS",
-    "A49": "PASS"
+    "A49": "PASS",
+    "A50": "PASS",
+    "A51": "PASS",
+    "A52": "PASS"
   },
   "commands": {
     "red": {
@@ -58,7 +61,7 @@
       "evidence": "red-satnav.log"
     },
     "red_phone": {
-      "command": "node --test --test-name-pattern='sat-nav|a phone on' tests/e2e.test.mjs",
+      "command": "node --test tests/phone.test.mjs",
       "exit_code": 1,
       "evidence": "red-phone.log"
     },
@@ -116,6 +119,11 @@
       "command": "node --test tests/stories.test.mjs",
       "exit_code": 1,
       "evidence": "red-stories.log"
+    },
+    "red_window": {
+      "command": "node --test tests/sound.test.mjs",
+      "exit_code": 1,
+      "evidence": "red-window.log"
     }
   },
   "limitations": [

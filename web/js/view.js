@@ -7,7 +7,7 @@ import { Sky } from './sky.js';
 import { PROPS } from './level.js';
 import { drawStations } from './station.js';
 import { WetRoad, Fire, Finish, Breakage, rain, flakes, snowy, SNOW } from './fx.js';
-import { Windscreen } from './screen.js';
+import { Windscreen, SideWindow } from './screen.js';
 import { gust } from './shift.js';
 import { dent } from './carbody.js';
 import { X, Z, H, V, STEER, SLOPE, TRAIL, WHEELS, RAD, MOVER } from './core.js';
@@ -52,7 +52,7 @@ export class View {
       face.position.z = 1; g.add(shell, face); this.hud.add(g);
       return { name, rt, cam, g, aspect };
     });
-    this.resize();
+    this.pane = 0; this.honks = []; this.resize();
   }
   // No graphics card, so every pixel is drawn by the processor: start at the lowest detail.
   software() { const gl = this.r.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|softpipe|basic render|software/i.test(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); }
@@ -82,7 +82,7 @@ export class View {
   }
   build(level, built, art) {
     this.bay = this.sign = null; this.scene?.traverse(o => { if (!o.isInstancedMesh && !o.userData.shared) o.geometry?.dispose(); else o.dispose?.(); });
-    this.halos = [];
+    this.halos = []; this.honks = [];
     const T = this.T = THEMES[level.theme] ?? THEMES.street, s = this.scene = new THREE.Scene();
     this.level = level; this.built = built; this.art = art; this.far = !!built.map; this.sky.set(T); s.add(this.sky.mesh);
     s.fog = new THREE.Fog(T.fog, T.near, T.far);
@@ -135,7 +135,7 @@ export class View {
     if (v.color === '#c22a1e') this.shell.traverse(o => { if (/PaintClean/.test(o.material?.name)) { o.material = o.material.clone(); o.material.metalness = 0.4; o.material.roughness = 0.28; } });
     this.glow = new THREE.Mesh(new THREE.PlaneGeometry(9, 26).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: canvasTexture(128, 256, c => { const im = c.createImageData(128, 256); for (let y = 0; y < 256; y++) for (let x = 0; x < 128; x++) { const far = 1 - y / 256, w = 0.2 + far * 0.75, u = Math.abs(x / 64 - 1) / w, a = Math.max(0, 1 - u * u) ** 2 * Math.min(1, far * 9) * (1 - far) ** 1.4 * 0.62, k = (y * 128 + x) * 4; im.data[k] = 255; im.data[k + 1] = 230; im.data[k + 2] = 186; im.data[k + 3] = a * 255; } c.putImageData(im, 0, 0); }), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); this.glow.position.set(0, 0.05, -v.front - 11.5); this.car.add(this.glow);
     this.trailer = null; if (v.tow) { const own = v.tow.deck, t = own ? haulTrailer(v.tow, art.models, built.load) : vehicleOf(art.models[v.model], 1, { trailer: true }); this.trailer = new THREE.Group(); this.trailer.rotation.order = 'YXZ'; if (!own) t.group.position.z = -(5.04 - v.tow.axle); t.group.traverse(o => o.layers.set(EXTERIOR)); this.trailer.add(t.group); this.trailer.userData = t; s.add(this.trailer); }
-    this.cockpit = cabin(v, art.models, this.body); this.phone ??= new Phone(); this.cockpit.group.add(this.phone.group); this.phone.group.visible = !!built.map; this.spot = null; this.cockpit.group.traverse(o => o.layers.set(INTERIOR)); this.car.add(this.cockpit.group); this.keepsake(); this.screen = new Windscreen(v, this.cockpit.eye, T, INTERIOR); this.car.add(this.screen.group); this.panes = []; this.car.traverse(o => { if (o.userData.glass) { o.material = o.material.clone(); this.panes.push(o.material); o.userData.opacity = o.material.opacity; } });
+    this.cockpit = cabin(v, art.models, this.body); this.phone ??= new Phone(); this.cockpit.group.add(this.phone.group); this.phone.group.visible = !!built.map; this.spot = null; this.cockpit.group.traverse(o => o.layers.set(INTERIOR)); this.car.add(this.cockpit.group); this.keepsake(); this.window = new SideWindow(v, this.cockpit.eye, T, INTERIOR); this.car.add(this.window.group); this.screen = new Windscreen(v, this.cockpit.eye, T, INTERIOR); this.car.add(this.screen.group); this.panes = []; this.car.traverse(o => { if (o.userData.glass) { o.material = o.material.clone(); this.panes.push(o.material); o.userData.opacity = o.material.opacity; } });
     const e = this.cockpit.eye, place = { centre: v.cab ? [0, v.height - 0.35, v.rear + (v.tow ? v.tow.axle + v.tow.tail + 1.8 : 0.1), 0, -0.12] : [0, e.y + 0.12, e.z - 0.1, 0, -0.035], left: [-v.halfW - 0.16, e.y - 0.1, e.z - 0.62, -0.2, -0.13], right: [v.halfW + 0.16, e.y - 0.1, e.z - 0.62, 0.2, -0.13] };
     for (const m of this.mirrors) { const [x, y, z, yaw, pitch] = place[m.name]; this.car.add(m.cam); m.cam.position.set(x, y, z); m.cam.rotation.set(pitch, Math.PI + yaw, 0, 'YXZ'); }
     this.marks = []; this.topPos.set(0, 0, 0); s.traverse(o => { if (o.isLight) o.layers.enableAll(); }); this.look.yaw = this.look.pitch = 0; this.snap = this.snap2 = true; this.ignite = 0;
@@ -183,6 +183,12 @@ export class View {
     this.charm3d = null; if (!this.charm) return; const ck = this.cockpit, e = ck.eye, g = souvenir(this.charm.parts), ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0); ray.layers.enableAll(); ck.group.updateWorldMatrix(true, true); this.car.updateWorldMatrix(true, false);
     const q = new THREE.Quaternion(); ck.group.getWorldQuaternion(q); const spots = []; for (const dx of [-0.22, -0.18, -0.12, -0.05, 0.02, 0.08]) for (const dz of [0.95, 0.85, 1.05, 0.75, 0.65, 0.55]) { const from = ck.group.localToWorld(new THREE.Vector3(e.x + dx, e.y - 0.05, e.z - dz)); ray.set(from, down.clone().applyQuaternion(q)); ray.far = 0.6; const h = ray.intersectObject(this.car, true).find(h => h.object.visible && !h.object.isSkinnedMesh && h.object.parent !== this.phone.group); if (h?.face) { const at = ck.group.worldToLocal(h.point.clone()), n = h.face.normal.clone().transformDirection(h.object.matrixWorld); spots.push({ at, flat: Math.abs(n.y), dx, dz }); } }
     const low = s => (e.y - s.at.y) / s.dz, s = spots.find(s => s.flat > 0.75 && low(s) < 0.17) ?? spots.find(s => s.dx === -0.22 && s.dz === 0.85); g.position.copy(s?.at ?? new THREE.Vector3(e.x - 0.22, e.y - 0.3, e.z - 0.85)); g.rotation.y = Math.atan2(e.x - g.position.x, e.z - g.position.z) * 0.8; g.traverse(o => o.layers.set(INTERIOR)); const tall = e.y - 0.16 * (e.z - g.position.z) - g.position.y; if (tall > 0.02) { g.add(souvenir([['can', '#26282b', [0.03, 0.006, 0.03], [0, -0.003, 0]], ['can', '#26282b', [0.006, tall, 0.006], [0, -tall / 2, 0]]])); g.position.y += tall; g.traverse(o => o.layers.set(INTERIOR)); } ck.group.add(g); this.charm3d = { g, lean: 0, rate: 0, v: 0 };
+  }
+  // A horn is drawn as well as heard: arcs over whoever it was, fading in about a second.
+  honk(i, big) { this.honks.push({ i, age: 0, big }); if (this.honks.length > 3) this.honks.shift(); }
+  toot(pose, dt, s) {
+    this.toots ??= [0, 1, 2].map(() => { const t = canvasTexture(256, 128, (c, w, h) => { c.lineCap = 'round'; for (const [line, wide] of [['#14213a', 22], ['#ffd23f', 12]]) { c.strokeStyle = line; c.lineWidth = wide; for (const side of [-1, 1]) for (const r of [34, 66, 98]) { c.beginPath(); c.arc(w / 2, h / 2, r, side > 0 ? -0.5 : Math.PI - 0.5, side > 0 ? 0.5 : Math.PI + 0.5); c.stroke(); } } }), m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false, toneMapped: false })); m.layers.enableAll(); return m; });
+    this.honks = this.honks.filter(h => (h.age += dt) < 1.3); this.toots.forEach((m, k) => { if (m.parent !== this.scene) this.scene.add(m); const h = this.honks[k]; m.visible = !!h; if (!h) return; const [x, y, z] = pose(h.i), d = Math.hypot(x - s[X], z - s[Z]), behind = (x - s[X]) * Math.sin(s[H]) + (z - s[Z]) * Math.cos(s[H]) > 0, size = Math.max(behind ? 3.4 : 1.6, d * (behind ? 0.2 : 0.11)) * (0.8 + 0.25 * Math.abs(Math.sin(h.age * 7))); m.position.set(x, y + (h.big ? 3.9 : 2.2) + (behind ? 0.5 : 0), z); m.scale.set(size, size / 2, 1); m.material.opacity = Math.min(1, (1.3 - h.age) * 3); });
   }
   // It nods when you brake and pull away.
   nod(v, dt) { const c = this.charm3d; if (!c || !(dt > 0)) return; const a = Math.max(-9, Math.min(9, (v - c.v) / dt)); c.v = v; c.rate += (a * -2.2 - c.lean * 160 - c.rate * 5) * Math.min(dt, 0.03); c.lean = Math.max(-0.3, Math.min(0.3, c.lean + c.rate * Math.min(dt, 0.03))); c.g.rotation.x = c.lean; }
@@ -288,7 +294,7 @@ export class View {
     this.fleet.draw(pose, i => i < first ? 0 : mv[(i - first) * MOVER + 12] * dt, [s[X], s[Z]], this.quality ? Math.min(this.T.far, 330) : 130, [8, 16, 24, 34][this.quality]);
     for (let i = 0; i < sim.nMover; i++) { const k = first + i, g = this.things[k], q = this.halos?.[k]; if (!g && !q) continue; const [x, y, z, h, p] = pose(k), v1 = mv[i * MOVER + 12]; if (q) { q.position.set(x, y, z); q.rotation.set(p, h, 0, 'YXZ'); } if (g) { g.position.set(x, y, z); g.rotation.y = h; g.userData.run = (g.userData.run ?? i * 0.3) + v1 * dt; g.userData.walk?.(g.userData.run, t + i, v1 > 0.02); } }
     for (const [i, g] of this.things.entries()) if (g?.userData.walk && !this.built.things[i].mover) g.userData.walk(0, t + i, false);
-    for (const m of this.panes) m.opacity = this.inside ? 0.07 : 0.42; this.sky.u.uTime.value = t * (this.T.gale ? 7 : this.T.snow || this.T.rain ? 2 : 1); const [ax, az] = this.weather ? gust(this.weather, this.airTime ?? t, this.seed) : [0, 0]; AIR.value.set(ax || 0.9, az || 0.6, t); this.screen.update(dt);
+    for (const m of this.panes) m.opacity = this.inside ? 0.07 : 0.42; this.sky.u.uTime.value = t * (this.T.gale ? 7 : this.T.snow || this.T.rain ? 2 : 1); const [ax, az] = this.weather ? gust(this.weather, this.airTime ?? t, this.seed) : [0, 0]; AIR.value.set(ax || 0.9, az || 0.6, t); this.screen.update(dt); this.window.set(this.pane); this.toot(pose, dt, s);
     this.broken.step(Math.min(dt, 0.033) * 0.75); const w = this.wreck.u; w.uPower.value += ((this.ignite ?? 0) - w.uPower.value) * (1 - Math.exp(-dt * 2.2));
     for (const f of this.fires) { f.update(t); f.u.uSteps.value = [10, 14, 24, 34][this.quality]; f.u.uLight.value = this.T.night ? 0.5 : 2.2; } this.lights(s, t, braking);
     this.wet.u.uTime.value = t; if (this.drops) { this.drops.material.uniforms.uTime.value = t; this.drops.material.uniforms.uAt.value.set(s[X], rise, s[Z]); if (this.drops.isPoints) this.drops.material.uniforms.uScale.value = this.r.domElement.height; }

@@ -1,0 +1,57 @@
+✖ with the window up you hear the engine and little else; with it down, the street comes in (659.594748ms)
+✖ a horn outside is sharp through an open window, and a dull sound through a shut one (193.940412ms)
+✖ town, mountain, night and rain each sound like themselves with the window down (826.476874ms)
+✖ the Window button and the O key work the window, it stays as you left it, and a honk can be seen (41587.065391ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44188.604466
+
+✖ failing tests:
+
+test at tests/sound.test.mjs:61:1
+✖ with the window up you hear the engine and little else; with it down, the street comes in (659.594748ms)
+  AssertionError [ERR_ASSERTION]: street 188.368972829628 open, 180.51478209322693 shut
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/sound.test.mjs:65:1
+✖ a horn outside is sharp through an open window, and a dull sound through a shut one (193.940412ms)
+  AssertionError [ERR_ASSERTION]: 13.54006451028711 open, 13.810783110238276 shut
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/sound.test.mjs:69:1
+✖ town, mountain, night and rain each sound like themselves with the window down (826.476874ms)
+  AssertionError [ERR_ASSERTION]
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/sound.test.mjs:74:1
+✖ the Window button and the O key work the window, it stays as you left it, and a honk can be seen (41587.065391ms)
+  page.textContent: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('#pane')[22m
+  
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('#pane')" ]
+  }

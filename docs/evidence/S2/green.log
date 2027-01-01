@@ -1,15 +1,15 @@
 # Suites run side by side in rounds. Each job drives its shifts and its whole week in one run.
 == hosts
-✔ committed WASM was built from the committed Blood source (1.574204ms)
-✔ throttle moves the car straight along its heading, and brakes stop it (4.214764ms)
-✔ turning circle matches wheelbase / tan(steer) (11.22575ms)
-✔ driving into a wall is a crash that names the obstacle; creeping into it is a scuff (0.690005ms)
-✔ collision respects rotation: a diagonal post line is missed until really touched (0.297422ms)
-✔ parking sensors report true clearance front and rear (0.2835ms)
-✔ parked means all four corners are inside the bay (0.239618ms)
-✔ a wet patch lengthens braking (1.178515ms)
-✔ a speed breaker jolts at speed and is gentle at a crawl (4.349808ms)
-✔ traffic moves, and waits for you instead of driving through you (9.880043ms)
+✔ committed WASM was built from the committed Blood source (1.305575ms)
+✔ throttle moves the car straight along its heading, and brakes stop it (3.057582ms)
+✔ turning circle matches wheelbase / tan(steer) (15.168643ms)
+✔ driving into a wall is a crash that names the obstacle; creeping into it is a scuff (0.474596ms)
+✔ collision respects rotation: a diagonal post line is missed until really touched (0.196375ms)
+✔ parking sensors report true clearance front and rear (0.241333ms)
+✔ parked means all four corners are inside the bay (0.184386ms)
+✔ a wet patch lengthens braking (1.106291ms)
+✔ a speed breaker jolts at speed and is gentle at a crawl (3.863081ms)
+✔ traffic moves, and waits for you instead of driving through you (12.488888ms)
   out-of-the-gate: beaten in 32 s, 12 legs, 0 direction changes, 203 positions searched
   between-two-hatchbacks: beaten in 25 s, 13 legs, 0 direction changes, 6674 positions searched
   with-an-audience: beaten in 29 s, 15 legs, 1 direction changes, 172599 positions searched
@@ -19,24 +19,24 @@
   last-chai: beaten in 29 s, 15 legs, 1 direction changes, 142622 positions searched
   cloudburst: beaten in 36 s, 16 legs, 0 direction changes, 273 positions searched
   fire-lane: beaten in 32 s, 12 legs, 0 direction changes, 2180 positions searched
-✔ pack and level ids are unique (0.962932ms)
-✔ first-dents/out-of-the-gate: starts clear, not already won, and can be beaten without a scratch (142.53401ms)
-✔ first-dents/between-two-hatchbacks: starts clear, not already won, and can be beaten without a scratch (508.659641ms)
-✔ first-dents/with-an-audience: starts clear, not already won, and can be beaten without a scratch (6360.769455ms)
-✔ first-dents/basement-two: starts clear, not already won, and can be beaten without a scratch (7221.530378ms)
-✔ first-dents/after-the-rain: starts clear, not already won, and can be beaten without a scratch (432.82125ms)
-✔ first-dents/boxed-in: starts clear, not already won, and can be beaten without a scratch (30.247978ms)
-✔ night-shift/last-chai: starts clear, not already won, and can be beaten without a scratch (6482.593572ms)
-✔ night-shift/cloudburst: starts clear, not already won, and can be beaten without a scratch (112.324633ms)
-✔ night-shift/fire-lane: starts clear, not already won, and can be beaten without a scratch (108.035596ms)
-✔ a two-bone limb reaches its target with fixed bone lengths, bending toward the pole (1.15769ms)
-✔ shattering a slab makes many separate chunks that add up to exactly the same volume (47.4747ms)
-✔ traffic follows the car in front: a fast vehicle closes up, then holds a gap (27.739655ms)
-✔ a queue forms behind your stopped car and clears when you leave, with no vehicle ever touching (39.215677ms)
-✔ debris falls, bounces, never sinks into the road, and comes to rest (1.807684ms)
-✔ every job goes to a fuel station on some days and a car park on others; long haul does both every time (9.113658ms)
-✔ a station is off the road, and the way in and out never crosses a pavement or a wall (2694.064919ms)
-✔ the job list keeps its place when a station comes in between, and every visit has its own words (98.286173ms)
+✔ pack and level ids are unique (0.754323ms)
+✔ first-dents/out-of-the-gate: starts clear, not already won, and can be beaten without a scratch (116.12885ms)
+✔ first-dents/between-two-hatchbacks: starts clear, not already won, and can be beaten without a scratch (301.117695ms)
+✔ first-dents/with-an-audience: starts clear, not already won, and can be beaten without a scratch (4143.679567ms)
+✔ first-dents/basement-two: starts clear, not already won, and can be beaten without a scratch (4997.067472ms)
+✔ first-dents/after-the-rain: starts clear, not already won, and can be beaten without a scratch (264.255875ms)
+✔ first-dents/boxed-in: starts clear, not already won, and can be beaten without a scratch (18.825684ms)
+✔ night-shift/last-chai: starts clear, not already won, and can be beaten without a scratch (4013.641534ms)
+✔ night-shift/cloudburst: starts clear, not already won, and can be beaten without a scratch (71.321451ms)
+✔ night-shift/fire-lane: starts clear, not already won, and can be beaten without a scratch (67.824683ms)
+✔ a two-bone limb reaches its target with fixed bone lengths, bending toward the pole (1.142599ms)
+✔ shattering a slab makes many separate chunks that add up to exactly the same volume (37.458234ms)
+✔ traffic follows the car in front: a fast vehicle closes up, then holds a gap (30.717252ms)
+✔ a queue forms behind your stopped car and clears when you leave, with no vehicle ever touching (37.06608ms)
+✔ debris falls, bounces, never sinks into the road, and comes to rest (1.165999ms)
+✔ every job goes to a fuel station on some days and a car park on others; long haul does both every time (8.227043ms)
+✔ a station is off the road, and the way in and out never crosses a pavement or a wall (1709.90397ms)
+✔ the job list keeps its place when a station comes in between, and every visit has its own words (77.586872ms)
 ℹ tests 28
 ℹ suites 0
 ℹ pass 28
@@ -44,12 +44,12 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 21519.424489
+ℹ duration_ms 14087.63022
 == rules
-✔ tests/lessons.test.mjs (105.951815ms)
-✔ tests/shifts.test.mjs (59.939409ms)
-✔ tests/stories.test.mjs (86.527651ms)
-✔ tests/weather.test.mjs (68.790344ms)
+✔ tests/lessons.test.mjs (54.682873ms)
+✔ tests/shifts.test.mjs (46.529599ms)
+✔ tests/stories.test.mjs (49.143706ms)
+✔ tests/weather.test.mjs (43.254306ms)
 ℹ tests 4
 ℹ suites 0
 ℹ pass 4
@@ -57,17 +57,17 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 142.751786
+ℹ duration_ms 102.084522
 == intro
-✔ while the game loads, the page says what Squeeze is and shows every job (13933.440033ms)
-✔ it is there before the game itself has arrived (407.154642ms)
-✔ small phone: everything on it fits, and nothing overlaps (365.363815ms)
-✔ phone: everything on it fits, and nothing overlaps (358.005145ms)
-✔ phone on its side: everything on it fits, and nothing overlaps (359.256022ms)
-✔ tablet: everything on it fits, and nothing overlaps (362.854836ms)
-✔ laptop: everything on it fits, and nothing overlaps (360.97691ms)
-✔ desktop: everything on it fits, and nothing overlaps (391.129769ms)
-✔ the menu opens it again, and Escape or Close goes back (15185.336945ms)
+✔ while the game loads, the page says what Squeeze is and shows every job (11150.221965ms)
+✔ it is there before the game itself has arrived (199.05551ms)
+✔ small phone: everything on it fits, and nothing overlaps (545.256211ms)
+✔ phone: everything on it fits, and nothing overlaps (395.681903ms)
+✔ phone on its side: everything on it fits, and nothing overlaps (369.456287ms)
+✔ tablet: everything on it fits, and nothing overlaps (366.051517ms)
+✔ laptop: everything on it fits, and nothing overlaps (353.135988ms)
+✔ desktop: everything on it fits, and nothing overlaps (377.894671ms)
+✔ the menu opens it again, and Escape or Close goes back (11019.913817ms)
 ℹ tests 9
 ℹ suites 0
 ℹ pass 9
@@ -75,14 +75,14 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 32211.551087
+ℹ duration_ms 25152.051398
 == days
-✔ a day runs from the first drive to the last, and remembers what you did (31994.810001ms)
-✔ every job opens on its working day, and a quick drive is one tap away (16446.901564ms)
-✔ the car transporter sets off with what is left on it, and comes home empty (10420.159393ms)
-✔ Monday leads to Tuesday, and Friday sums up the week (10856.205676ms)
-✔ a new story pack is a file and a line in the list: no code changes (17098.838053ms)
-✔ the day and its results fit every screen, and every job can still be reached (11856.830717ms)
+✔ a day runs from the first drive to the last, and remembers what you did (23320.826824ms)
+✔ every job opens on its working day, and a quick drive is one tap away (12193.423975ms)
+✔ the car transporter sets off with what is left on it, and comes home empty (7747.634435ms)
+✔ Monday leads to Tuesday, and Friday sums up the week (8837.27182ms)
+✔ a new story pack is a file and a line in the list: no code changes (13664.244225ms)
+✔ the day and its results fit every screen, and every job can still be reached (9843.607501ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -90,22 +90,22 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 99188.141472
+ℹ duration_ms 75969.330556
 == e2e
 ▶ the game in Chromium
-  ✔ the menu says who you are today, lists every job and street, and Drive starts (33885.002724ms)
-  ✔ arrow keys drive the car (36520.466391ms)
-  ✔ on a tight spot a crash counts a dent, and one key puts you back at the start (40953.297191ms)
-  ✔ parking properly wins, awards marks, survives a reload, and leads to the next street (82955.511773ms)
-  ✔ all three mirrors show a picture that changes as the car moves, and V steps through the views (50776.856812ms)
-  ✔ on a phone the touch wheel and pedals drive, and nothing spills off the screen (30568.93323ms)
-  ✔ a shift is played from first stop to pay day, and a crash puts you back on the road (60859.161478ms)
-  ✔ the car transporter empties at three showrooms, and the lesson is taught, scored and remembered (90348.752039ms)
-  ✔ a phone on the dashboard runs live navigation, and tapping it opens the map (19780.762586ms)
-  ✔ the sat-nav shows the way on a map, and takes you anywhere you tap (20240.858966ms)
-  ✔ bad driving is called out at once, costs points and pay, and an empty licence ends the shift (20830.9046ms)
-  ✔ a missing pack gives a plain error screen instead of a blank page (551.111163ms)
-✔ the game in Chromium (247328.589068ms)
+  ✔ the menu says who you are today, lists every job and street, and Drive starts (26171.722744ms)
+  ✔ arrow keys drive the car (28765.667487ms)
+  ✔ on a tight spot a crash counts a dent, and one key puts you back at the start (32460.016166ms)
+  ✔ parking properly wins, awards marks, survives a reload, and leads to the next street (65860.091261ms)
+  ✔ all three mirrors show a picture that changes as the car moves, and V steps through the views (41367.822157ms)
+  ✔ on a phone the touch wheel and pedals drive, and nothing spills off the screen (23184.166379ms)
+  ✔ a shift is played from first stop to pay day, and a crash puts you back on the road (34401.380677ms)
+  ✔ the car transporter empties at three showrooms, and the lesson is taught, scored and remembered (53154.894657ms)
+  ✔ a phone on the dashboard runs live navigation, and tapping it opens the map (14623.455924ms)
+  ✔ the sat-nav shows the way on a map, and takes you anywhere you tap (15407.393113ms)
+  ✔ bad driving is called out at once, costs points and pay, and an empty licence ends the shift (14606.062507ms)
+  ✔ a missing pack gives a plain error screen instead of a blank page (378.160227ms)
+✔ the game in Chromium (179045.259353ms)
 ℹ tests 12
 ℹ suites 1
 ℹ pass 12
@@ -113,25 +113,25 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 247839.424309
+ℹ duration_ms 179460.842407
 == effects
 ▶ effects in Chromium
-  ✔ every street draws in every view without a WebGL or shader error (162500.508146ms)
-  ✔ taxi: real models, no shader errors, and three different views (92146.51242ms)
-  ✔ lorry: real models, no shader errors, and three different views (73667.109271ms)
-  ✔ commuter: real models, no shader errors, and three different views (68345.140873ms)
-  ✔ courier: real models, no shader errors, and three different views (93106.302584ms)
-  ✔ bus: real models, no shader errors, and three different views (100799.121855ms)
-  ✔ ambulance: real models, no shader errors, and three different views (80465.383701ms)
-  ✔ haul: real models, no shader errors, and three different views (43728.870908ms)
-  ✔ transporter: real models, no shader errors, and three different views (53133.401841ms)
-  ✔ the hands stay on the wheel through the whole steering range (37514.411223ms)
-  ✔ a hard crash breaks the scenery, bends the car and starts a fire; a retry keeps only the dents (54877.927305ms)
-  ✔ wet roads mirror the street, and puddles sit where the physics has water (67617.455626ms)
-  ✔ at night the headlights, street lamps and fires light the road (42488.597443ms)
-  ✔ motion blur smears the street but not a parked view, and is off for reduced motion (98604.675559ms)
-  ✔ traffic flows without overlapping and the radar follows it (30543.429482ms)
-✔ effects in Chromium (579111.944055ms)
+  ✔ every street draws in every view without a WebGL or shader error (88421.419531ms)
+  ✔ taxi: real models, no shader errors, and three different views (52376.386325ms)
+  ✔ lorry: real models, no shader errors, and three different views (38011.654971ms)
+  ✔ commuter: real models, no shader errors, and three different views (50068.509519ms)
+  ✔ courier: real models, no shader errors, and three different views (69526.622041ms)
+  ✔ bus: real models, no shader errors, and three different views (83439.572954ms)
+  ✔ ambulance: real models, no shader errors, and three different views (70813.637789ms)
+  ✔ haul: real models, no shader errors, and three different views (40573.947411ms)
+  ✔ transporter: real models, no shader errors, and three different views (48869.136019ms)
+  ✔ the hands stay on the wheel through the whole steering range (30323.838894ms)
+  ✔ a hard crash breaks the scenery, bends the car and starts a fire; a retry keeps only the dents (44397.084735ms)
+  ✔ wet roads mirror the street, and puddles sit where the physics has water (54075.457219ms)
+  ✔ at night the headlights, street lamps and fires light the road (38407.636949ms)
+  ✔ motion blur smears the street but not a parked view, and is off for reduced motion (69627.269815ms)
+  ✔ traffic flows without overlapping and the radar follows it (21885.399003ms)
+✔ effects in Chromium (416531.47721ms)
 ℹ tests 15
 ℹ suites 1
 ℹ pass 15
@@ -139,14 +139,14 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 579719.268691
+ℹ duration_ms 416987.371268
 == sky
-✔ you can choose the weather on the menu, and the shift starts in it (310.838707ms)
-✔ snow lies on the ground and not on a sunny day, and keeps falling (11439.321737ms)
-✔ rain gathers on the windscreen, and the wipers sweep it off (15365.323176ms)
-✔ the wipers start by themselves in the wet, and have their own switch (417.979901ms)
-✔ trees bend in the wind (4914.793509ms)
-✔ none of the weather breaks a shader (12105.185468ms)
+✔ you can choose the weather on the menu, and the shift starts in it (314.29355ms)
+✔ snow lies on the ground and not on a sunny day, and keeps falling (8085.147857ms)
+✔ rain gathers on the windscreen, and the wipers sweep it off (12111.592616ms)
+✔ the wipers start by themselves in the wet, and have their own switch (251.990184ms)
+✔ trees bend in the wind (3496.093647ms)
+✔ none of the weather breaks a shader (9001.78707ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -154,26 +154,26 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 59532.915664
+ℹ duration_ms 44990.676243
 == layout
 ▶ one page, turned and resized through every screen size, keeps everything visible and apart
-  ✔ small phone 360x640, clear (269.588438ms)
-  ✔ phone 390x844, clear (202.575441ms)
-  ✔ phone on its side 844x390, clear (216.11621ms)
-  ✔ small phone on its side 667x375, clear (206.086234ms)
-  ✔ tablet 820x1180, clear (205.993055ms)
-  ✔ tablet on its side 1180x820, clear (215.116694ms)
-  ✔ laptop 1280x720, clear (237.920641ms)
-  ✔ desktop 1920x1080, clear (209.052078ms)
-  ✔ small phone 360x640, rain (228.844167ms)
-  ✔ phone 390x844, rain (208.841028ms)
-  ✔ phone on its side 844x390, rain (209.623238ms)
-  ✔ small phone on its side 667x375, rain (192.445966ms)
-  ✔ tablet 820x1180, rain (229.860014ms)
-  ✔ tablet on its side 1180x820, rain (211.662595ms)
-  ✔ laptop 1280x720, rain (281.902181ms)
-  ✔ desktop 1920x1080, rain (220.79165ms)
-✔ one page, turned and resized through every screen size, keeps everything visible and apart (29914.260304ms)
+  ✔ small phone 360x640, clear (264.880691ms)
+  ✔ phone 390x844, clear (198.604948ms)
+  ✔ phone on its side 844x390, clear (195.568763ms)
+  ✔ small phone on its side 667x375, clear (203.813216ms)
+  ✔ tablet 820x1180, clear (189.129243ms)
+  ✔ tablet on its side 1180x820, clear (189.689831ms)
+  ✔ laptop 1280x720, clear (216.179635ms)
+  ✔ desktop 1920x1080, clear (195.043002ms)
+  ✔ small phone 360x640, rain (244.891704ms)
+  ✔ phone 390x844, rain (213.395302ms)
+  ✔ phone on its side 844x390, rain (199.40855ms)
+  ✔ small phone on its side 667x375, rain (197.243477ms)
+  ✔ tablet 820x1180, rain (202.208041ms)
+  ✔ tablet on its side 1180x820, rain (200.258212ms)
+  ✔ laptop 1280x720, rain (223.021873ms)
+  ✔ desktop 1920x1080, rain (204.734574ms)
+✔ one page, turned and resized through every screen size, keeps everything visible and apart (22221.519863ms)
 ℹ tests 17
 ℹ suites 0
 ℹ pass 17
@@ -181,16 +181,16 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 30492.124943
+ℹ duration_ms 22643.230237
 == phone
-✔ taxi: the phone can be read on every screen (15892.259811ms)
-✔ lorry: the phone can be read on every screen (6293.637226ms)
-✔ commuter: the phone can be read on every screen (9270.736719ms)
-✔ courier: the phone can be read on every screen (4954.868968ms)
-✔ bus: the phone can be read on every screen (3250.64347ms)
-✔ ambulance: the phone can be read on every screen (5485.436576ms)
-✔ haul: the phone can be read on every screen (4775.105513ms)
-✔ transporter: the phone can be read on every screen (7436.019252ms)
+✔ taxi: the phone can be read on every screen (28900.012217ms)
+✔ lorry: the phone can be read on every screen (20818.159053ms)
+✔ commuter: the phone can be read on every screen (23155.532752ms)
+✔ courier: the phone can be read on every screen (16129.783599ms)
+✔ bus: the phone can be read on every screen (15573.597965ms)
+✔ ambulance: the phone can be read on every screen (25083.847566ms)
+✔ haul: the phone can be read on every screen (20030.794136ms)
+✔ transporter: the phone can be read on every screen (26645.048028ms)
 ℹ tests 8
 ℹ suites 0
 ℹ pass 8
@@ -198,32 +198,41 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 70441.448093
+ℹ duration_ms 186441.92287
 == sound
-✔ every vehicle is heard idling and pulling away, louder under load, and never distorts (1324.186718ms)
-✔ the engine climbs through its gears, and a bus growls lower than a hatchback (8.354107ms)
-✔ rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound (981.803386ms)
-✔ the wind can be heard from the seat (503.528109ms)
-✔ every single sound is loud enough to hear and does not distort (1852.027899ms)
-✔ mute is silent, and so is a car nobody is driving (183.934514ms)
-✔ in the game the sound follows the job, the weather and the next turn, and the horn works (44105.455166ms)
-ℹ tests 7
+✔ every vehicle is heard idling and pulling away, louder under load, and never distorts (1183.682302ms)
+✔ the engine climbs through its gears, and a bus growls lower than a hatchback (8.579909ms)
+✔ rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound (1105.852333ms)
+✔ the wind can be heard from the seat (408.972212ms)
+✔ every single sound is loud enough to hear and does not distort (1519.08249ms)
+✔ mute is silent, and so is a car nobody is driving (197.564185ms)
+✔ in the game the sound follows the job, the weather and the next turn, and the horn works (32982.940325ms)
+low: engine 428.57321998470564, shut 432.0760558374584, open 1544.2504269127683
+mid: engine 106.79999066320369, shut 107.02294354440323, open 402.73765344274545
+high: engine 0.0008064543680694723, shut 0.000497244598667823, open 4.205615171084299
+l: engine 0.03860429351030957, shut 0.0387550706634498, open 0.10108574965274533
+✔ with the window up you hear the engine and little else; with it down, the street comes in (1061.436076ms)
+✔ a horn outside is sharp through an open window, and a dull sound through a shut one (365.490219ms)
+✔ town, mountain, night and rain each sound like themselves with the window down (1414.828828ms)
+✔ the Window button and the O key work the window, it stays as you left it, and a honk can be seen (42445.670426ms)
+✔ without its recordings the game still runs, and other horns are made on the spot (14785.106306ms)
+ℹ tests 12
 ℹ suites 0
-ℹ pass 7
+ℹ pass 12
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 49643.280057
+ℹ duration_ms 98252.644568
 == garage
-✔ every souvenir belongs to a day that exists, every thing for sale does something, and the words keep the voice (3.157658ms)
-✔ you can only buy what you can pay for, once, and it is yours for good (0.29018ms)
-✔ a week of decent driving pays for something, and not for everything (1815.014639ms)
-✔ each thing does what it says (100.904757ms)
-✔ souvenirs are earned by finishing the week, and one rides at a time (0.492678ms)
-✔ buying from the page: pay, hear it, drive with it, keep it after a reload (33816.038845ms)
-✔ the end of a week puts a souvenir on the dashboard, where the driver can see it, in every vehicle (59737.942983ms)
-✔ the garage fits every screen, and a later pack can stock it without code (17701.529758ms)
+✔ every souvenir belongs to a day that exists, every thing for sale does something, and the words keep the voice (2.43296ms)
+✔ you can only buy what you can pay for, once, and it is yours for good (0.232213ms)
+✔ a week of decent driving pays for something, and not for everything (1139.494619ms)
+✔ each thing does what it says (60.617466ms)
+✔ souvenirs are earned by finishing the week, and one rides at a time (0.357376ms)
+✔ buying from the page: pay, hear it, drive with it, keep it after a reload (23876.508022ms)
+✔ the end of a week puts a souvenir on the dashboard, where the driver can see it, in every vehicle (42795.538446ms)
+✔ the garage fits every screen, and a later pack can stock it without code (14171.618276ms)
 ℹ tests 8
 ℹ suites 0
 ℹ pass 8
@@ -231,43 +240,43 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 113760.590613
+ℹ duration_ms 82449.519816
 == shifts and stories, taxi
-✔ taxi, shift 2: can be finished on time without a dent (15694.803849ms)
+✔ taxi, shift 2: can be finished on time without a dent (12372.823029ms)
 ℹ taxi 2: town, snow, none: 5/5 stops, 380 s of 440 s, care 100, top 27 km/h, climbed 0 m
-✔ taxi, shift 4: can be finished on time without a dent (8248.860569ms)
+✔ taxi, shift 4: can be finished on time without a dent (9833.202186ms)
 ℹ taxi 4: pass, wind, jam: 3/3 stops, 168 s of 350 s, care 99, top 46 km/h, climbed 67 m
-✔ taxi, shift 5: can be finished on time without a dent (11319.35596ms)
+✔ taxi, shift 5: can be finished on time without a dent (13905.501129ms)
 ℹ taxi 5: pass, snow, cows: 3/3 stops, 239 s of 375 s, care 100, top 31 km/h, climbed 67 m
-✔ taxi, First fare to last, drive 1: can be finished on time without a dent (9513.94087ms)
+✔ taxi, First fare to last, drive 1: can be finished on time without a dent (4506.395008ms)
 ℹ taxi 07:30 Early fares: town, clear: 3/3 stops, 191 s of 270 s, care 100, 12 points
-✔ taxi, First fare to last, drive 2: can be finished on time without a dent (10569.48849ms)
+✔ taxi, First fare to last, drive 2: can be finished on time without a dent (10054.00688ms)
 ℹ taxi 12:15 Lunch rush: town, rain: 5/5 stops, 319 s of 425 s, care 99, 12 points
-✔ taxi, First fare to last, drive 3: can be finished on time without a dent (7457.411106ms)
+✔ taxi, First fare to last, drive 3: can be finished on time without a dent (11116.289053ms)
 ℹ taxi 23:10 Last fare: pass, night: 2/2 stops, 163 s of 300 s, care 100, 12 points
-✔ taxi, The dog again, drive 1: can be finished on time without a dent (2384.15896ms)
+✔ taxi, The dog again, drive 1: can be finished on time without a dent (3139.472545ms)
 ℹ taxi 08:15 Two regulars: town, clear: 2/2 stops, 67 s of 90 s, care 100, 12 points
-✔ taxi, The dog again, drive 2: can be finished on time without a dent (7741.92683ms)
+✔ taxi, The dog again, drive 2: can be finished on time without a dent (9456.666409ms)
 ℹ taxi 13:00 Matinee: town, mist: 3/3 stops, 228 s of 315 s, care 96, 12 points
-✔ taxi, The dog again, drive 3: can be finished on time without a dent (4638.465027ms)
+✔ taxi, The dog again, drive 3: can be finished on time without a dent (4879.932793ms)
 ℹ taxi 21:30 Home, boy: town, night: 3/3 stops, 132 s of 190 s, care 100, 12 points
-✔ taxi, A wedding, drive 1: can be finished on time without a dent (3362.787933ms)
+✔ taxi, A wedding, drive 1: can be finished on time without a dent (3045.768173ms)
 ℹ taxi 10:30 The bride: town, clear: 2/2 stops, 110 s of 145 s, care 99, 12 points
-✔ taxi, A wedding, drive 2: can be finished on time without a dent (4745.666102ms)
+✔ taxi, A wedding, drive 2: can be finished on time without a dent (4005.102508ms)
 ℹ taxi 13:45 The aunts: town, clear: 3/3 stops, 176 s of 235 s, care 100, 12 points
-✔ taxi, A wedding, drive 3: can be finished on time without a dent (5073.58778ms)
+✔ taxi, A wedding, drive 3: can be finished on time without a dent (4295.980091ms)
 ℹ taxi 22:30 The honeymoon: pass, night: 2/2 stops, 144 s of 300 s, care 100, 12 points
-✔ taxi, Everyone is late, drive 1: can be finished on time without a dent (8225.363061ms)
+✔ taxi, Everyone is late, drive 1: can be finished on time without a dent (8849.487605ms)
 ℹ taxi 07:45 The early train: town, rain: 2/2 stops, 176 s of 245 s, care 100, 12 points
-✔ taxi, Everyone is late, drive 2: can be finished on time without a dent (4326.502587ms)
+✔ taxi, Everyone is late, drive 2: can be finished on time without a dent (4352.218448ms)
 ℹ taxi 12:20 The interview: town, storm: 3/3 stops, 204 s of 260 s, care 100, 12 points
-✔ taxi, Everyone is late, drive 3: can be finished on time without a dent (5540.225246ms)
+✔ taxi, Everyone is late, drive 3: can be finished on time without a dent (4374.936114ms)
 ℹ taxi 18:30 Good news: town, rain: 3/3 stops, 241 s of 315 s, care 97, 12 points
-✔ taxi, Friday night, drive 1: can be finished on time without a dent (7114.917528ms)
+✔ taxi, Friday night, drive 1: can be finished on time without a dent (5876.47063ms)
 ℹ taxi 18:00 Out on the town: town, dusk: 2/2 stops, 155 s of 265 s, care 91, 12 points
-✔ taxi, Friday night, drive 2: can be finished on time without a dent (4673.873183ms)
+✔ taxi, Friday night, drive 2: can be finished on time without a dent (3809.473764ms)
 ℹ taxi 21:15 The singer: town, rain: 3/3 stops, 193 s of 270 s, care 99, 12 points
-✔ taxi, Friday night, drive 3: can be finished on time without a dent (3770.038421ms)
+✔ taxi, Friday night, drive 3: can be finished on time without a dent (3623.35238ms)
 ℹ taxi 23:50 One last walk: town, night: 3/3 stops, 151 s of 190 s, care 100, 12 points
 ℹ tests 18
 ℹ suites 0
@@ -276,43 +285,43 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 89277.241217
+ℹ duration_ms 85512.077865
 == shifts and stories, lorry
-✔ lorry, shift 1: can be finished on time without a dent (7417.655923ms)
+✔ lorry, shift 1: can be finished on time without a dent (6616.966205ms)
 ℹ lorry 1: pass, wind, none: 2/2 stops, 217 s of 295 s, care 100, top 35 km/h, climbed 67 m
-✔ lorry, shift 2: can be finished on time without a dent (9579.913259ms)
+✔ lorry, shift 2: can be finished on time without a dent (5844.151411ms)
 ℹ lorry 2: pass, clear, jam: 2/2 stops, 200 s of 295 s, care 100, top 37 km/h, climbed 67 m
-✔ lorry, shift 3: can be finished on time without a dent (12322.819383ms)
+✔ lorry, shift 3: can be finished on time without a dent (6156.515564ms)
 ℹ lorry 3: pass, wind, jam: 2/2 stops, 220 s of 310 s, care 100, top 34 km/h, climbed 67 m
-✔ lorry, There and back, drive 1: can be finished on time without a dent (4206.814697ms)
+✔ lorry, There and back, drive 1: can be finished on time without a dent (3130.938941ms)
 ℹ lorry 06:30 Load of glass: pass, mist: 2/2 stops, 118 s of 175 s, care 100, 12 points
-✔ lorry, There and back, drive 2: can be finished on time without a dent (3796.256193ms)
+✔ lorry, There and back, drive 2: can be finished on time without a dent (3783.293942ms)
 ℹ lorry 09:15 Over the top: pass, wind: 2/2 stops, 117 s of 170 s, care 100, 12 points
-✔ lorry, There and back, drive 3: can be finished on time without a dent (8804.423166ms)
+✔ lorry, There and back, drive 3: can be finished on time without a dent (7167.849386ms)
 ℹ lorry 16:30 Back down empty: pass, dusk: 2/2 stops, 188 s of 285 s, care 100, 12 points
-✔ lorry, Iron bones, drive 1: can be finished on time without a dent (8966.410418ms)
+✔ lorry, Iron bones, drive 1: can be finished on time without a dent (4588.045865ms)
 ℹ lorry 06:40 Frames: pass, clear: 2/2 stops, 171 s of 235 s, care 100, 12 points
-✔ lorry, Iron bones, drive 2: can be finished on time without a dent (2389.510093ms)
+✔ lorry, Iron bones, drive 2: can be finished on time without a dent (1196.085262ms)
 ℹ lorry 10:15 To the site: pass, clear: 2/2 stops, 56 s of 105 s, care 100, 12 points
-✔ lorry, Iron bones, drive 3: can be finished on time without a dent (11024.774329ms)
+✔ lorry, Iron bones, drive 3: can be finished on time without a dent (5602.502749ms)
 ℹ lorry 15:50 Scrap run: pass, wind: 2/2 stops, 206 s of 295 s, care 100, 12 points
-✔ lorry, Wet earth, drive 1: can be finished on time without a dent (6051.950679ms)
+✔ lorry, Wet earth, drive 1: can be finished on time without a dent (2966.882709ms)
 ℹ lorry 06:20 Soil, tonnes of it: pass, rain: 2/2 stops, 133 s of 180 s, care 100, 12 points
-✔ lorry, Wet earth, drive 2: can be finished on time without a dent (6346.176347ms)
+✔ lorry, Wet earth, drive 2: can be finished on time without a dent (3354.423928ms)
 ℹ lorry 09:40 The heavy half: pass, storm: 2/2 stops, 134 s of 175 s, care 100, 12 points
-✔ lorry, Wet earth, drive 3: can be finished on time without a dent (8640.526762ms)
+✔ lorry, Wet earth, drive 3: can be finished on time without a dent (4967.417338ms)
 ℹ lorry 16:10 Rinse: pass, mist: 2/2 stops, 188 s of 285 s, care 100, 12 points
-✔ lorry, Warm and green, drive 1: can be finished on time without a dent (3411.582367ms)
+✔ lorry, Warm and green, drive 1: can be finished on time without a dent (2171.620115ms)
 ℹ lorry 06:30 Four hundred plants: pass, snow: 2/2 stops, 99 s of 135 s, care 100, 12 points
-✔ lorry, Warm and green, drive 2: can be finished on time without a dent (11981.348386ms)
+✔ lorry, Warm and green, drive 2: can be finished on time without a dent (5408.259646ms)
 ℹ lorry 08:50 Keep them warm: pass, snow: 2/2 stops, 214 s of 245 s, care 100, 12 points
-✔ lorry, Warm and green, drive 3: can be finished on time without a dent (8019.142254ms)
+✔ lorry, Warm and green, drive 3: can be finished on time without a dent (5661.422498ms)
 ℹ lorry 15:30 Down in the blue: pass, dusk: 2/2 stops, 189 s of 285 s, care 100, 12 points
-✔ lorry, First tomatoes, drive 1: can be finished on time without a dent (3477.072833ms)
+✔ lorry, First tomatoes, drive 1: can be finished on time without a dent (2848.520488ms)
 ℹ lorry 06:10 The opening: pass, mist: 2/2 stops, 118 s of 175 s, care 100, 12 points
-✔ lorry, First tomatoes, drive 2: can be finished on time without a dent (5044.230161ms)
+✔ lorry, First tomatoes, drive 2: can be finished on time without a dent (2967.412216ms)
 ℹ lorry 09:00 Ribbon and all: pass, clear: 2/2 stops, 118 s of 165 s, care 100, 12 points
-✔ lorry, First tomatoes, drive 3: can be finished on time without a dent (9076.836754ms)
+✔ lorry, First tomatoes, drive 3: can be finished on time without a dent (4817.594677ms)
 ℹ lorry 16:00 Going to market: pass, clear: 3/3 stops, 205 s of 310 s, care 100, 12 points
 ℹ tests 18
 ℹ suites 0
@@ -321,43 +330,43 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 101349.501043
+ℹ duration_ms 60715.762823
 == shifts and stories, commuter
-✔ commuter, shift 1: can be finished on time without a dent (22495.888208ms)
+✔ commuter, shift 1: can be finished on time without a dent (10476.483921ms)
 ℹ commuter 1: town, clear, cows: 2/2 stops, 211 s of 245 s, care 99, top 38 km/h, climbed 0 m
-✔ commuter, shift 2: can be finished on time without a dent (14565.200701ms)
+✔ commuter, shift 2: can be finished on time without a dent (6013.640753ms)
 ℹ commuter 2: town, wind, none: 2/2 stops, 166 s of 275 s, care 100, top 38 km/h, climbed 0 m
-✔ commuter, shift 3: can be finished on time without a dent (18754.325504ms)
+✔ commuter, shift 3: can be finished on time without a dent (7520.684888ms)
 ℹ commuter 3: town, wind, none: 2/2 stops, 207 s of 255 s, care 99, top 39 km/h, climbed 0 m
-✔ commuter, Nine to five, drive 1: can be finished on time without a dent (30161.899432ms)
+✔ commuter, Nine to five, drive 1: can be finished on time without a dent (14798.01365ms)
 ℹ commuter 08:10 To the office: town, mist: 2/2 stops, 281 s of 315 s, care 98, 12 points
-✔ commuter, Nine to five, drive 2: can be finished on time without a dent (7331.169595ms)
+✔ commuter, Nine to five, drive 2: can be finished on time without a dent (3892.721266ms)
 ℹ commuter 12:40 Client meeting: town, rain: 1/1 stops, 107 s of 165 s, care 100, 12 points
-✔ commuter, Nine to five, drive 3: can be finished on time without a dent (13523.044738ms)
+✔ commuter, Nine to five, drive 3: can be finished on time without a dent (6541.013522ms)
 ℹ commuter 18:20 Home again: town, night: 2/2 stops, 160 s of 290 s, care 98, 12 points
-✔ commuter, Second draft, drive 1: can be finished on time without a dent (7648.173283ms)
+✔ commuter, Second draft, drive 1: can be finished on time without a dent (6871.46063ms)
 ℹ commuter 08:05 By the pool: town, clear: 2/2 stops, 139 s of 170 s, care 100, 12 points
-✔ commuter, Second draft, drive 2: can be finished on time without a dent (14190.464278ms)
+✔ commuter, Second draft, drive 2: can be finished on time without a dent (8617.755521ms)
 ℹ commuter 12:30 The print shop: town, rain: 2/2 stops, 199 s of 235 s, care 100, 12 points
-✔ commuter, Second draft, drive 3: can be finished on time without a dent (11900.367103ms)
+✔ commuter, Second draft, drive 3: can be finished on time without a dent (8971.428367ms)
 ℹ commuter 18:10 Flowers, then home: town, dusk: 3/3 stops, 222 s of 250 s, care 98, 12 points
-✔ commuter, Change of plan, drive 1: can be finished on time without a dent (15925.928669ms)
+✔ commuter, Change of plan, drive 1: can be finished on time without a dent (9384.199608ms)
 ℹ commuter 08:20 Snow day: town, snow: 2/2 stops, 243 s of 295 s, care 100, 12 points
-✔ commuter, Change of plan, drive 2: can be finished on time without a dent (12672.697947ms)
+✔ commuter, Change of plan, drive 2: can be finished on time without a dent (8325.530445ms)
 ℹ commuter 11:15 Station pick-up: town, snow: 2/2 stops, 223 s of 275 s, care 100, 12 points
-✔ commuter, Change of plan, drive 3: can be finished on time without a dent (9773.050556ms)
+✔ commuter, Change of plan, drive 3: can be finished on time without a dent (6439.940199ms)
 ℹ commuter 17:40 Slow way home: town, night: 2/2 stops, 160 s of 205 s, care 98, 12 points
-✔ commuter, The big one, drive 1: can be finished on time without a dent (6984.534923ms)
+✔ commuter, The big one, drive 1: can be finished on time without a dent (4979.606365ms)
 ℹ commuter 07:40 The model: town, wind: 2/2 stops, 142 s of 175 s, care 99, 12 points
-✔ commuter, The big one, drive 2: can be finished on time without a dent (4550.36413ms)
+✔ commuter, The big one, drive 2: can be finished on time without a dent (3278.054456ms)
 ℹ commuter 10:30 The presentation: town, wind: 1/1 stops, 98 s of 165 s, care 100, 12 points
-✔ commuter, The big one, drive 3: can be finished on time without a dent (11948.485764ms)
+✔ commuter, The big one, drive 3: can be finished on time without a dent (8683.798258ms)
 ℹ commuter 16:45 The long way: town, clear: 3/3 stops, 235 s of 290 s, care 96, 12 points
-✔ commuter, Half day, drive 1: can be finished on time without a dent (6000.71304ms)
+✔ commuter, Half day, drive 1: can be finished on time without a dent (4602.906319ms)
 ℹ commuter 08:10 Cake run: town, clear: 2/2 stops, 119 s of 135 s, care 99, 12 points
-✔ commuter, Half day, drive 2: can be finished on time without a dent (12464.34529ms)
+✔ commuter, Half day, drive 2: can be finished on time without a dent (7187.998428ms)
 ℹ commuter 13:00 Out by lunch: town, clear: 2/2 stops, 179 s of 315 s, care 98, 12 points
-✔ commuter, Half day, drive 3: can be finished on time without a dent (6774.73282ms)
+✔ commuter, Half day, drive 3: can be finished on time without a dent (4404.980967ms)
 ℹ commuter 15:30 To the cabin: pass, dusk: 2/2 stops, 162 s of 335 s, care 99, 12 points
 ℹ tests 18
 ℹ suites 0
@@ -366,43 +375,43 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 171984.91167
+ℹ duration_ms 107055.358499
 == shifts and stories, courier
-✔ courier, shift 1: can be finished on time without a dent (15442.877401ms)
+✔ courier, shift 1: can be finished on time without a dent (13212.870757ms)
 ℹ courier 1: town, storm, cows: 6/6 stops, 419 s of 480 s, care 100, top 32 km/h, climbed 0 m
-✔ courier, shift 2: can be finished on time without a dent (15360.167752ms)
+✔ courier, shift 2: can be finished on time without a dent (10934.868653ms)
 ℹ courier 2: town, wind, cows: 6/6 stops, 355 s of 435 s, care 99, top 39 km/h, climbed 0 m
-✔ courier, shift 3: can be finished on time without a dent (43664.304006ms)
+✔ courier, shift 3: can be finished on time without a dent (25309.015346ms)
 ℹ courier 3: town, night, jam: 6/6 stops, 551 s of 580 s, care 100, top 39 km/h, climbed 0 m
-✔ courier, Depot to doorstep, drive 1: can be finished on time without a dent (8940.18812ms)
+✔ courier, Depot to doorstep, drive 1: can be finished on time without a dent (6274.037313ms)
 ℹ courier 08:00 Load up: town, clear: 3/3 stops, 202 s of 245 s, care 100, 12 points
-✔ courier, Depot to doorstep, drive 2: can be finished on time without a dent (6084.593544ms)
+✔ courier, Depot to doorstep, drive 2: can be finished on time without a dent (8009.231467ms)
 ℹ courier 12:40 Afternoon round: town, wind: 4/4 stops, 271 s of 360 s, care 95, 12 points
-✔ courier, Depot to doorstep, drive 3: can be finished on time without a dent (3750.042001ms)
+✔ courier, Depot to doorstep, drive 3: can be finished on time without a dent (4471.006164ms)
 ℹ courier 17:10 Returns: town, dusk: 3/3 stops, 163 s of 235 s, care 99, 12 points
-✔ courier, It hums again, drive 1: can be finished on time without a dent (3167.555811ms)
+✔ courier, It hums again, drive 1: can be finished on time without a dent (2650.271192ms)
 ℹ courier 08:00 Back on the shelf: town, mist: 3/3 stops, 146 s of 210 s, care 100, 12 points
-✔ courier, It hums again, drive 2: can be finished on time without a dent (4266.663972ms)
+✔ courier, It hums again, drive 2: can be finished on time without a dent (3578.839186ms)
 ℹ courier 12:30 Wrong Garden Row: town, clear: 3/3 stops, 184 s of 260 s, care 100, 12 points
-✔ courier, It hums again, drive 3: can be finished on time without a dent (5429.545326ms)
+✔ courier, It hums again, drive 3: can be finished on time without a dent (3296.507833ms)
 ℹ courier 17:00 Return to sender: town, dusk: 3/3 stops, 167 s of 235 s, care 98, 12 points
-✔ courier, A forwarding address, drive 1: can be finished on time without a dent (6794.254206ms)
+✔ courier, A forwarding address, drive 1: can be finished on time without a dent (3837.504537ms)
 ℹ courier 07:50 Heavy post: town, rain: 3/3 stops, 174 s of 220 s, care 100, 12 points
-✔ courier, A forwarding address, drive 2: can be finished on time without a dent (9515.436604ms)
+✔ courier, A forwarding address, drive 2: can be finished on time without a dent (5934.36521ms)
 ℹ courier 11:30 Up the mountain: pass, rain: 3/3 stops, 190 s of 345 s, care 99, 12 points
-✔ courier, A forwarding address, drive 3: can be finished on time without a dent (4615.54996ms)
+✔ courier, A forwarding address, drive 3: can be finished on time without a dent (4772.492463ms)
 ℹ courier 15:40 Down again: pass, mist: 2/2 stops, 152 s of 320 s, care 100, 12 points
-✔ courier, The snow round, drive 1: can be finished on time without a dent (5930.838106ms)
+✔ courier, The snow round, drive 1: can be finished on time without a dent (5260.579631ms)
 ℹ courier 08:15 Cold start: town, snow: 3/3 stops, 212 s of 240 s, care 100, 12 points
-✔ courier, The snow round, drive 2: can be finished on time without a dent (8793.549052ms)
+✔ courier, The snow round, drive 2: can be finished on time without a dent (5863.995048ms)
 ℹ courier 12:45 Hot soup, quickly: town, snow: 3/3 stops, 257 s of 290 s, care 100, 12 points
-✔ courier, The snow round, drive 3: can be finished on time without a dent (5327.382873ms)
+✔ courier, The snow round, drive 3: can be finished on time without a dent (2843.550244ms)
 ℹ courier 16:50 Early dark: town, night: 3/3 stops, 128 s of 185 s, care 100, 12 points
-✔ courier, What was in it, drive 1: can be finished on time without a dent (6318.800959ms)
+✔ courier, What was in it, drive 1: can be finished on time without a dent (3309.054326ms)
 ℹ courier 08:00 Friday’s five: town, clear: 3/3 stops, 168 s of 215 s, care 100, 12 points
-✔ courier, What was in it, drive 2: can be finished on time without a dent (3247.800951ms)
+✔ courier, What was in it, drive 2: can be finished on time without a dent (2491.264081ms)
 ℹ courier 12:00 The last round: town, wind: 3/3 stops, 148 s of 215 s, care 98, 12 points
-✔ courier, What was in it, drive 3: can be finished on time without a dent (5253.539237ms)
+✔ courier, What was in it, drive 3: can be finished on time without a dent (4606.816832ms)
 ℹ courier 15:30 Special delivery: pass, dusk: 2/2 stops, 167 s of 305 s, care 100, 12 points
 ℹ tests 18
 ℹ suites 0
@@ -411,43 +420,43 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 87595.315217
+ℹ duration_ms 67350.594602
 == shifts and stories, bus
-✔ bus, shift 1: can be finished on time without a dent (23048.148507ms)
+✔ bus, shift 1: can be finished on time without a dent (16477.466819ms)
 ℹ bus 1: town, wind, none: 5/5 stops, 485 s of 765 s, care 97, top 31 km/h, climbed 0 m
-✔ bus, shift 2: can be finished on time without a dent (16903.506858ms)
+✔ bus, shift 2: can be finished on time without a dent (9547.679156ms)
 ℹ bus 2: town, mist, none: 5/5 stops, 308 s of 465 s, care 97, top 32 km/h, climbed 0 m
-✔ bus, shift 3: can be finished on time without a dent (19462.459822ms)
+✔ bus, shift 3: can be finished on time without a dent (11667.181345ms)
 ℹ bus 3: town, rain, none: 5/5 stops, 436 s of 580 s, care 97, top 27 km/h, climbed 0 m
-✔ bus, School run, drive 1: can be finished on time without a dent (10048.475351ms)
+✔ bus, School run, drive 1: can be finished on time without a dent (7203.400227ms)
 ℹ bus 07:30 Morning run: town, mist: 3/3 stops, 187 s of 235 s, care 98, 12 points
-✔ bus, School run, drive 2: can be finished on time without a dent (12271.30724ms)
+✔ bus, School run, drive 2: can be finished on time without a dent (7333.86926ms)
 ℹ bus 11:30 Fuel and park: town, rain: 2/2 stops, 245 s of 365 s, care 99, 12 points
-✔ bus, School run, drive 3: can be finished on time without a dent (9409.783046ms)
+✔ bus, School run, drive 3: can be finished on time without a dent (5566.704871ms)
 ℹ bus 15:15 Home time: town, dusk: 3/3 stops, 175 s of 245 s, care 98, 12 points
-✔ bus, One glove, drive 1: can be finished on time without a dent (8962.452264ms)
+✔ bus, One glove, drive 1: can be finished on time without a dent (6370.503948ms)
 ℹ bus 07:30 Whose glove?: town, clear: 3/3 stops, 187 s of 235 s, care 98, 12 points
-✔ bus, One glove, drive 2: can be finished on time without a dent (11372.237224ms)
+✔ bus, One glove, drive 2: can be finished on time without a dent (6323.856369ms)
 ℹ bus 11:00 To the workshop: town, clear: 2/2 stops, 210 s of 295 s, care 100, 12 points
-✔ bus, One glove, drive 3: can be finished on time without a dent (12132.299697ms)
+✔ bus, One glove, drive 3: can be finished on time without a dent (9426.957865ms)
 ℹ bus 15:15 A second verse: town, rain: 3/3 stops, 288 s of 385 s, care 98, 12 points
-✔ bus, Swimming day, drive 1: can be finished on time without a dent (7003.110742ms)
+✔ bus, Swimming day, drive 1: can be finished on time without a dent (6868.620766ms)
 ℹ bus 07:40 Forty towels: town, rain: 3/3 stops, 247 s of 305 s, care 98, 12 points
-✔ bus, Swimming day, drive 2: can be finished on time without a dent (3289.666538ms)
+✔ bus, Swimming day, drive 2: can be finished on time without a dent (3094.873842ms)
 ℹ bus 10:00 To the pool: town, rain: 2/2 stops, 161 s of 295 s, care 99, 12 points
-✔ bus, Swimming day, drive 3: can be finished on time without a dent (5451.721965ms)
+✔ bus, Swimming day, drive 3: can be finished on time without a dent (4044.259424ms)
 ℹ bus 14:45 Wet hair: town, mist: 3/3 stops, 224 s of 350 s, care 97, 12 points
-✔ bus, Snow rules, drive 1: can be finished on time without a dent (7223.10748ms)
+✔ bus, Snow rules, drive 1: can be finished on time without a dent (4544.423022ms)
 ℹ bus 07:20 Extra early: town, snow: 3/3 stops, 240 s of 270 s, care 98, 12 points
-✔ bus, Snow rules, drive 2: can be finished on time without a dent (5986.308873ms)
+✔ bus, Snow rules, drive 2: can be finished on time without a dent (3721.715195ms)
 ℹ bus 11:45 Thaw out: town, snow: 2/2 stops, 240 s of 395 s, care 100, 12 points
-✔ bus, Snow rules, drive 3: can be finished on time without a dent (4599.690605ms)
+✔ bus, Snow rules, drive 3: can be finished on time without a dent (3342.45764ms)
 ℹ bus 15:00 Gently home: town, dusk: 3/3 stops, 175 s of 245 s, care 98, 12 points
-✔ bus, The school trip, drive 1: can be finished on time without a dent (5345.415548ms)
+✔ bus, The school trip, drive 1: can be finished on time without a dent (3728.456424ms)
 ℹ bus 08:30 All aboard: town, clear: 2/2 stops, 193 s of 275 s, care 99, 12 points
-✔ bus, The school trip, drive 2: can be finished on time without a dent (8084.657095ms)
+✔ bus, The school trip, drive 2: can be finished on time without a dent (6361.074494ms)
 ℹ bus 10:00 Up the mountain: pass, clear: 2/2 stops, 205 s of 495 s, care 100, 12 points
-✔ bus, The school trip, drive 3: can be finished on time without a dent (7537.182287ms)
+✔ bus, The school trip, drive 3: can be finished on time without a dent (6283.45643ms)
 ℹ bus 14:30 Down and home: pass, clear: 2/2 stops, 195 s of 495 s, care 100, 12 points
 ℹ tests 18
 ℹ suites 0
@@ -456,43 +465,43 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 118831.986563
+ℹ duration_ms 84346.09878
 == shifts and stories, ambulance
-✔ ambulance, shift 1: can be finished on time without a dent (12952.479255ms)
+✔ ambulance, shift 1: can be finished on time without a dent (6476.785829ms)
 ℹ ambulance 1: town, dusk, cows: 3/3 stops, 182 s of 280 s, care 100, top 32 km/h, climbed 0 m
-✔ ambulance, shift 4: can be finished on time without a dent (20435.57672ms)
+✔ ambulance, shift 4: can be finished on time without a dent (12513.251376ms)
 ℹ ambulance 4: pass, storm, none: 3/3 stops, 250 s of 405 s, care 100, top 29 km/h, climbed 67 m
-✔ ambulance, shift 5: can be finished on time without a dent (20432.310356ms)
+✔ ambulance, shift 5: can be finished on time without a dent (12194.649882ms)
 ℹ ambulance 5: pass, wind, cows: 3/3 stops, 231 s of 395 s, care 100, top 36 km/h, climbed 67 m
-✔ ambulance, Twelve hours, drive 1: can be finished on time without a dent (7551.04852ms)
+✔ ambulance, Twelve hours, drive 1: can be finished on time without a dent (5005.123319ms)
 ℹ ambulance 07:20 First call: town, clear: 2/2 stops, 134 s of 165 s, care 100, 12 points
-✔ ambulance, Twelve hours, drive 2: can be finished on time without a dent (19822.484808ms)
+✔ ambulance, Twelve hours, drive 2: can be finished on time without a dent (10881.064756ms)
 ℹ ambulance 14:00 Mountain rescue: pass, storm: 3/3 stops, 250 s of 405 s, care 100, 12 points
-✔ ambulance, Twelve hours, drive 3: can be finished on time without a dent (9628.200541ms)
+✔ ambulance, Twelve hours, drive 3: can be finished on time without a dent (5725.092189ms)
 ℹ ambulance 22:45 Night call: town, night: 3/3 stops, 194 s of 295 s, care 100, 12 points
-✔ ambulance, Frequent flyer, drive 1: can be finished on time without a dent (6272.127147ms)
+✔ ambulance, Frequent flyer, drive 1: can be finished on time without a dent (3976.155997ms)
 ℹ ambulance 07:30 The same ankle: town, clear: 2/2 stops, 114 s of 140 s, care 100, 12 points
-✔ ambulance, Frequent flyer, drive 2: can be finished on time without a dent (12676.166758ms)
+✔ ambulance, Frequent flyer, drive 2: can be finished on time without a dent (6657.326405ms)
 ℹ ambulance 13:10 A bee, a hedge: town, wind: 3/3 stops, 258 s of 345 s, care 100, 12 points
-✔ ambulance, Frequent flyer, drive 3: can be finished on time without a dent (4598.789716ms)
+✔ ambulance, Frequent flyer, drive 3: can be finished on time without a dent (3544.239643ms)
 ℹ ambulance 21:40 Late kitchen: town, rain: 2/2 stops, 112 s of 135 s, care 100, 12 points
-✔ ambulance, Going home, drive 1: can be finished on time without a dent (6084.485575ms)
+✔ ambulance, Going home, drive 1: can be finished on time without a dent (3418.150698ms)
 ℹ ambulance 09:00 One day old: town, clear: 2/2 stops, 129 s of 200 s, care 100, 12 points
-✔ ambulance, Going home, drive 2: can be finished on time without a dent (14413.737562ms)
+✔ ambulance, Going home, drive 2: can be finished on time without a dent (11263.053496ms)
 ℹ ambulance 14:20 Lunch, interrupted: town, mist: 2/2 stops, 201 s of 300 s, care 100, 12 points
-✔ ambulance, Going home, drive 3: can be finished on time without a dent (12466.810651ms)
+✔ ambulance, Going home, drive 3: can be finished on time without a dent (7407.341758ms)
 ℹ ambulance 22:20 The long dark: pass, night: 2/2 stops, 182 s of 350 s, care 100, 12 points
-✔ ambulance, Black ice, drive 1: can be finished on time without a dent (11829.976184ms)
+✔ ambulance, Black ice, drive 1: can be finished on time without a dent (7001.742696ms)
 ℹ ambulance 07:10 Everyone slipped: town, snow: 2/2 stops, 271 s of 325 s, care 100, 12 points
-✔ ambulance, Black ice, drive 2: can be finished on time without a dent (16114.091606ms)
+✔ ambulance, Black ice, drive 2: can be finished on time without a dent (6613.27074ms)
 ℹ ambulance 12:50 The snowball: town, snow: 3/3 stops, 285 s of 345 s, care 100, 12 points
-✔ ambulance, Black ice, drive 3: can be finished on time without a dent (18705.414125ms)
+✔ ambulance, Black ice, drive 3: can be finished on time without a dent (11357.268598ms)
 ℹ ambulance 20:30 Over the top: pass, snow: 2/2 stops, 264 s of 405 s, care 100, 12 points
-✔ ambulance, Nobody says quiet, drive 1: can be finished on time without a dent (6754.5545ms)
+✔ ambulance, Nobody says quiet, drive 1: can be finished on time without a dent (3758.571266ms)
 ℹ ambulance 07:00 Too calm: town, clear: 2/2 stops, 167 s of 225 s, care 100, 12 points
-✔ ambulance, Nobody says quiet, drive 2: can be finished on time without a dent (27260.524637ms)
+✔ ambulance, Nobody says quiet, drive 2: can be finished on time without a dent (14776.534648ms)
 ℹ ambulance 15:30 Somebody said it: town, storm: 2/2 stops, 306 s of 345 s, care 100, 12 points
-✔ ambulance, Nobody says quiet, drive 3: can be finished on time without a dent (12404.824316ms)
+✔ ambulance, Nobody says quiet, drive 3: can be finished on time without a dent (7318.269465ms)
 ℹ ambulance 23:00 Last of the week: town, night: 3/3 stops, 266 s of 310 s, care 100, 12 points
 ℹ tests 18
 ℹ suites 0
@@ -501,43 +510,43 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 186695.511523
+ℹ duration_ms 108819.483087
 == shifts and stories, haul
-✔ haul, shift 1: can be finished on time without a dent (75603.864408ms)
+✔ haul, shift 1: can be finished on time without a dent (49600.898666ms)
 ℹ haul 1: pass, wind, none: 4/4 stops, 235 s of 385 s, care 100, top 36 km/h, climbed 67 m
-✔ haul, shift 2: can be finished on time without a dent (71205.837571ms)
+✔ haul, shift 2: can be finished on time without a dent (46769.952681ms)
 ℹ haul 2: pass, snow, cows: 4/4 stops, 359 s of 420 s, care 100, top 25 km/h, climbed 67 m
-✔ haul, shift 3: can be finished on time without a dent (39776.729151ms)
+✔ haul, shift 3: can be finished on time without a dent (45205.861457ms)
 ℹ haul 3: pass, dusk, none: 4/4 stops, 239 s of 375 s, care 100, top 36 km/h, climbed 67 m
-✔ haul, Heavy day, drive 1: can be finished on time without a dent (43876.252739ms)
+✔ haul, Heavy day, drive 1: can be finished on time without a dent (27942.11401ms)
 ℹ haul 06:00 Digger going up: pass, clear: 2/2 stops, 122 s of 200 s, care 100, 12 points
-✔ haul, Heavy day, drive 2: can be finished on time without a dent (32402.65592ms)
+✔ haul, Heavy day, drive 2: can be finished on time without a dent (24958.922197ms)
 ℹ haul 09:30 To the site: pass, rain: 2/2 stops, 127 s of 195 s, care 100, 12 points
-✔ haul, Heavy day, drive 3: can be finished on time without a dent (37662.001315ms)
+✔ haul, Heavy day, drive 3: can be finished on time without a dent (23973.04408ms)
 ℹ haul 15:45 Bulldozer down: pass, dusk: 3/3 stops, 200 s of 345 s, care 100, 12 points
-✔ haul, Flat as paper, drive 1: can be finished on time without a dent (24775.093824ms)
+✔ haul, Flat as paper, drive 1: can be finished on time without a dent (15951.062329ms)
 ℹ haul 06:10 Roller going up: pass, clear: 2/2 stops, 122 s of 200 s, care 100, 12 points
-✔ haul, Flat as paper, drive 2: can be finished on time without a dent (24612.134062ms)
+✔ haul, Flat as paper, drive 2: can be finished on time without a dent (28494.630976ms)
 ℹ haul 09:45 The flat bit: pass, mist: 2/2 stops, 114 s of 185 s, care 100, 12 points
-✔ haul, Flat as paper, drive 3: can be finished on time without a dent (29567.845849ms)
+✔ haul, Flat as paper, drive 3: can be finished on time without a dent (28126.587224ms)
 ℹ haul 16:00 Dozer up, dozer down: pass, dusk: 2/2 stops, 183 s of 315 s, care 100, 12 points
-✔ haul, The old bus, drive 1: can be finished on time without a dent (36219.088691ms)
+✔ haul, The old bus, drive 1: can be finished on time without a dent (24279.702444ms)
 ℹ haul 07:00 Digger for the top: pass, rain: 2/2 stops, 201 s of 285 s, care 100, 12 points
-✔ haul, The old bus, drive 2: can be finished on time without a dent (9021.800939ms)
+✔ haul, The old bus, drive 2: can be finished on time without a dent (5584.955606ms)
 ℹ haul 10:20 Through the cloud: pass, mist: 2/2 stops, 59 s of 115 s, care 100, 12 points
-✔ haul, The old bus, drive 3: can be finished on time without a dent (38991.841317ms)
+✔ haul, The old bus, drive 3: can be finished on time without a dent (24163.744218ms)
 ℹ haul 15:10 The old number nine: pass, clear: 3/3 stops, 200 s of 345 s, care 100, 12 points
-✔ haul, Rescue, drive 1: can be finished on time without a dent (26269.642147ms)
+✔ haul, Rescue, drive 1: can be finished on time without a dent (16752.94871ms)
 ℹ haul 06:30 Empty handed: pass, snow: 2/2 stops, 169 s of 230 s, care 100, 12 points
-✔ haul, Rescue, drive 2: can be finished on time without a dent (30243.64622ms)
+✔ haul, Rescue, drive 2: can be finished on time without a dent (17009.604607ms)
 ℹ haul 10:00 Almost there: pass, snow: 2/2 stops, 156 s of 210 s, care 100, 12 points
-✔ haul, Rescue, drive 3: can be finished on time without a dent (35490.165543ms)
+✔ haul, Rescue, drive 3: can be finished on time without a dent (21014.099983ms)
 ℹ haul 15:30 One of our own: pass, dusk: 3/3 stops, 200 s of 345 s, care 100, 12 points
-✔ haul, The lay-by, drive 1: can be finished on time without a dent (21297.311535ms)
+✔ haul, The lay-by, drive 1: can be finished on time without a dent (12547.356917ms)
 ℹ haul 06:00 Last one up: pass, wind: 2/2 stops, 130 s of 210 s, care 100, 12 points
-✔ haul, The lay-by, drive 2: can be finished on time without a dent (26725.025308ms)
+✔ haul, The lay-by, drive 2: can be finished on time without a dent (14141.367957ms)
 ℹ haul 09:15 Tidy the edges: pass, wind: 2/2 stops, 127 s of 195 s, care 100, 12 points
-✔ haul, The lay-by, drive 3: can be finished on time without a dent (34466.046939ms)
+✔ haul, The lay-by, drive 3: can be finished on time without a dent (24214.692007ms)
 ℹ haul 15:20 Everything home: pass, clear: 3/3 stops, 207 s of 345 s, care 100, 12 points
 ℹ tests 18
 ℹ suites 0
@@ -546,43 +555,43 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 451833.213299
+ℹ duration_ms 309284.746228
 == shifts and stories, transporter
-✔ transporter, shift 1: can be finished on time without a dent (78832.120855ms)
+✔ transporter, shift 1: can be finished on time without a dent (53236.302231ms)
 ℹ transporter 1: pass, night, cows: 5/5 stops, 261 s of 380 s, care 100, top 35 km/h, climbed 67 m
-✔ transporter, shift 2: can be finished on time without a dent (47826.208638ms)
+✔ transporter, shift 2: can be finished on time without a dent (29842.945242ms)
 ℹ transporter 2: pass, clear, cows: 5/5 stops, 261 s of 380 s, care 100, top 35 km/h, climbed 67 m
-✔ transporter, shift 3: can be finished on time without a dent (46653.632672ms)
+✔ transporter, shift 3: can be finished on time without a dent (47184.582897ms)
 ℹ transporter 3: pass, mist, none: 5/5 stops, 245 s of 380 s, care 100, top 35 km/h, climbed 67 m
-✔ transporter, Off the ship, drive 1: can be finished on time without a dent (22163.467091ms)
+✔ transporter, Off the ship, drive 1: can be finished on time without a dent (11852.09673ms)
 ℹ transporter 06:50 Out of the port: pass, mist: 2/2 stops, 74 s of 135 s, care 100, 12 points
-✔ transporter, Off the ship, drive 2: can be finished on time without a dent (64960.269419ms)
+✔ transporter, Off the ship, drive 2: can be finished on time without a dent (43306.845243ms)
 ℹ transporter 10:40 Up to the summit: pass, snow: 3/3 stops, 229 s of 295 s, care 100, 12 points
-✔ transporter, Off the ship, drive 3: can be finished on time without a dent (41418.551254ms)
+✔ transporter, Off the ship, drive 3: can be finished on time without a dent (23271.307754ms)
 ℹ transporter 16:50 Empty run home: pass, clear: 2/2 stops, 191 s of 335 s, care 100, 12 points
-✔ transporter, Left on the quay, drive 1: can be finished on time without a dent (12778.960034ms)
+✔ transporter, Left on the quay, drive 1: can be finished on time without a dent (7224.317085ms)
 ℹ transporter 07:10 Five more: pass, clear: 2/2 stops, 74 s of 135 s, care 100, 12 points
-✔ transporter, Left on the quay, drive 2: can be finished on time without a dent (34399.570369ms)
+✔ transporter, Left on the quay, drive 2: can be finished on time without a dent (35491.451002ms)
 ℹ transporter 10:30 Nobody wants yellow: pass, clear: 3/3 stops, 170 s of 260 s, care 100, 12 points
-✔ transporter, Left on the quay, drive 3: can be finished on time without a dent (34767.005649ms)
+✔ transporter, Left on the quay, drive 3: can be finished on time without a dent (32741.865774ms)
 ℹ transporter 16:20 Empty, they said: pass, rain: 2/2 stops, 221 s of 350 s, care 100, 12 points
-✔ transporter, Trade-ins, drive 1: can be finished on time without a dent (34279.128452ms)
+✔ transporter, Trade-ins, drive 1: can be finished on time without a dent (25317.513749ms)
 ℹ transporter 07:30 Up with nothing: pass, mist: 2/2 stops, 208 s of 335 s, care 100, 12 points
-✔ transporter, Trade-ins, drive 2: can be finished on time without a dent (27210.836445ms)
+✔ transporter, Trade-ins, drive 2: can be finished on time without a dent (18719.288981ms)
 ℹ transporter 11:00 Five old cars: pass, mist: 2/2 stops, 150 s of 255 s, care 100, 12 points
-✔ transporter, Trade-ins, drive 3: can be finished on time without a dent (6591.854932ms)
+✔ transporter, Trade-ins, drive 3: can be finished on time without a dent (4046.270791ms)
 ℹ transporter 14:10 The last two: pass, clear: 2/2 stops, 55 s of 115 s, care 100, 12 points
-✔ transporter, The Thursday ship, drive 1: can be finished on time without a dent (12658.613501ms)
+✔ transporter, The Thursday ship, drive 1: can be finished on time without a dent (9698.163348ms)
 ℹ transporter 06:30 Ship’s in: pass, snow: 2/2 stops, 100 s of 150 s, care 100, 12 points
-✔ transporter, The Thursday ship, drive 2: can be finished on time without a dent (43423.344254ms)
+✔ transporter, The Thursday ship, drive 2: can be finished on time without a dent (25936.579992ms)
 ℹ transporter 10:10 White on white: pass, snow: 2/2 stops, 207 s of 270 s, care 100, 12 points
-✔ transporter, The Thursday ship, drive 3: can be finished on time without a dent (39403.599226ms)
+✔ transporter, The Thursday ship, drive 3: can be finished on time without a dent (20273.915232ms)
 ℹ transporter 16:40 Somebody asked: pass, night: 2/2 stops, 191 s of 335 s, care 100, 12 points
-✔ transporter, The yellow one, drive 1: can be finished on time without a dent (11341.089863ms)
+✔ transporter, The yellow one, drive 1: can be finished on time without a dent (5332.003661ms)
 ℹ transporter 07:00 Friday’s load: pass, clear: 2/2 stops, 74 s of 135 s, care 100, 12 points
-✔ transporter, The yellow one, drive 2: can be finished on time without a dent (41624.293581ms)
+✔ transporter, The yellow one, drive 2: can be finished on time without a dent (19478.933551ms)
 ℹ transporter 10:00 Special order: pass, clear: 2/2 stops, 173 s of 235 s, care 100, 12 points
-✔ transporter, The yellow one, drive 3: can be finished on time without a dent (42854.622199ms)
+✔ transporter, The yellow one, drive 3: can be finished on time without a dent (20507.443436ms)
 ℹ transporter 15:40 Following yellow: pass, clear: 2/2 stops, 191 s of 335 s, care 100, 12 points
 ℹ tests 18
 ℹ suites 0
@@ -591,4 +600,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 470200.98959
+ℹ duration_ms 303403.466856

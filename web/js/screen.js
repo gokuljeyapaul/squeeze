@@ -1,6 +1,17 @@
+// The glass: the driver's side window, which goes up and down, and then the windscreen.
 // The windscreen: rain that runs down it, snow that sticks to it, and two wipers that clear it.
 import * as THREE from '../vendor/three.module.min.js';
 
+const SHEEN = () => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = 'rgba(150,196,206,.27)'; g.fillRect(0, 0, 128, 128); g.fillStyle = 'rgba(235,246,250,.17)'; for (const [x, w] of [[18, 26], [56, 9]]) { g.beginPath(); g.moveTo(x, 128); g.lineTo(x + w, 128); g.lineTo(x + w + 52, 0); g.lineTo(x + 52, 0); g.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+export class SideWindow {
+  constructor(v, eye, { night = false }, layer) {
+    const long = 1.0, side = Math.sign(eye.x) || -1, tall = this.tall = Math.min(0.62, v.height - eye.y + 0.28), m = new THREE.MeshBasicMaterial({ map: SHEEN(), transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: night ? 0.35 : 1 });
+    this.group = new THREE.Group(); this.group.position.set(side * (v.halfW - 0.06), eye.y - 0.3, eye.z - 0.3); this.glass = new THREE.Mesh(new THREE.PlaneGeometry(long, tall).rotateY(Math.PI / 2).translate(0, tall / 2, 0), m); this.glass.renderOrder = 2; this.glass.userData.glass = true;
+    this.edge = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.006, long), new THREE.MeshBasicMaterial({ color: night ? '#40565a' : '#a9c9c6' })); this.group.add(this.glass, this.edge); this.group.traverse(o => { o.layers.set(layer); o.castShadow = o.receiveShadow = false; }); this.set(0);
+  }
+  // 0 shut, 1 right down inside the door.
+  set(down) { const k = Math.max(0.001, 1 - down); this.glass.scale.y = k; this.edge.position.y = this.tall * k; this.glass.visible = down < 0.99; this.edge.visible = down > 0.02 && down < 0.99; }
+}
 const REST = 0.05, TOP = 1.75, SWEEP = 1.15;   // the blades' lowest and highest angle, and seconds for one trip up and back
 export class Windscreen {
   constructor(v, eye, { rain = 0, snow = 0, night = false, dim = false }, layer) {

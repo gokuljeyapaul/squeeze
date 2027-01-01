@@ -27,6 +27,10 @@ Every shift calls at a fuel station or a car park. You turn off the road, stop a
 
 The weather can be sunny, wet, snowy, windy, misty, dark or thundery. Rain and snow make stopping longer, gusts push tall vehicles about, and the windscreen needs its wipers. Change the weather on the menu if you like.
 
+With the window up you hear your engine and the spoken directions. Wind it down and the street comes in: traffic, birds, a dog, church bells, other drivers' horns. In the mountains it is a stream and cowbells. A horn is also drawn above whoever sounded it.
+
+![A van behind sounds its horn, drawn in all three mirrors](docs/evidence/S2/horn.jpg)
+
 ![Rain on the windscreen](docs/evidence/S2/wipers.jpg)
 
 Every day picks a job, a place, the weather and some trouble. You can also pick any job yourself, or one of nine tight streets. A crash costs 12 seconds, then you drive on.
@@ -49,6 +53,7 @@ You start each shift with 12 points on your licence. Speeding, the wrong side of
 | Q, E, or drag | look around |
 | L | headlights |
 | F | wipers: auto, fast, off |
+| O | window up or down |
 | R | restart, or carry on after a crash |
 
 On a phone or tablet, held either way: wheel on the left, pedals on the right.
