@@ -19,7 +19,7 @@ You’ll fit. Probably. A browser driving game where you are a different driver 
 
 ![Filling up at a truck stop](docs/evidence/S2/truck-stop.jpg)
 
-Every job is a working day of several drives. The commuter goes to the office, out to a client and home again in the dark. What you do carries on: licence points, dents and lateness from the morning are still there in the evening, and repairs come out of your pay. Close the page and your place is kept. For a single drive, press **Quick drive**.
+Every job has a working week, Monday to Friday, with several drives a day and a story that runs through it. The commuter goes to the office, out to a client and home again in the dark. What you do carries on: licence points, dents and lateness from the morning are still there in the evening, and repairs come out of your pay. Close the page and your place is kept. For a single drive, press **Quick drive**.
 
 ![A working day on the menu](docs/evidence/S2/working-day.jpg)
 
@@ -61,7 +61,7 @@ New days are released as packs. A story pack is one JSON file in `web/packs/`, n
 {
   "id": "my-story", "name": "My story",
   "days": [{
-    "id": "long-monday", "job": "commuter", "title": "A long Monday", "seed": 3,
+    "id": "long-monday", "job": "commuter", "on": "Monday", "title": "A long Monday", "seed": 3,
     "end": { "good": "Said after a day without repairs.", "fair": "Said after a decent one.", "rough": "Said after a bad one." },
     "legs": [{
       "at": "08:10", "title": "To the office", "map": "town", "weather": "rain", "twist": "jam",
@@ -76,9 +76,10 @@ New days are released as packs. A story pack is one JSON file in `web/packs/`, n
 - **Jobs:** `taxi lorry commuter courier bus ambulance haul transporter`. **Weather:** `clear dusk rain night mist storm snow wind`. **Twist:** `works cows jam`, or leave it out.
 - **Town places** are a block from 0 to 11 (4 across, 3 down) and a side: `10n` is the north side of block 10. **Mountain places**, in driving order: `bottom low mid high top`. `"down": true` drives the road the other way. `fuel` and `rest` are on both maps.
 - `orders` and `arrive` have one line for each stop that is not `fuel` or `rest`.
+- `on` is the day of the week. `extra` on a drive adds seconds to its clock. `week`, on the last day of a week, has the same three texts as `end` and sums up the days since Monday.
 - **Loads** for `haul`: `"load": "digger"`, or `roller dozer bus tractor`. For `transporter`: `"port": true`, and `"dropped"` is how many deliveries came before this drive (9 is empty).
 
-Then run `node --test tests/stories.test.mjs`. It checks that each drive starts where the last one ended, checks the wording, and drives every one of them itself.
+Then run `node --test tests/stories.test.mjs`. It checks that each drive starts where the last one ended, checks the wording, and drives every one of them itself, with a tenth of the clock to spare.
 
 ## Add a tight street
 

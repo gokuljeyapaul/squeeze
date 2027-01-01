@@ -90,7 +90,7 @@ function tell(marks, pay, c) {
   const end = story.finish(shift, view.dents), D = COPY.day, M = [COPY.shiftMarks.time, c.mark, COPY.shiftMarks.licence]; store(); sky = '';
   if (!end.last) { text('sheet-title', plan.leg.title + '.'); text('sheet-body', `${plan.leg.done} ${COPY.paid(pay, COPY.mins(shift.time))}`); tally(marks.map((ok, i) => [ok, M[i]])); text('next', `${D.when(end.next.at, end.next.title)} ${end.next.story}`); return sheet(D.on, COPY.replay); }
   const { got, of, legs, kept, repairs } = end.day, more = !!story.plan(plan.job); text('sheet-title', D.done); text('sheet-body', `${plan.day.end[got >= of - 1 && !repairs ? 'good' : got >= of / 2 ? 'fair' : 'rough']} ${D.pay(end.day.pay, repairs, kept)}`);
-  tally(end.day.marks.map((n, i) => [n === legs, D.count(M[i], n, legs)])); text('next', `${D.bank(save.earned)}${more ? '' : ' ' + D.more}`); sheet(more ? D.next : story.open(plan.job) ? D.other : COPY.menu, COPY.replay);
+  tally(end.day.marks.map((n, i) => [n === legs, D.count(M[i], n, legs)])); const w = plan.day.week && story.week(plan.day); text('next', `${w ? `${plan.day.week[w.got >= w.of * 0.9 ? 'good' : w.got >= w.of * 0.6 ? 'fair' : 'rough']} ${D.week(w.got, w.of)} ` : ''}${D.bank(save.earned)}${more || w ? '' : ' ' + D.more}`); sheet(more ? D.next : story.open(plan.job) ? D.other : COPY.menu, COPY.replay);
 }
 // After a drive: the next one of the day, the next day, or somebody else's.
 function onwards() {
@@ -143,7 +143,7 @@ function swap() { if (!shift || document.body.classList.contains('busy')) return
 function card() {
   const today = daily(), same = plan && plan.job === today.job && plan.seed === today.seed; text('when', shift ? same ? COPY.today + (save.day === today.seed ? '' : '') : '' : level.pack);
   const l = plan?.leg, D = COPY.day, a = plan?.carry; $('mode').hidden = !shift || !story.days.some(d => d.job === plan.job); steps(l ? plan : null);
-  if (l) text('when', `${plan.job === today.job ? COPY.today + ': ' : ''}${plan.day.title}`); text('mode', l ? D.quick : shift && story.done(plan.job) ? D.again : D.story);
+  if (l) text('when', D.title(plan.day.on, plan.day.title)); text('mode', l ? D.quick : shift && story.done(plan.job) ? D.again : D.story);
   if (shift) { const c = COPY.job[plan.job]; text('role', c.name); text('story', l ? l.story : c.stories[plan.story % c.stories.length]); chips(COPY.facts(COPY.place[plan.map], COPY.twist[plan.twist], COPY.allowed(COPY.mins(shift.limit)), plan.load ? COPY.load[plan.load] : plan.port && !plan.dropped ? COPY.load.cars : '', shift.behind ? D.behind(shift.behind) : '', a?.points < LICENCE ? D.points(a.points) : '', a?.dents ? COPY.dents(a.dents) : '')); $('facts').children[0].after(skies()); const q = COPY.lesson[plan.job]; text('lesson', `${q.name}. ${q.how}`); }
   else { text('role', level.name); text('story', level.brief); chips([]); text('lesson', ''); } const known = Object.keys(save.learned ?? {}).length; text('learned', known ? COPY.learned(`${known} / ${Object.keys(JOBS).length}`) : '');
 }
@@ -164,7 +164,7 @@ function list() {
     for (let k = 0; k < 3; k++) { const d = document.createElement('i'); if (k < got) d.className = 'got'; m.append(d); }
     const d = note ? document.createElement('em') : ''; if (d) d.textContent = note; b.append(n, d, m); b.className = 'level'; b.setAttribute('aria-current', on); b.onclick = () => { if (!on) pick().then(ok => { if (ok) { setState('menu'); card(); list(); } }); }; b.ondblclick = drive; out.push(b);
   };
-  const today = daily(), so = j => { const a = story.at(j); return a?.leg ? COPY.day.drive(a.leg + 1, a.day.legs.length) : story.done(j) ? COPY.day.doneShort : ''; }; if (!shift || plan.job !== today.job) row(`${COPY.today}: ${COPY.job[today.job].name}`, 'job/' + today.job, false, () => pickJob(today.job), so(today.job));
+  const today = daily(), so = j => { const a = story.at(j); return a?.leg ? COPY.day.drive(a.leg + 1, a.day.legs.length) : story.done(j) ? COPY.day.doneShort : a?.day.on ?? ''; }; if (!shift || plan.job !== today.job) row(`${COPY.today}: ${COPY.job[today.job].name}`, 'job/' + today.job, false, () => pickJob(today.job), so(today.job));
   head(COPY.jobs); for (const j of Object.keys(JOBS)) row(COPY.job[j].name, 'job/' + j, !!shift && plan.job === j, () => pickJob(j), so(j));
   head(COPY.spots); levels.forEach((l, i) => row(l.name, l.key, !shift && i === index, () => load(i)));
   const at = $('levels').scrollTop; $('levels').replaceChildren(...out); $('levels').scrollTop = at;

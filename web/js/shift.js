@@ -58,7 +58,7 @@ export class Shift {
     this.stops = plan.stops.map(find); const s = find(plan.start); this.start = { x: s.x + Math.sin(s.r * RAD) * mid, z: s.z + Math.cos(s.r * RAD) * mid, r: s.r }; this.bay = { w: v.halfW * 2 + 1.5, l: v.front + v.rear + 3.4 };
     this.n = 0; this.time = 0; this.care = 100; this.dents = 0; this.dwell = 0; this.done = false; this.v0 = 0; this.push = 0; this.late = false; this.events = []; this.law = new Law(w, !!this.job.siren); if (plan.carry) this.law.points = plan.carry.points; this.began = this.law.points; this.banned = false; this.lesson = new Lesson(this);
     let from = { x: this.start.x, z: this.start.z, h: s.r * RAD }, total = 0; for (const q of this.stops) { total += w.route(from, q).length; from = { x: q.x, z: q.z, h: q.r * RAD }; }
-    this.length = total; this.limit = Math.ceil((total / this.job.pace / CLIMATE[plan.weather].pace / (plan.map === 'pass' ? 1 : plan.twist === 'jam' ? 0.58 : plan.busy > 1.3 ? 0.85 : 1) + this.stops.length * 9 + this.stops.filter(q => q.service).length * (plan.twist === 'jam' ? 30 : 18) + 14) / 5) * 5;
+    this.length = total; this.limit = Math.ceil((total / this.job.pace / CLIMATE[plan.weather].pace / (plan.map === 'pass' ? 1 : plan.twist === 'jam' ? 0.58 : plan.busy > 1.3 ? 0.85 : 1) + this.stops.length * 9 + this.stops.filter(q => q.service).length * (plan.twist === 'jam' ? 30 : 18) + 14 + (plan.leg?.extra ?? 0)) / 5) * 5;
     // Late on the last drive of the day? This one starts with less on the clock.
     this.behind = Math.min(plan.carry?.late ?? 0, 30, Math.floor(this.limit * 0.15)); this.limit -= this.behind;
     this.guide({ x: this.start.x, z: this.start.z, h: s.r * RAD });

@@ -18,7 +18,7 @@ const finish = (p, rough = false) => p.evaluate(async rough => { if (game.state 
 const on = async p => { await p.click('#primary'); await p.waitForFunction(() => game.state === 'drive', null, { timeout: 30000 }); };
 
 test('a day runs from the first drive to the last, and remembers what you did', async () => {
-  const d = of('commuter'), p = await open('?test&job=commuter'); assert.equal(await p.textContent('#when'), d.title); assert.deepEqual(await p.locator('#day span').allTextContents(), d.legs.map(l => l.title)); assert.equal(await p.textContent('#story'), d.legs[0].story);
+  const d = of('commuter'), p = await open('?test&job=commuter', { routes: p => p.route('**/packs/index.json', r => r.fulfill({ json: { ...read('index.json'), stories: ['working-day.json'] } })) }); assert.equal(await p.textContent('#when'), `Monday. ${d.title}`); assert.deepEqual(await p.locator('#day span').allTextContents(), d.legs.map(l => l.title)); assert.equal(await p.textContent('#story'), d.legs[0].story);
   await p.click('#play'); assert.equal(await p.evaluate(() => game.state), 'drive'); await finish(p, true); assert.match(await p.textContent('#sheet-body'), new RegExp('^' + d.legs[0].done.slice(0, 12))); assert.match(await p.textContent('#next'), new RegExp(`${d.legs[1].at}. ${d.legs[1].title}`)); await on(p);
   const now = await p.evaluate(() => ({ leg: game.plan.n, points: game.shift.points, behind: game.shift.behind, dents: game.view.dents.length, shown: document.querySelector('#dents').textContent })); assert.deepEqual(now, { leg: 1, points: 9, behind: 14, dents: 1, shown: 'Licence: 9 points' });
   await p.reload(); await ready(p); assert.equal(await p.evaluate(() => game.plan.n), 1, 'the page was closed; the day was not'); assert.match(await p.textContent('#facts'), /14 s behind.*9 points left.*1 dent/); assert.equal(await p.locator('#day .done').count(), 1);
@@ -39,9 +39,15 @@ test('the car transporter sets off with what is left on it, and comes home empty
   const p = await open('?test&job=transporter'), aboard = () => p.evaluate(() => game.view.trailer.userData.aboard()); assert.equal(await aboard(), 5); await finish(p); await on(p); assert.equal(await aboard(), 4); await finish(p); await on(p); assert.equal(await aboard(), 0); assert.deepEqual(p.errors, []); await p.close();
 });
 
+test('Monday leads to Tuesday, and Friday sums up the week', async () => {
+  const p = await open('?test&job=haul'); for (let i = 0; i < 3; i++) { if (i) await on(p); await finish(p); } assert.equal(await p.textContent('#primary'), 'Next day'); await on(p); assert.equal(await p.evaluate(() => game.plan.day.on), 'Tuesday');
+  await p.evaluate(() => { const s = game.story; for (const d of s.days) if (d.job === 'haul' && !d.week) s.save.days[d.id] ??= 9; s.save.story = {}; return game.menu(); }); await p.waitForFunction(() => game.state === 'menu' && game.plan.day.on === 'Friday', null, { timeout: 30000 }); assert.match(await p.textContent('#when'), /^Friday\./);
+  for (let i = 0; i < 3; i++) { if (i) await on(p); await finish(p); } assert.match(await p.textContent('#next'), /Your week: 4\d marks of 45/); assert.deepEqual(p.errors, []); await p.close();
+});
+
 test('a new story pack is a file and a line in the list: no code changes', async () => {
   const day = { ...of('taxi'), id: 'second', title: 'The day after' }, routes = async p => { await p.route('**/packs/index.json', r => r.fulfill({ json: { ...read('index.json'), stories: ['working-day.json', 'extra.json'] } })); await p.route('**/packs/extra.json', r => r.fulfill({ json: { id: 'extra', name: 'Extra', days: [day] } })); };
-  const p = await open('?test&job=taxi', { routes }); assert.equal(await p.textContent('#when').then(t => t.replace('Today: ', '')), of('taxi').title); for (let i = 0; i < 3; i++) { if (i) await on(p); await finish(p); }
+  const p = await open('?test&job=taxi', { routes }); assert.equal(await p.textContent('#when'), `Monday. ${of('taxi').title}`); for (let i = 0; i < 3; i++) { if (i) await on(p); await finish(p); }
   assert.equal(await p.textContent('#primary'), 'Next day'); await on(p); assert.equal(await p.evaluate(() => game.plan.day.title), 'The day after'); assert.equal(await p.evaluate(() => game.shift.points), 12); assert.deepEqual(p.errors, []); await p.close();
 });
 

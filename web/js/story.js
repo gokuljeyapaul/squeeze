@@ -35,6 +35,8 @@ export class Story {
     const repairs = now.dents * REPAIR, got = now.marks.reduce((x, y) => x + y, 0), kept = Math.max(0, now.pay - repairs); delete s.story[job]; s.days[day.id] = Math.max(got, s.days[day.id] ?? 0); s.earned = (s.earned ?? 0) + kept;
     return { last, day: { pay: now.pay, repairs, kept, marks: now.marks, got, of: day.legs.length * 3, legs: day.legs.length } };
   }
+  // A job's week, from its last Monday to this day, whichever packs they came in: marks won, out of all there were.
+  week(day) { const mine = this.days.filter(d => d.job === day.job), end = mine.findIndex(d => d.id === day.id), l = mine.slice(Math.max(0, mine.slice(0, end + 1).findLastIndex(d => d.on === 'Monday')), end + 1), got = l.map(d => this.save.days[d.id]); return got.some(g => g === undefined) ? null : { got: got.reduce((a, b) => a + b, 0), of: l.reduce((n, d) => n + d.legs.length * 3, 0) }; }
   // Take back the last finished drive, to drive it again.
   undo() { if (!this.was) return; [this.save.story, this.save.days, this.save.earned] = JSON.parse(this.was); this.was = null; }
 }

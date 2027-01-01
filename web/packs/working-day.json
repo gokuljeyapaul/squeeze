@@ -5,6 +5,7 @@
   {
    "id": "nine-to-five",
    "job": "commuter",
+   "on": "Monday",
    "title": "Nine to five",
    "seed": 3,
    "end": {
@@ -79,6 +80,7 @@
   {
    "id": "first-to-last",
    "job": "taxi",
+   "on": "Monday",
    "title": "First fare to last",
    "seed": 5,
    "end": {
@@ -167,6 +169,7 @@
   {
    "id": "depot-to-doorstep",
    "job": "courier",
+   "on": "Monday",
    "title": "Depot to doorstep",
    "seed": 2,
    "end": {
@@ -254,6 +257,7 @@
   {
    "id": "school-run",
    "job": "bus",
+   "on": "Monday",
    "title": "School run",
    "seed": 2,
    "end": {
@@ -333,6 +337,7 @@
   {
    "id": "twelve-hours",
    "job": "ambulance",
+   "on": "Monday",
    "title": "Twelve hours",
    "seed": 4,
    "end": {
@@ -414,6 +419,7 @@
   {
    "id": "there-and-back",
    "job": "lorry",
+   "on": "Monday",
    "title": "There and back",
    "seed": 2,
    "end": {
@@ -488,6 +494,7 @@
   {
    "id": "heavy-day",
    "job": "haul",
+   "on": "Monday",
    "title": "Heavy day",
    "seed": 1,
    "end": {
@@ -568,6 +575,7 @@
   {
    "id": "off-the-ship",
    "job": "transporter",
+   "on": "Monday",
    "title": "Off the ship",
    "seed": 1,
    "end": {

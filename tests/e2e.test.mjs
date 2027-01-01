@@ -30,7 +30,7 @@ const state = p => p.evaluate(() => game.state);
 describe('the game in Chromium', { concurrency: 2 }, () => {
 test('the menu says who you are today, lists every job and street, and Drive starts', async () => {
   const p = await open();
-  assert.match(await p.textContent('#when'), /^Today: \w/); assert.ok(await p.locator('#day li').count() >= 3, 'the drives of the day'); assert.match(await p.textContent('#role'), /driver|commuter|Courier/i); assert.ok((await p.textContent('#story')).length > 20);
+  assert.match(await p.textContent('#when'), /^Monday\. \w/); assert.ok(await p.locator('#day li').count() >= 3, 'the drives of the day'); assert.match(await p.textContent('#role'), /driver|commuter|Courier/i); assert.ok((await p.textContent('#story')).length > 20);
   assert.equal(await p.locator('.level').count(), 8 + pack.levels.length + 3);
   assert.ok((await p.textContent('#lesson')).length > 30, 'today’s lesson');
   await p.screenshot({ path: shots + 'menu.png' });

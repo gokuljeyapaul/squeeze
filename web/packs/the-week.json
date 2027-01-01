@@ -1,0 +1,2637 @@
+{
+ "id": "the-week",
+ "name": "The rest of the week",
+ "days": [
+  {
+   "id": "second-draft",
+   "job": "commuter",
+   "on": "Tuesday",
+   "title": "Second draft",
+   "seed": 3,
+   "end": {
+    "good": "They read it. All of it.",
+    "fair": "They read most of it.",
+    "rough": "They read the first page."
+   },
+   "legs": [
+    {
+     "at": "08:05",
+     "title": "By the pool",
+     "map": "town",
+     "weather": "clear",
+     "from": "10n",
+     "stops": [
+      "11e",
+      "1s"
+     ],
+     "pay": 30,
+     "story": "One small passenger today, with one enormous rucksack.",
+     "orders": [
+      "Drop the rucksack at the pool",
+      "Get to the office"
+     ],
+     "arrive": [
+      "Out they hop. Rucksack too.",
+      "Parked. Smile at reception."
+     ],
+     "done": "You’re in. The printer isn’t."
+    },
+    {
+     "at": "12:30",
+     "title": "The print shop",
+     "map": "town",
+     "weather": "rain",
+     "from": "1s",
+     "stops": [
+      "5w",
+      "7s"
+     ],
+     "pay": 45,
+     "story": "The office printer has given up. The client hasn’t.",
+     "orders": [
+      "Collect the printing",
+      "Get to the client"
+     ],
+     "arrive": [
+      "Forty pages, still warm.",
+      "Parked. Mind the puddle."
+     ],
+     "done": "They’d like one small change. To everything.",
+     "extra": 25
+    },
+    {
+     "at": "18:10",
+     "title": "Flowers, then home",
+     "map": "town",
+     "weather": "dusk",
+     "from": "7s",
+     "stops": [
+      "2s",
+      "fuel",
+      "10n"
+     ],
+     "pay": 25,
+     "story": "It’s an anniversary. You remembered at six.",
+     "orders": [
+      "Buy flowers at Rose Park",
+      "Drive home"
+     ],
+     "arrive": [
+      "The last bunch. Lucky.",
+      "Home. Act natural."
+     ],
+     "done": "The flowers worked. Mostly."
+    }
+   ]
+  },
+  {
+   "id": "change-of-plan",
+   "job": "commuter",
+   "on": "Wednesday",
+   "title": "Change of plan",
+   "seed": 3,
+   "end": {
+    "good": "Snow, a new plan, and you’re still smiling.",
+    "fair": "The plan changed. You didn’t skid.",
+    "rough": "It was that kind of Wednesday."
+   },
+   "legs": [
+    {
+     "at": "08:20",
+     "title": "Snow day",
+     "map": "town",
+     "weather": "snow",
+     "from": "10n",
+     "stops": [
+      "rest",
+      "1s"
+     ],
+     "pay": 35,
+     "story": "Everyone else is working from home.",
+     "orders": [
+      "Get to the office"
+     ],
+     "arrive": [
+      "Parked. Somewhere under there is a line."
+     ],
+     "done": "It’s you and the cleaner.",
+     "extra": 40
+    },
+    {
+     "at": "11:15",
+     "title": "Station pick-up",
+     "map": "town",
+     "weather": "snow",
+     "from": "1s",
+     "stops": [
+      "8s",
+      "7s"
+     ],
+     "pay": 45,
+     "story": "The client came by train. In those shoes.",
+     "orders": [
+      "Pick up the client at Station Row",
+      "Take them to their office"
+     ],
+     "arrive": [
+      "They’re in. So is some snow.",
+      "Out they go. Carefully."
+     ],
+     "done": "They’ve changed their mind again."
+    },
+    {
+     "at": "17:40",
+     "title": "Slow way home",
+     "map": "town",
+     "weather": "night",
+     "from": "7s",
+     "stops": [
+      "fuel",
+      "10n"
+     ],
+     "pay": 30,
+     "story": "It has stopped snowing. It’s thinking about freezing.",
+     "orders": [
+      "Drive home"
+     ],
+     "arrive": [
+      "Home. Boots off."
+     ],
+     "done": "Soup. Then the third draft."
+    }
+   ]
+  },
+  {
+   "id": "the-big-one",
+   "job": "commuter",
+   "on": "Thursday",
+   "title": "The big one",
+   "seed": 3,
+   "end": {
+    "good": "They said yes. They even clapped.",
+    "fair": "They said yes, with notes.",
+    "rough": "They said they’d call."
+   },
+   "legs": [
+    {
+     "at": "07:40",
+     "title": "The model",
+     "map": "town",
+     "weather": "wind",
+     "from": "10n",
+     "stops": [
+      "11e",
+      "1s"
+     ],
+     "pay": 40,
+     "story": "A cardboard model is waiting at South Tower. Cardboard. In this wind.",
+     "orders": [
+      "Collect the model",
+      "Get to the office"
+     ],
+     "arrive": [
+      "Two people to lift it. Or one gust.",
+      "Parked. Hold on to the lid."
+     ],
+     "done": "The model made it. So did your hair, almost."
+    },
+    {
+     "at": "10:30",
+     "title": "The presentation",
+     "map": "town",
+     "weather": "wind",
+     "from": "1s",
+     "stops": [
+      "7s"
+     ],
+     "pay": 60,
+     "story": "Everything since Monday was for this.",
+     "orders": [
+      "Get to the client"
+     ],
+     "arrive": [
+      "Deep breath. In you go."
+     ],
+     "done": "They like it. They want to start on Monday."
+    },
+    {
+     "at": "16:45",
+     "title": "The long way",
+     "map": "town",
+     "weather": "clear",
+     "from": "7s",
+     "stops": [
+      "1n",
+      "rest",
+      "10n"
+     ],
+     "pay": 35,
+     "story": "Tell the office, then take the evening slowly.",
+     "orders": [
+      "Share the good news at the office",
+      "Drive home"
+     ],
+     "arrive": [
+      "There was cake. There’s less now.",
+      "Home. Early, even."
+     ],
+     "done": "Nobody needs a fourth draft."
+    }
+   ]
+  },
+  {
+   "id": "half-day",
+   "job": "commuter",
+   "on": "Friday",
+   "title": "Half day",
+   "seed": 3,
+   "end": {
+    "good": "The cabin has no signal. Perfect.",
+    "fair": "You’re there. The week isn’t.",
+    "rough": "You forgot the key. It’s under the stone."
+   },
+   "legs": [
+    {
+     "at": "08:10",
+     "title": "Cake run",
+     "map": "town",
+     "weather": "clear",
+     "from": "10n",
+     "stops": [
+      "3s",
+      "1s"
+     ],
+     "pay": 35,
+     "story": "It’s your turn to bring the cake. Three layers.",
+     "orders": [
+      "Collect the cake at Baker Row",
+      "Get to the office"
+     ],
+     "arrive": [
+      "Three layers. Seat belt on.",
+      "Parked. Cake level."
+     ],
+     "done": "It lasted nine minutes."
+    },
+    {
+     "at": "13:00",
+     "title": "Out by lunch",
+     "map": "town",
+     "weather": "clear",
+     "twist": "jam",
+     "from": "1s",
+     "stops": [
+      "fuel",
+      "10n"
+     ],
+     "pay": 25,
+     "story": "Half the city had the same idea.",
+     "orders": [
+      "Go home and pack"
+     ],
+     "arrive": [
+      "Bags in. Did you pack the kettle?"
+     ],
+     "done": "Kettle packed. Mountains next."
+    },
+    {
+     "at": "15:30",
+     "title": "To the cabin",
+     "map": "pass",
+     "weather": "dusk",
+     "twist": "cows",
+     "from": "bottom",
+     "stops": [
+      "mid",
+      "top"
+     ],
+     "pay": 45,
+     "story": "No meeting at the top of this road.",
+     "orders": [
+      "Stop for the view",
+      "Get to the cabin"
+     ],
+     "arrive": [
+      "Worth stopping for. Two minutes.",
+      "Parked. Listen to that. Nothing."
+     ],
+     "done": "Kettle on. See you Monday."
+    }
+   ],
+   "week": {
+    "good": "Five days, and the car looks new. They’d like you to run the next one.",
+    "fair": "You got the yes. The car got some stories.",
+    "rough": "You got through it. The bus has a stop outside, you know."
+   }
+  },
+  {
+   "id": "the-dog-again",
+   "job": "taxi",
+   "on": "Tuesday",
+   "title": "The dog again",
+   "seed": 5,
+   "end": {
+    "good": "The dog has given you five stars.",
+    "fair": "The dog enjoyed it. That’s most of the seats.",
+    "rough": "The dog would rather walk."
+   },
+   "legs": [
+    {
+     "at": "08:15",
+     "title": "Two regulars",
+     "map": "town",
+     "weather": "clear",
+     "from": "5n",
+     "stops": [
+      "2w",
+      "7n"
+     ],
+     "pay": 35,
+     "story": "Rose Park again. They’ve brought the dog again.",
+     "orders": [
+      "Pick up at Rose Park",
+      "Drop them at Court Offices"
+     ],
+     "arrive": [
+      "In they get. Front paws first.",
+      "Out they go. A good boy."
+     ],
+     "done": "There’s a biscuit on the back seat."
+    },
+    {
+     "at": "13:00",
+     "title": "Matinee",
+     "map": "town",
+     "weather": "mist",
+     "from": "7n",
+     "stops": [
+      "0s",
+      "11n",
+      "rest"
+     ],
+     "pay": 45,
+     "story": "Two aunts, one theatre, no sense of urgency.",
+     "orders": [
+      "Pick up at Mill Row",
+      "Drop them at South Tower"
+     ],
+     "arrive": [
+      "They’re in. Eventually.",
+      "They’re out. Eventually."
+     ],
+     "done": "They’ve asked for you again on Wednesday."
+    },
+    {
+     "at": "21:30",
+     "title": "Home, boy",
+     "map": "town",
+     "weather": "night",
+     "from": "rest",
+     "stops": [
+      "9w",
+      "2w",
+      "fuel"
+     ],
+     "pay": 45,
+     "story": "You know who it is before the phone rings.",
+     "orders": [
+      "Pick up at Lower Park",
+      "Drop them at Rose Park"
+     ],
+     "arrive": [
+      "Wet paws. Very wet paws.",
+      "Night night."
+     ],
+     "done": "The biscuit’s gone. So is the smell, nearly."
+    }
+   ]
+  },
+  {
+   "id": "a-wedding",
+   "job": "taxi",
+   "on": "Wednesday",
+   "title": "A wedding",
+   "seed": 5,
+   "end": {
+    "good": "The bride was on time. Nobody knew what to do.",
+    "fair": "They’re married. That was the main thing.",
+    "rough": "There’ll be a story about the taxi in the speech."
+   },
+   "legs": [
+    {
+     "at": "10:30",
+     "title": "The bride",
+     "map": "town",
+     "weather": "clear",
+     "from": "5n",
+     "stops": [
+      "10s",
+      "9e"
+     ],
+     "pay": 55,
+     "story": "White dress, white ribbon. No sudden moves.",
+     "orders": [
+      "Pick up the bride at Garden Row",
+      "Take her to Lower Park"
+     ],
+     "arrive": [
+      "The dress is in. All of it.",
+      "Door first, then dress."
+     ],
+     "done": "She tipped with a flower."
+    },
+    {
+     "at": "13:45",
+     "title": "The aunts",
+     "map": "town",
+     "weather": "clear",
+     "from": "9e",
+     "stops": [
+      "11n",
+      "1w",
+      "rest"
+     ],
+     "pay": 50,
+     "story": "The aunts are late. The aunts are always late.",
+     "orders": [
+      "Pick up the aunts at South Tower",
+      "Take them to Quay Offices"
+     ],
+     "arrive": [
+      "Both hats fit. Barely.",
+      "They’ve spotted the buffet."
+     ],
+     "done": "One of them left a hat."
+    },
+    {
+     "at": "22:30",
+     "title": "The honeymoon",
+     "map": "pass",
+     "weather": "night",
+     "from": "bottom",
+     "stops": [
+      "low",
+      "top"
+     ],
+     "pay": 75,
+     "story": "Tin cans on the back. A hotel at the top.",
+     "orders": [
+      "Pick up the happy couple",
+      "Take them to the hotel"
+     ],
+     "arrive": [
+      "In they get. Confetti everywhere.",
+      "They’re asleep. Gently now."
+     ],
+     "done": "You’ll find confetti until spring."
+    }
+   ]
+  },
+  {
+   "id": "everyone-is-late",
+   "job": "taxi",
+   "on": "Thursday",
+   "title": "Everyone is late",
+   "seed": 5,
+   "end": {
+    "good": "Everyone was late. None of it was your doing.",
+    "fair": "Most of them made it.",
+    "rough": "Somebody missed a train. Somebody mentioned it."
+   },
+   "legs": [
+    {
+     "at": "07:45",
+     "title": "The early train",
+     "map": "town",
+     "weather": "rain",
+     "twist": "jam",
+     "from": "5n",
+     "stops": [
+      "7n",
+      "8s"
+     ],
+     "pay": 45,
+     "story": "One train, one suitcase, twelve minutes.",
+     "orders": [
+      "Pick up at Court Offices",
+      "Get them to Station Row"
+     ],
+     "arrive": [
+      "The suitcase sat in the front.",
+      "They’re running. It’s fine."
+     ],
+     "done": "The train was late too."
+    },
+    {
+     "at": "12:20",
+     "title": "The interview",
+     "map": "town",
+     "weather": "storm",
+     "from": "8s",
+     "stops": [
+      "10w",
+      "4s",
+      "fuel"
+     ],
+     "pay": 50,
+     "story": "They’re practising answers in the back. So are you.",
+     "orders": [
+      "Pick up at Garden Row",
+      "Drop them at North Tower"
+     ],
+     "arrive": [
+      "They’re in. Tie slightly left.",
+      "Good luck. Tie’s fine."
+     ],
+     "done": "They’ll need a lift home later."
+    },
+    {
+     "at": "18:30",
+     "title": "Good news",
+     "map": "town",
+     "weather": "rain",
+     "from": "fuel",
+     "stops": [
+      "4n",
+      "10w",
+      "rest"
+     ],
+     "pay": 50,
+     "story": "They got the job. They’re telling everyone.",
+     "orders": [
+      "Pick up the new boss",
+      "Take them home"
+     ],
+     "arrive": [
+      "In they get, still talking.",
+      "Out they go, still talking."
+     ],
+     "done": "You’ve been offered a job. You have one."
+    }
+   ]
+  },
+  {
+   "id": "friday-night",
+   "job": "taxi",
+   "on": "Friday",
+   "title": "Friday night",
+   "seed": 5,
+   "end": {
+    "good": "Every seat belted, every joke laughed at.",
+    "fair": "They sang. You survived.",
+    "rough": "One of them sang. Then one of them didn’t."
+   },
+   "legs": [
+    {
+     "at": "18:00",
+     "title": "Out on the town",
+     "map": "town",
+     "weather": "dusk",
+     "twist": "jam",
+     "from": "5n",
+     "stops": [
+      "0w",
+      "2s"
+     ],
+     "pay": 45,
+     "story": "Four friends, one taxi, several opinions on music.",
+     "orders": [
+      "Pick up at Mill Row",
+      "Drop them at Rose Park"
+     ],
+     "arrive": [
+      "Four in. One playlist.",
+      "Out they go. Ears ringing."
+     ],
+     "done": "They’ve saved your number."
+    },
+    {
+     "at": "21:15",
+     "title": "The singer",
+     "map": "town",
+     "weather": "rain",
+     "from": "2s",
+     "stops": [
+      "6w",
+      "11e",
+      "rest"
+     ],
+     "pay": 55,
+     "story": "A real singer. She’s resting her voice. You should too.",
+     "orders": [
+      "Pick up at Timber Yard",
+      "Get her to South Tower"
+     ],
+     "arrive": [
+      "In she gets. Not a word.",
+      "She hummed. Actually hummed."
+     ],
+     "done": "There’s a signed napkin on the dashboard."
+    },
+    {
+     "at": "23:50",
+     "title": "One last walk",
+     "map": "town",
+     "weather": "night",
+     "from": "rest",
+     "stops": [
+      "9w",
+      "2w",
+      "5n"
+     ],
+     "pay": 65,
+     "story": "One more, at Lower Park. You brought a biscuit.",
+     "orders": [
+      "Pick up at Lower Park",
+      "Drop them at Rose Park",
+      "Drive yourself home"
+     ],
+     "arrive": [
+      "In they get. Tail going.",
+      "Good boy. See you Monday.",
+      "Home. Meter off."
+     ],
+     "done": "Five stars. Four paws."
+    }
+   ],
+   "week": {
+    "good": "Five days, one dog, one bride. The city waves at you now.",
+    "fair": "A good week. There’s confetti in the vents.",
+    "rough": "The week’s over. The dog still likes you."
+   }
+  },
+  {
+   "id": "it-hums-again",
+   "job": "courier",
+   "on": "Tuesday",
+   "title": "It hums again",
+   "seed": 2,
+   "end": {
+    "good": "All delivered but one. You know which one.",
+    "fair": "Delivered. The truck smells of someone’s curry.",
+    "rough": "One box is now two boxes."
+   },
+   "legs": [
+    {
+     "at": "08:00",
+     "title": "Back on the shelf",
+     "map": "town",
+     "weather": "mist",
+     "from": "0w",
+     "stops": [
+      "6s",
+      "4w",
+      "1n"
+     ],
+     "pay": 40,
+     "story": "It was quiet all night. Then you picked it up.",
+     "orders": [
+      "Load up at the depot",
+      "Deliver to North Tower",
+      "Deliver to Quay Offices"
+     ],
+     "arrive": [
+      "Four boxes, and the humming one.",
+      "Doorbell. Photo. Gone.",
+      "Reception has a shelf for these."
+     ],
+     "done": "Two down. It’s humming a tune now."
+    },
+    {
+     "at": "12:30",
+     "title": "Wrong Garden Row",
+     "map": "town",
+     "weather": "clear",
+     "from": "1n",
+     "stops": [
+      "rest",
+      "10e",
+      "11s"
+     ],
+     "pay": 50,
+     "story": "The label says Garden Row. It doesn’t say which door.",
+     "orders": [
+      "Try the humming one at Garden Row",
+      "Deliver to South Tower"
+     ],
+     "arrive": [
+      "They’ve never heard of it. They can hear it.",
+      "Signed for with a flourish."
+     ],
+     "done": "It’s still with you."
+    },
+    {
+     "at": "17:00",
+     "title": "Return to sender",
+     "map": "town",
+     "weather": "dusk",
+     "from": "11s",
+     "stops": [
+      "7s",
+      "fuel",
+      "6s"
+     ],
+     "pay": 40,
+     "story": "The sender is at Court Offices. The sender has moved.",
+     "orders": [
+      "Ask at Court Offices",
+      "Back to the depot"
+     ],
+     "arrive": [
+      "Empty office. One plant.",
+      "Unloaded. Almost everything."
+     ],
+     "done": "You’ve given it a name. That was a mistake."
+    }
+   ]
+  },
+  {
+   "id": "a-forwarding-address",
+   "job": "courier",
+   "on": "Wednesday",
+   "title": "A forwarding address",
+   "seed": 2,
+   "end": {
+    "good": "Up, down, and nothing broken.",
+    "fair": "It went up the mountain. It came back.",
+    "rough": "The mountain won some of those boxes."
+   },
+   "legs": [
+    {
+     "at": "07:50",
+     "title": "Heavy post",
+     "map": "town",
+     "weather": "rain",
+     "from": "0w",
+     "stops": [
+      "6s",
+      "5n",
+      "9s"
+     ],
+     "pay": 40,
+     "story": "Kettlebells. Somebody ordered kettlebells by post.",
+     "orders": [
+      "Load up at the depot",
+      "Deliver to Canal Row",
+      "Deliver to Lower Park"
+     ],
+     "arrive": [
+      "The truck sat down a little.",
+      "They’re stronger than you.",
+      "Left behind the bin. Dry side."
+     ],
+     "done": "The truck’s standing up straight again."
+    },
+    {
+     "at": "11:30",
+     "title": "Up the mountain",
+     "map": "pass",
+     "weather": "rain",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "mid",
+      "top"
+     ],
+     "pay": 65,
+     "story": "A new address for the humming one. It’s at the top.",
+     "orders": [
+      "Deliver to the viewpoint",
+      "Deliver to the last house"
+     ],
+     "arrive": [
+      "Doorbell. Echo. Gone.",
+      "Nobody home. A note says try the village."
+     ],
+     "done": "The note was very polite."
+    },
+    {
+     "at": "15:40",
+     "title": "Down again",
+     "map": "pass",
+     "weather": "mist",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 55,
+     "story": "You, the fog and a faint hum.",
+     "orders": [
+      "Try the village"
+     ],
+     "arrive": [
+      "They’re on holiday until Friday."
+     ],
+     "done": "Friday, then. You can both wait."
+    }
+   ]
+  },
+  {
+   "id": "the-snow-round",
+   "job": "courier",
+   "on": "Thursday",
+   "title": "The snow round",
+   "seed": 2,
+   "end": {
+    "good": "Every doorstep found under every snowdrift.",
+    "fair": "Delivered. Some doorsteps were guesses.",
+    "rough": "The snow has one of your boxes. It’ll be back in spring."
+   },
+   "legs": [
+    {
+     "at": "08:15",
+     "title": "Cold start",
+     "map": "town",
+     "weather": "snow",
+     "from": "0w",
+     "stops": [
+      "6s",
+      "2w",
+      "4s"
+     ],
+     "pay": 45,
+     "story": "Six parcels, one shovel.",
+     "orders": [
+      "Load up at the depot",
+      "Deliver to Rose Park",
+      "Deliver to North Tower"
+     ],
+     "arrive": [
+      "The humming one has the warm seat.",
+      "Left with a snowman.",
+      "Signed for in mittens."
+     ],
+     "done": "Your footprints are the only ones."
+    },
+    {
+     "at": "12:45",
+     "title": "Hot soup, quickly",
+     "map": "town",
+     "weather": "snow",
+     "from": "4s",
+     "stops": [
+      "3s",
+      "10n",
+      "9w"
+     ],
+     "pay": 55,
+     "story": "Soup for Garden Row. It’s warm for twenty minutes.",
+     "orders": [
+      "Collect the soup at Baker Row",
+      "Deliver the soup",
+      "Deliver to Lower Park"
+     ],
+     "arrive": [
+      "Lids on. Most of them.",
+      "Still steaming.",
+      "Doorbell. Photo. Gone."
+     ],
+     "done": "There was a spare soup. Was."
+    },
+    {
+     "at": "16:50",
+     "title": "Early dark",
+     "map": "town",
+     "weather": "night",
+     "from": "9w",
+     "stops": [
+      "0s",
+      "rest",
+      "6s"
+     ],
+     "pay": 45,
+     "story": "One door left, then the heater.",
+     "orders": [
+      "Deliver to Mill Row",
+      "Back to the depot"
+     ],
+     "arrive": [
+      "Left with the cat. The same cat.",
+      "Unloaded. Hands thawing."
+     ],
+     "done": "It hums along with the heater."
+    }
+   ]
+  },
+  {
+   "id": "what-was-in-it",
+   "job": "courier",
+   "on": "Friday",
+   "title": "What was in it",
+   "seed": 2,
+   "end": {
+    "good": "A toothbrush. It was a toothbrush all week.",
+    "fair": "A toothbrush, slightly chipped.",
+    "rough": "It was a toothbrush. It doesn’t hum any more."
+   },
+   "legs": [
+    {
+     "at": "08:00",
+     "title": "Friday’s five",
+     "map": "town",
+     "weather": "clear",
+     "from": "0w",
+     "stops": [
+      "6s",
+      "7w",
+      "1s"
+     ],
+     "pay": 45,
+     "story": "They’re back from holiday today. It knows.",
+     "orders": [
+      "Load up at the depot",
+      "Deliver to Court Offices",
+      "Deliver to Quay Offices"
+     ],
+     "arrive": [
+      "It’s humming louder. Excited, probably.",
+      "The plant’s still there.",
+      "Reception says hello. To the box."
+     ],
+     "done": "Nearly time."
+    },
+    {
+     "at": "12:00",
+     "title": "The last round",
+     "map": "town",
+     "weather": "wind",
+     "from": "1s",
+     "stops": [
+      "fuel",
+      "5e",
+      "11n"
+     ],
+     "pay": 50,
+     "story": "Two doors, then the one that matters.",
+     "orders": [
+      "Deliver to Canal Row",
+      "Deliver to South Tower"
+     ],
+     "arrive": [
+      "Caught it before the wind did.",
+      "Doorbell. Photo. Gone."
+     ],
+     "done": "One left. You know which."
+    },
+    {
+     "at": "15:30",
+     "title": "Special delivery",
+     "map": "pass",
+     "weather": "dusk",
+     "twist": "cows",
+     "from": "bottom",
+     "stops": [
+      "low",
+      "top"
+     ],
+     "pay": 80,
+     "story": "Somebody has come home to the top of the mountain.",
+     "orders": [
+      "Buy it some new batteries",
+      "Deliver the humming one"
+     ],
+     "arrive": [
+      "Two batteries. Seems fair.",
+      "They opened it. It’s a toothbrush."
+     ],
+     "done": "It’s quiet in the truck. You don’t like it."
+    }
+   ],
+   "week": {
+    "good": "Every parcel, every day, and one very clean customer.",
+    "fair": "A week of doorsteps. Only the cat kept count.",
+    "rough": "They got their parcels. You got the exercise."
+   }
+  },
+  {
+   "id": "one-glove",
+   "job": "bus",
+   "on": "Tuesday",
+   "title": "One glove",
+   "seed": 2,
+   "end": {
+    "good": "Forty home, and a song with a second verse.",
+    "fair": "All home. The glove has a shelf now.",
+    "rough": "All home, a bit faster than they’d like."
+   },
+   "legs": [
+    {
+     "at": "07:30",
+     "title": "Whose glove?",
+     "map": "town",
+     "weather": "clear",
+     "from": "6s",
+     "stops": [
+      "0s",
+      "4e",
+      "9n"
+     ],
+     "pay": 40,
+     "story": "One blue glove on the dashboard. Nobody owns up.",
+     "orders": [
+      "First stop",
+      "Second stop",
+      "Take them to school"
+     ],
+     "arrive": [
+      "Is it yours? No. In they come.",
+      "Is it yours? Also no.",
+      "Off they go. Gloveless."
+     ],
+     "done": "Forty children, seventy-nine gloves."
+    },
+    {
+     "at": "11:00",
+     "title": "To the workshop",
+     "map": "town",
+     "weather": "clear",
+     "from": "9n",
+     "stops": [
+      "fuel",
+      "6n"
+     ],
+     "pay": 25,
+     "story": "A squeak at the back. Not a child this time.",
+     "orders": [
+      "Take the bus to Timber Yard"
+     ],
+     "arrive": [
+      "They’ve found the squeak. It was a toy duck."
+     ],
+     "done": "The duck has a seat now."
+    },
+    {
+     "at": "15:15",
+     "title": "A second verse",
+     "map": "town",
+     "weather": "rain",
+     "from": "6n",
+     "stops": [
+      "9n",
+      "1w",
+      "0s"
+     ],
+     "pay": 45,
+     "story": "They’ve learned another verse.",
+     "orders": [
+      "Pick them up from school",
+      "First stop home",
+      "Last stop"
+     ],
+     "arrive": [
+      "In they come. Verse one.",
+      "Mind the step. Verse two.",
+      "All off. Silence. Then a quack."
+     ],
+     "done": "You know all the words now."
+    }
+   ]
+  },
+  {
+   "id": "swimming-day",
+   "job": "bus",
+   "on": "Wednesday",
+   "title": "Swimming day",
+   "seed": 2,
+   "end": {
+    "good": "Everyone’s dry, home and counted twice.",
+    "fair": "Everyone’s home. Damp, but home.",
+    "rough": "Everyone’s home. So is some of the pool."
+   },
+   "legs": [
+    {
+     "at": "07:40",
+     "title": "Forty towels",
+     "map": "town",
+     "weather": "rain",
+     "from": "6s",
+     "stops": [
+      "4e",
+      "0s",
+      "9n"
+     ],
+     "pay": 40,
+     "story": "Somebody’s already wearing goggles.",
+     "orders": [
+      "First stop",
+      "Second stop",
+      "Take them to school"
+     ],
+     "arrive": [
+      "In they come. Armbands on.",
+      "In they come. Goggles fogged.",
+      "Off they go. Same time again at ten."
+     ],
+     "done": "They’ve left one flipper."
+    },
+    {
+     "at": "10:00",
+     "title": "To the pool",
+     "map": "town",
+     "weather": "rain",
+     "from": "9n",
+     "stops": [
+      "11n",
+      "rest"
+     ],
+     "pay": 35,
+     "story": "The pool is at South Tower. They’re ready. You’re not.",
+     "orders": [
+      "Take them to the pool"
+     ],
+     "arrive": [
+      "Off they go. Do not run."
+     ],
+     "done": "Two hours of quiet. Dripping quiet."
+    },
+    {
+     "at": "14:45",
+     "title": "Wet hair",
+     "map": "town",
+     "weather": "mist",
+     "from": "rest",
+     "stops": [
+      "11n",
+      "9n",
+      "1w"
+     ],
+     "pay": 45,
+     "story": "The windows have steamed up from the inside.",
+     "orders": [
+      "Collect them from the pool",
+      "Drop the teachers at school",
+      "Last stop home"
+     ],
+     "arrive": [
+      "In they come. Squelching.",
+      "Teachers off. They look tired.",
+      "All off. Seats soaked."
+     ],
+     "done": "The heater’s on full until Thursday."
+    }
+   ]
+  },
+  {
+   "id": "snow-rules",
+   "job": "bus",
+   "on": "Thursday",
+   "title": "Snow rules",
+   "seed": 2,
+   "end": {
+    "good": "Not one slide. The children are disappointed.",
+    "fair": "Everyone home. One snowman on the roof.",
+    "rough": "The brakes have asked for a word."
+   },
+   "legs": [
+    {
+     "at": "07:20",
+     "title": "Extra early",
+     "map": "town",
+     "weather": "snow",
+     "from": "6s",
+     "stops": [
+      "0s",
+      "4e",
+      "9n"
+     ],
+     "pay": 50,
+     "story": "The school is open. The children can’t believe it.",
+     "orders": [
+      "First stop",
+      "Second stop",
+      "Take them to school"
+     ],
+     "arrive": [
+      "In they come, slowly. Mittens.",
+      "In they come. Snow too.",
+      "Off they go. Straight into a snowball."
+     ],
+     "done": "Forty children. Roughly forty scarves."
+    },
+    {
+     "at": "11:45",
+     "title": "Thaw out",
+     "map": "town",
+     "weather": "snow",
+     "from": "9n",
+     "stops": [
+      "fuel",
+      "rest"
+     ],
+     "pay": 25,
+     "story": "Diesel first, then tea. Same pump, different cup.",
+     "orders": [],
+     "arrive": [],
+     "done": "Warm hands. Cold windscreen."
+    },
+    {
+     "at": "15:00",
+     "title": "Gently home",
+     "map": "town",
+     "weather": "dusk",
+     "from": "rest",
+     "stops": [
+      "9n",
+      "1w",
+      "0s"
+     ],
+     "pay": 50,
+     "story": "They’ve made you a snowman. It’s on the front seat.",
+     "orders": [
+      "Pick them up from school",
+      "First stop home",
+      "Last stop"
+     ],
+     "arrive": [
+      "In they come. Pink noses.",
+      "Mind the ice.",
+      "All off. The snowman’s staying."
+     ],
+     "done": "The snowman’s getting shorter."
+    }
+   ]
+  },
+  {
+   "id": "the-school-trip",
+   "job": "bus",
+   "on": "Friday",
+   "title": "The school trip",
+   "seed": 2,
+   "end": {
+    "good": "Everyone up, everyone down, glove found.",
+    "fair": "A day out, and everyone came back.",
+    "rough": "A day out. They’ll draw pictures of the bends."
+   },
+   "legs": [
+    {
+     "at": "08:30",
+     "title": "All aboard",
+     "map": "town",
+     "weather": "clear",
+     "from": "6s",
+     "stops": [
+      "9n",
+      "rest"
+     ],
+     "pay": 35,
+     "story": "Packed lunches. Most are gone before the first bend.",
+     "orders": [
+      "Pick them up from school"
+     ],
+     "arrive": [
+      "In they come. Counted. Counted again."
+     ],
+     "done": "Coats, lunches, duck. Ready."
+    },
+    {
+     "at": "10:00",
+     "title": "Up the mountain",
+     "map": "pass",
+     "weather": "clear",
+     "from": "bottom",
+     "stops": [
+      "mid",
+      "top"
+     ],
+     "pay": 65,
+     "story": "Eleven metres of bus, four hairpins, one sick bag.",
+     "orders": [
+      "Stop for the view",
+      "Take them to the summit"
+     ],
+     "arrive": [
+      "Out they get. In they get. Forty.",
+      "Off they go. There’s a cow."
+     ],
+     "done": "They’ve named the cow. Of course they have."
+    },
+    {
+     "at": "14:30",
+     "title": "Down and home",
+     "map": "pass",
+     "weather": "clear",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "mid",
+      "top"
+     ],
+     "pay": 65,
+     "story": "Muddy boots, sleepy heads.",
+     "orders": [
+      "Stop and count them",
+      "Bring them down to the village"
+     ],
+     "arrive": [
+      "Forty. And one glove. A blue one.",
+      "All off. Somebody waved with two gloves."
+     ],
+     "done": "It was in the lunch box. All week."
+    }
+   ],
+   "week": {
+    "good": "Five days, forty children, one glove back on one hand. They made you a card.",
+    "fair": "A good week. The song’s on your side now.",
+    "rough": "The week’s over. The duck would like a word."
+   }
+  },
+  {
+   "id": "frequent-flyer",
+   "job": "ambulance",
+   "on": "Tuesday",
+   "title": "Frequent flyer",
+   "seed": 4,
+   "end": {
+    "good": "All well. He’s promised to stay indoors.",
+    "fair": "All well. He’s keeping the stick.",
+    "rough": "All well, in the end. Breathe out."
+   },
+   "legs": [
+    {
+     "at": "07:30",
+     "title": "The same ankle",
+     "map": "town",
+     "weather": "clear",
+     "from": "4n",
+     "stops": [
+      "2w",
+      "4n"
+     ],
+     "pay": 50,
+     "story": "The walker with the bad ankle. He’s been walking.",
+     "orders": [
+      "Reach the patient",
+      "Get them to hospital"
+     ],
+     "arrive": [
+      "He says hello. He remembers you.",
+      "Handed over. Stick too."
+     ],
+     "done": "They’ve kept his bed warm."
+    },
+    {
+     "at": "13:10",
+     "title": "A bee, a hedge",
+     "map": "town",
+     "weather": "wind",
+     "from": "4n",
+     "stops": [
+      "10w",
+      "fuel",
+      "4n"
+     ],
+     "pay": 55,
+     "story": "A bee at Garden Row. The bee’s fine.",
+     "orders": [
+      "Reach the patient",
+      "Get them to hospital"
+     ],
+     "arrive": [
+      "Patient on board. Large thumb.",
+      "Handed over. Smaller thumb."
+     ],
+     "done": "The hedge was half trimmed."
+    },
+    {
+     "at": "21:40",
+     "title": "Late kitchen",
+     "map": "town",
+     "weather": "rain",
+     "from": "4n",
+     "stops": [
+      "5e",
+      "4n"
+     ],
+     "pay": 55,
+     "story": "Canal Row. Somebody argued with a tin of beans.",
+     "orders": [
+      "Reach the patient",
+      "Get them to hospital"
+     ],
+     "arrive": [
+      "Patient on board. And the tin.",
+      "Handed over. They opened the tin."
+     ],
+     "done": "Beans, in the end, for everyone."
+    }
+   ]
+  },
+  {
+   "id": "going-home",
+   "job": "ambulance",
+   "on": "Wednesday",
+   "title": "Going home",
+   "seed": 4,
+   "end": {
+    "good": "Smooth enough to sleep through. She did.",
+    "fair": "Everyone home. One small complaint, very loud.",
+    "rough": "She woke up. So did the street."
+   },
+   "legs": [
+    {
+     "at": "09:00",
+     "title": "One day old",
+     "map": "town",
+     "weather": "clear",
+     "from": "4n",
+     "stops": [
+      "10e",
+      "rest"
+     ],
+     "pay": 55,
+     "story": "Monday’s baby is going home. No siren today.",
+     "orders": [
+      "Take them home to Garden Row"
+     ],
+     "arrive": [
+      "Home. All three of them."
+     ],
+     "done": "She’s called Station. They’re still deciding."
+    },
+    {
+     "at": "14:20",
+     "title": "Lunch, interrupted",
+     "map": "town",
+     "weather": "mist",
+     "twist": "jam",
+     "from": "rest",
+     "stops": [
+      "7w",
+      "4n"
+     ],
+     "pay": 60,
+     "story": "A fainting at Court Offices. The verdict can wait.",
+     "orders": [
+      "Reach the patient",
+      "Get them to hospital"
+     ],
+     "arrive": [
+      "Patient on board. Wig too.",
+      "Handed over. Court adjourned."
+     ],
+     "done": "Your sandwich is where you left it."
+    },
+    {
+     "at": "22:20",
+     "title": "The long dark",
+     "map": "pass",
+     "weather": "night",
+     "from": "bottom",
+     "stops": [
+      "mid",
+      "top"
+     ],
+     "pay": 75,
+     "story": "A shepherd at the viewpoint. The sheep rang it in.",
+     "orders": [
+      "Reach the patient",
+      "Get them to the clinic"
+     ],
+     "arrive": [
+      "Patient on board. The dog insisted.",
+      "Handed over. Dog too."
+     ],
+     "done": "The sheep are fine. Somebody’s counting them."
+    }
+   ]
+  },
+  {
+   "id": "black-ice",
+   "job": "ambulance",
+   "on": "Thursday",
+   "title": "Black ice",
+   "seed": 4,
+   "end": {
+    "good": "Three calls on ice, and not one slide.",
+    "fair": "Everyone’s safe. It wasn’t pretty.",
+    "rough": "You arrived. Sideways counts."
+   },
+   "legs": [
+    {
+     "at": "07:10",
+     "title": "Everyone slipped",
+     "map": "town",
+     "weather": "snow",
+     "from": "4n",
+     "stops": [
+      "11n",
+      "4n"
+     ],
+     "pay": 60,
+     "story": "The steps at South Tower are an ice rink now.",
+     "orders": [
+      "Reach the patient",
+      "Get them to hospital"
+     ],
+     "arrive": [
+      "Patient on board. Skates were not involved.",
+      "Handed over."
+     ],
+     "done": "That’s one. The phone’s ringing.",
+     "extra": 50
+    },
+    {
+     "at": "12:50",
+     "title": "The snowball",
+     "map": "town",
+     "weather": "snow",
+     "from": "4n",
+     "stops": [
+      "9n",
+      "rest",
+      "4n"
+     ],
+     "pay": 60,
+     "story": "A teacher, a snowball, forty witnesses.",
+     "orders": [
+      "Reach the school",
+      "Get them to hospital"
+     ],
+     "arrive": [
+      "Patient on board. She’s laughing.",
+      "Handed over. Nobody saw who threw it."
+     ],
+     "done": "It was an excellent throw.",
+     "extra": 45
+    },
+    {
+     "at": "20:30",
+     "title": "Over the top",
+     "map": "pass",
+     "weather": "snow",
+     "from": "bottom",
+     "stops": [
+      "high",
+      "top"
+     ],
+     "pay": 80,
+     "story": "The clinic needs blood by nine. You have it.",
+     "orders": [
+      "Collect the nurse at the lay-by",
+      "Get to the clinic"
+     ],
+     "arrive": [
+      "She’s in. Box on her knees.",
+      "Handed over. With time to spare."
+     ],
+     "done": "Somebody up here is going to be fine."
+    }
+   ]
+  },
+  {
+   "id": "nobody-says-quiet",
+   "job": "ambulance",
+   "on": "Friday",
+   "title": "Nobody says quiet",
+   "seed": 4,
+   "end": {
+    "good": "Quiet. There. You can say it now.",
+    "fair": "A Friday like other Fridays.",
+    "rough": "You said it, didn’t you?"
+   },
+   "legs": [
+    {
+     "at": "07:00",
+     "title": "Too calm",
+     "map": "town",
+     "weather": "clear",
+     "from": "4n",
+     "stops": [
+      "rest",
+      "4n"
+     ],
+     "pay": 35,
+     "story": "No calls. Nobody mentions it.",
+     "orders": [
+      "Back to base"
+     ],
+     "arrive": [
+      "Nothing. Don’t say it."
+     ],
+     "done": "Somebody nearly said it."
+    },
+    {
+     "at": "15:30",
+     "title": "Somebody said it",
+     "map": "town",
+     "weather": "storm",
+     "twist": "jam",
+     "from": "4n",
+     "stops": [
+      "11w",
+      "4n"
+     ],
+     "pay": 65,
+     "story": "A ladder at South Tower, and a storm on top.",
+     "orders": [
+      "Reach the patient",
+      "Get them to hospital"
+     ],
+     "arrive": [
+      "Patient on board. Ladder stayed up.",
+      "Handed over. Soaked, but fine."
+     ],
+     "done": "The new doctor said it. He knows now."
+    },
+    {
+     "at": "23:00",
+     "title": "Last of the week",
+     "map": "town",
+     "weather": "night",
+     "from": "4n",
+     "stops": [
+      "2n",
+      "4n",
+      "fuel"
+     ],
+     "pay": 65,
+     "story": "Rose Park. You know that ankle.",
+     "orders": [
+      "Reach the walker",
+      "Get him to hospital"
+     ],
+     "arrive": [
+      "He’s brought you a cake.",
+      "Handed over. Cake kept."
+     ],
+     "done": "Tank full, cake gone.",
+     "extra": 20
+    }
+   ],
+   "week": {
+    "good": "Five days, and every one of them got there. The baby’s named after you. Middle name.",
+    "fair": "Every call answered. The kettle’s still on.",
+    "rough": "They all arrived. Get some sleep."
+   }
+  },
+  {
+   "id": "iron-bones",
+   "job": "lorry",
+   "on": "Tuesday",
+   "title": "Iron bones",
+   "seed": 2,
+   "end": {
+    "good": "Every beam there, every beam straight.",
+    "fair": "All delivered. One beam has character.",
+    "rough": "They ordered straight ones."
+   },
+   "legs": [
+    {
+     "at": "06:40",
+     "title": "Frames",
+     "map": "pass",
+     "weather": "clear",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "high"
+     ],
+     "pay": 80,
+     "story": "Somebody’s building a glasshouse up there. Here are its bones.",
+     "orders": [
+      "Stop and check the straps"
+     ],
+     "arrive": [
+      "Straps tight. Nothing singing."
+     ],
+     "done": "You can see the site from here."
+    },
+    {
+     "at": "10:15",
+     "title": "To the site",
+     "map": "pass",
+     "weather": "clear",
+     "twist": "cows",
+     "from": "high",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 70,
+     "story": "The last bend, with twelve metres of iron.",
+     "orders": [
+      "Deliver the frames"
+     ],
+     "arrive": [
+      "Unloading. Clang. Clang."
+     ],
+     "done": "They’ve put the glass somewhere safe."
+    },
+    {
+     "at": "15:50",
+     "title": "Scrap run",
+     "map": "pass",
+     "weather": "wind",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "top"
+     ],
+     "pay": 80,
+     "story": "The old shed is coming down. All of it, with you.",
+     "orders": [
+      "Take the scrap to the village"
+     ],
+     "arrive": [
+      "Unloaded. One gnome was saved."
+     ],
+     "done": "The gnome rides in the cab now."
+    }
+   ]
+  },
+  {
+   "id": "wet-earth",
+   "job": "lorry",
+   "on": "Wednesday",
+   "title": "Wet earth",
+   "seed": 2,
+   "end": {
+    "good": "Not a flowerpot over. The gnome approves.",
+    "fair": "Delivered, with a trail you could follow home.",
+    "rough": "Some of the garden is on the road."
+   },
+   "legs": [
+    {
+     "at": "06:20",
+     "title": "Soil, tonnes of it",
+     "map": "pass",
+     "weather": "rain",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "mid"
+     ],
+     "pay": 85,
+     "story": "Soil. It was dry when you left.",
+     "orders": [
+      "Stop and check the sheet"
+     ],
+     "arrive": [
+      "Sheet’s on. Soil’s mostly in."
+     ],
+     "done": "The gnome’s looking at the sky."
+    },
+    {
+     "at": "09:40",
+     "title": "The heavy half",
+     "map": "pass",
+     "weather": "storm",
+     "from": "mid",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 110,
+     "story": "Thunder on the high bends. Keep it slow.",
+     "orders": [
+      "Deliver the soil"
+     ],
+     "arrive": [
+      "Unloading. It’s mud now."
+     ],
+     "done": "They wanted it wet anyway."
+    },
+    {
+     "at": "16:10",
+     "title": "Rinse",
+     "map": "pass",
+     "weather": "mist",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 65,
+     "story": "An empty trailer, washed by the weather.",
+     "orders": [
+      "Take it back to the village"
+     ],
+     "arrive": [
+      "Parked. Cleaner than Monday."
+     ],
+     "done": "You’ve mud in your ears."
+    }
+   ]
+  },
+  {
+   "id": "warm-and-green",
+   "job": "lorry",
+   "on": "Thursday",
+   "title": "Warm and green",
+   "seed": 2,
+   "end": {
+    "good": "Four hundred plants, and they all look happy.",
+    "fair": "The plants arrived. Some are leaning.",
+    "rough": "Salad, technically."
+   },
+   "legs": [
+    {
+     "at": "06:30",
+     "title": "Four hundred plants",
+     "map": "pass",
+     "weather": "snow",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "low"
+     ],
+     "pay": 85,
+     "story": "Tomato plants, in the snow. Heater on, doors shut.",
+     "orders": [
+      "Stop and check the heater"
+     ],
+     "arrive": [
+      "Warm in there. You’re jealous."
+     ],
+     "done": "The gnome moved in with them."
+    },
+    {
+     "at": "08:50",
+     "title": "Keep them warm",
+     "map": "pass",
+     "weather": "snow",
+     "from": "low",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 120,
+     "story": "The heater has an hour left. So has the road.",
+     "orders": [
+      "Deliver the plants"
+     ],
+     "arrive": [
+      "Quickly now. Doors. Steam."
+     ],
+     "done": "The glasshouse glows from the road."
+    },
+    {
+     "at": "15:30",
+     "title": "Down in the blue",
+     "map": "pass",
+     "weather": "dusk",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "top"
+     ],
+     "pay": 75,
+     "story": "Snow going blue, brakes doing the work.",
+     "orders": [
+      "Take it back to the village"
+     ],
+     "arrive": [
+      "Engine off. Ticking."
+     ],
+     "done": "Somebody left you a seedling."
+    }
+   ]
+  },
+  {
+   "id": "first-tomatoes",
+   "job": "lorry",
+   "on": "Friday",
+   "title": "First tomatoes",
+   "seed": 2,
+   "end": {
+    "good": "Not one squashed. They’ve named a tomato after you.",
+    "fair": "Delivered. Some are soup.",
+    "rough": "It’s all soup. Good soup, though."
+   },
+   "legs": [
+    {
+     "at": "06:10",
+     "title": "The opening",
+     "map": "pass",
+     "weather": "mist",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "mid"
+     ],
+     "pay": 80,
+     "story": "Chairs, bunting and a very large ribbon.",
+     "orders": [
+      "Stop and check the ribbon"
+     ],
+     "arrive": [
+      "Ribbon’s fine. Gnome’s wearing some."
+     ],
+     "done": "Almost there. Almost on time."
+    },
+    {
+     "at": "09:00",
+     "title": "Ribbon and all",
+     "map": "pass",
+     "weather": "clear",
+     "twist": "cows",
+     "from": "mid",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 100,
+     "story": "They can’t cut it until you get there.",
+     "orders": [
+      "Deliver the chairs"
+     ],
+     "arrive": [
+      "Everyone clapped. At a lorry."
+     ],
+     "done": "Snip. It’s open."
+    },
+    {
+     "at": "16:00",
+     "title": "Going to market",
+     "map": "pass",
+     "weather": "clear",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "rest",
+      "fuel",
+      "top"
+     ],
+     "pay": 120,
+     "story": "The first tomatoes, all the way down. Gently.",
+     "orders": [
+      "Take them to the village shop"
+     ],
+     "arrive": [
+      "Unloading. One’s missing. You’re chewing."
+     ],
+     "done": "It was a very good tomato."
+    }
+   ],
+   "week": {
+    "good": "A glasshouse, built by hand and by you. Every pane is still in.",
+    "fair": "It’s standing, it’s warm, and you carried it.",
+    "rough": "It’s up. The gnome has the scars to prove it."
+   }
+  },
+  {
+   "id": "flat-as-paper",
+   "job": "haul",
+   "on": "Tuesday",
+   "title": "Flat as paper",
+   "seed": 1,
+   "end": {
+    "good": "Delivered without a bump. They’ll add those later.",
+    "fair": "The roller arrived. So did the news of it.",
+    "rough": "The road will need the roller again."
+   },
+   "legs": [
+    {
+     "at": "06:10",
+     "title": "Roller going up",
+     "map": "pass",
+     "weather": "clear",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "mid"
+     ],
+     "pay": 100,
+     "story": "They’re building a lay-by. First, something flat and heavy.",
+     "orders": [
+      "Stop and check the chains"
+     ],
+     "arrive": [
+      "Chains checked. It hasn’t rolled."
+     ],
+     "done": "Ten tonnes, and it’s behaving.",
+     "load": "roller"
+    },
+    {
+     "at": "09:45",
+     "title": "The flat bit",
+     "map": "pass",
+     "weather": "mist",
+     "from": "mid",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 125,
+     "story": "It’s a roller on a slope. Think about that.",
+     "orders": [
+      "Deliver the roller"
+     ],
+     "arrive": [
+      "Rolled off. Of course it did."
+     ],
+     "done": "They’ve started flattening things.",
+     "load": "roller"
+    },
+    {
+     "at": "16:00",
+     "title": "Dozer up, dozer down",
+     "map": "pass",
+     "weather": "dusk",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "mid",
+      "top"
+     ],
+     "pay": 130,
+     "story": "They’re done with the other bulldozer. It’s muddy.",
+     "orders": [
+      "Stop and check the chains",
+      "Deliver the bulldozer"
+     ],
+     "arrive": [
+      "Chains checked. Mud dropped.",
+      "Rolled off. Left some hill behind."
+     ],
+     "done": "There’s a hill in your trailer.",
+     "load": "dozer"
+    }
+   ]
+  },
+  {
+   "id": "the-old-bus",
+   "job": "haul",
+   "on": "Wednesday",
+   "title": "The old bus",
+   "seed": 1,
+   "end": {
+    "good": "Thirty years off the road, and home without a scratch.",
+    "fair": "The bus is home. It creaked the whole way.",
+    "rough": "It survived thirty years. Then it met you."
+   },
+   "legs": [
+    {
+     "at": "07:00",
+     "title": "Digger for the top",
+     "map": "pass",
+     "weather": "rain",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "high"
+     ],
+     "pay": 120,
+     "story": "A digger for the lay-by. Wet chains, cold hands.",
+     "orders": [
+      "Stop and check the chains"
+     ],
+     "arrive": [
+      "Chains checked. Gloves soaked."
+     ],
+     "done": "Nearly there. Nearly dry.",
+     "load": "digger"
+    },
+    {
+     "at": "10:20",
+     "title": "Through the cloud",
+     "map": "pass",
+     "weather": "mist",
+     "from": "high",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 90,
+     "story": "You can hear the top before you see it.",
+     "orders": [
+      "Deliver the digger"
+     ],
+     "arrive": [
+      "Rolled off, into the cloud."
+     ],
+     "done": "Something’s under a sheet in the barn.",
+     "load": "digger"
+    },
+    {
+     "at": "15:10",
+     "title": "The old number nine",
+     "map": "pass",
+     "weather": "clear",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "mid",
+      "fuel",
+      "top"
+     ],
+     "pay": 150,
+     "story": "The last bus that ever ran up here. It’s going home.",
+     "orders": [
+      "Stop and check the chains",
+      "Deliver the old bus"
+     ],
+     "arrive": [
+      "Chains checked. The bell still works.",
+      "Home. An old driver’s crying."
+     ],
+     "done": "He drove it for thirty years. He rang the bell.",
+     "load": "bus"
+    }
+   ]
+  },
+  {
+   "id": "rescue",
+   "job": "haul",
+   "on": "Thursday",
+   "title": "Rescue",
+   "seed": 1,
+   "end": {
+    "good": "One of our own, brought home properly.",
+    "fair": "He’s home. He’s buying breakfast.",
+    "rough": "He’s home. He says he’ll drive next time."
+   },
+   "legs": [
+    {
+     "at": "06:30",
+     "title": "Empty handed",
+     "map": "pass",
+     "weather": "snow",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "mid"
+     ],
+     "pay": 110,
+     "story": "A roller, and a call about a lorry stuck up top.",
+     "orders": [
+      "Stop and check the chains"
+     ],
+     "arrive": [
+      "Chains checked. Snow swept off."
+     ],
+     "done": "He’s been up there since midnight.",
+     "load": "roller"
+    },
+    {
+     "at": "10:00",
+     "title": "Almost there",
+     "map": "pass",
+     "weather": "snow",
+     "from": "mid",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 140,
+     "story": "Drop the roller. Then find the lorry.",
+     "orders": [
+      "Deliver the roller"
+     ],
+     "arrive": [
+      "Rolled off. It’s packing snow now."
+     ],
+     "done": "There he is. He’s made tea.",
+     "load": "roller"
+    },
+    {
+     "at": "15:30",
+     "title": "One of our own",
+     "map": "pass",
+     "weather": "dusk",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "mid",
+      "fuel",
+      "top"
+     ],
+     "pay": 160,
+     "story": "His lorry on your trailer. He’s in your passenger seat.",
+     "orders": [
+      "Stop and check the chains",
+      "Deliver the lorry"
+     ],
+     "arrive": [
+      "Chains checked. He checked them too.",
+      "Rolled off. He shook your hand."
+     ],
+     "done": "He didn’t talk much. He said thanks.",
+     "load": "tractor"
+    }
+   ]
+  },
+  {
+   "id": "the-lay-by",
+   "job": "haul",
+   "on": "Friday",
+   "title": "The lay-by",
+   "seed": 1,
+   "end": {
+    "good": "It’s the best lay-by on the mountain. You’ve parked in it.",
+    "fair": "It’s a lay-by. You helped.",
+    "rough": "It’s a lay-by. Somebody’s already dented it."
+   },
+   "legs": [
+    {
+     "at": "06:00",
+     "title": "Last one up",
+     "map": "pass",
+     "weather": "wind",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "mid"
+     ],
+     "pay": 110,
+     "story": "One last bulldozer, to tidy the edges.",
+     "orders": [
+      "Stop and check the chains"
+     ],
+     "arrive": [
+      "Chains checked. Hat gone."
+     ],
+     "done": "Your hat’s in the valley.",
+     "load": "dozer"
+    },
+    {
+     "at": "09:15",
+     "title": "Tidy the edges",
+     "map": "pass",
+     "weather": "wind",
+     "from": "mid",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 130,
+     "story": "Side winds, high bends, heavy load. Friday.",
+     "orders": [
+      "Deliver the bulldozer"
+     ],
+     "arrive": [
+      "Rolled off. Edges tidied."
+     ],
+     "done": "It’s nearly a lay-by.",
+     "load": "dozer"
+    },
+    {
+     "at": "15:20",
+     "title": "Everything home",
+     "map": "pass",
+     "weather": "clear",
+     "twist": "cows",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "mid",
+      "fuel",
+      "top"
+     ],
+     "pay": 170,
+     "story": "The digger’s going home. So are you.",
+     "orders": [
+      "Stop in the new lay-by",
+      "Deliver the digger"
+     ],
+     "arrive": [
+      "You’re the first to park here. Ever.",
+      "Rolled off. Job done."
+     ],
+     "done": "Chains hung up. Boots off.",
+     "load": "digger"
+    }
+   ],
+   "week": {
+    "good": "Ten machines, one week, every chain tight. There’s a small sign with your name.",
+    "fair": "A lay-by, a bus and a friend. Not a bad week.",
+    "rough": "It’s built. The mountain remembers you."
+   }
+  },
+  {
+   "id": "left-on-the-quay",
+   "job": "transporter",
+   "on": "Tuesday",
+   "title": "Left on the quay",
+   "seed": 1,
+   "end": {
+    "good": "Five more, all gleaming. The yellow one came back.",
+    "fair": "All delivered. The yellow one came back.",
+    "rough": "Delivered. Somebody’s buying polish."
+   },
+   "legs": [
+    {
+     "at": "07:10",
+     "title": "Five more",
+     "map": "pass",
+     "weather": "clear",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "low"
+     ],
+     "pay": 85,
+     "story": "Monday’s ship had more in it. One’s very yellow.",
+     "orders": [
+      "Deliver to the first showroom"
+     ],
+     "arrive": [
+      "One car off. Not the yellow one."
+     ],
+     "done": "They asked about the yellow one. Then they stopped.",
+     "port": true
+    },
+    {
+     "at": "10:30",
+     "title": "Nobody wants yellow",
+     "map": "pass",
+     "weather": "clear",
+     "from": "low",
+     "stops": [
+      "high",
+      "rest",
+      "top"
+     ],
+     "pay": 135,
+     "story": "Two showrooms left. Somebody must like yellow.",
+     "orders": [
+      "Deliver to the next showroom",
+      "Deliver the last two cars"
+     ],
+     "arrive": [
+      "Two cars off. One’s yellow. They sighed.",
+      "Last two off. Both grey."
+     ],
+     "done": "They rang before you’d left.",
+     "port": true,
+     "dropped": 1
+    },
+    {
+     "at": "16:20",
+     "title": "Empty, they said",
+     "map": "pass",
+     "weather": "rain",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 70,
+     "story": "They want to send it back. Tomorrow. Not today.",
+     "orders": [
+      "Bring the trailer home"
+     ],
+     "arrive": [
+      "Parked. Decks dripping."
+     ],
+     "done": "You’ve started to like yellow.",
+     "dropped": 9
+    }
+   ]
+  },
+  {
+   "id": "trade-ins",
+   "job": "transporter",
+   "on": "Wednesday",
+   "title": "Trade-ins",
+   "seed": 1,
+   "end": {
+    "good": "Five old cars, and they’ve never travelled better.",
+    "fair": "They’re down. One lost a hubcap.",
+    "rough": "They were used already. Now they’re very used."
+   },
+   "legs": [
+    {
+     "at": "07:30",
+     "title": "Up with nothing",
+     "map": "pass",
+     "weather": "mist",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "top"
+     ],
+     "pay": 90,
+     "story": "An empty trailer bounces. So will you.",
+     "orders": [
+      "Get to the summit showroom"
+     ],
+     "arrive": [
+      "Ramps down. Five old friends waiting."
+     ],
+     "done": "One of them has a dog hair seat cover.",
+     "dropped": 9
+    },
+    {
+     "at": "11:00",
+     "title": "Five old cars",
+     "map": "pass",
+     "weather": "mist",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "low",
+      "high"
+     ],
+     "pay": 120,
+     "story": "Trade-ins. Their owners waved them goodbye.",
+     "orders": [
+      "Drop one at the upper lay-by",
+      "Drop two at the lower lay-by"
+     ],
+     "arrive": [
+      "One off. Its new owner’s nineteen.",
+      "Two off. The yellow one’s going to a farm."
+     ],
+     "done": "Two left. They rattle in tune."
+    },
+    {
+     "at": "14:10",
+     "title": "The last two",
+     "map": "pass",
+     "weather": "clear",
+     "down": true,
+     "from": "high",
+     "stops": [
+      "fuel",
+      "top"
+     ],
+     "pay": 75,
+     "story": "Two left on the back, both older than you.",
+     "orders": [
+      "Bring the last two to the village"
+     ],
+     "arrive": [
+      "Off they roll. Both started first time."
+     ],
+     "done": "It’s quiet without the yellow one.",
+     "dropped": 2
+    }
+   ]
+  },
+  {
+   "id": "the-thursday-ship",
+   "job": "transporter",
+   "on": "Thursday",
+   "title": "The Thursday ship",
+   "seed": 1,
+   "end": {
+    "good": "Snow on the road, none on the paint.",
+    "fair": "Delivered cold. Delivered whole.",
+    "rough": "The snow hid some of it. Then it melted."
+   },
+   "legs": [
+    {
+     "at": "06:30",
+     "title": "Ship’s in",
+     "map": "pass",
+     "weather": "snow",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "low"
+     ],
+     "pay": 100,
+     "story": "New ship, new cars, new snow.",
+     "orders": [
+      "Deliver to the first showroom"
+     ],
+     "arrive": [
+      "One car off. Wipe your feet."
+     ],
+     "done": "Four left. The road’s gone white.",
+     "port": true
+    },
+    {
+     "at": "10:10",
+     "title": "White on white",
+     "map": "pass",
+     "weather": "snow",
+     "from": "low",
+     "stops": [
+      "high",
+      "top"
+     ],
+     "pay": 150,
+     "story": "Two of them are white. Don’t lose them.",
+     "orders": [
+      "Deliver to the next showroom",
+      "Deliver the last two cars"
+     ],
+     "arrive": [
+      "Two cars off. Found them.",
+      "Last two off. All counted."
+     ],
+     "done": "Somebody asked if you had a yellow one.",
+     "port": true,
+     "dropped": 1
+    },
+    {
+     "at": "16:40",
+     "title": "Somebody asked",
+     "map": "pass",
+     "weather": "night",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 80,
+     "story": "Somebody up there wants yellow. You know a farm.",
+     "orders": [
+      "Bring the trailer home"
+     ],
+     "arrive": [
+      "Parked. You rang the farm."
+     ],
+     "done": "Friday’s going to be a good day.",
+     "dropped": 9
+    }
+   ]
+  },
+  {
+   "id": "the-yellow-one",
+   "job": "transporter",
+   "on": "Friday",
+   "title": "The yellow one",
+   "seed": 1,
+   "end": {
+    "good": "She’d saved for eleven years. It has to be yellow, she said.",
+    "fair": "She cried. The good kind.",
+    "rough": "She says the scratch gives it character."
+   },
+   "legs": [
+    {
+     "at": "07:00",
+     "title": "Friday’s load",
+     "map": "pass",
+     "weather": "clear",
+     "from": "bottom",
+     "stops": [
+      "fuel",
+      "low"
+     ],
+     "pay": 90,
+     "story": "The farm let it go. Four for the showrooms, one for her.",
+     "orders": [
+      "Deliver to the first showroom"
+     ],
+     "arrive": [
+      "One car off. They waved at the yellow one."
+     ],
+     "done": "It’s on the lower deck, looking out.",
+     "port": true
+    },
+    {
+     "at": "10:00",
+     "title": "Special order",
+     "map": "pass",
+     "weather": "clear",
+     "twist": "cows",
+     "from": "low",
+     "stops": [
+      "high",
+      "top"
+     ],
+     "pay": 170,
+     "story": "She’s been at the window since eight.",
+     "orders": [
+      "Deliver the yellow one",
+      "Deliver the last two cars"
+     ],
+     "arrive": [
+      "She has the keys. She isn’t moving.",
+      "Last two off. Nobody cried this time."
+     ],
+     "done": "She drove it round the car park. Twice.",
+     "port": true,
+     "dropped": 1
+    },
+    {
+     "at": "15:40",
+     "title": "Following yellow",
+     "map": "pass",
+     "weather": "clear",
+     "down": true,
+     "from": "bottom",
+     "stops": [
+      "rest",
+      "top"
+     ],
+     "pay": 80,
+     "story": "You’ll see it ahead of you on the way down. Probably.",
+     "orders": [
+      "Bring the trailer home"
+     ],
+     "arrive": [
+      "Parked. A yellow car hooted."
+     ],
+     "done": "You hooted back.",
+     "dropped": 9
+    }
+   ],
+   "week": {
+    "good": "Twenty-five cars, and one of them mattered most.",
+    "fair": "A good week. Everyone got their car.",
+    "rough": "Everyone got a car. Some got a story with it."
+   }
+  }
+ ]
+}

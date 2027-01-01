@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: { suite: [host, stories, intro, days, e2e, effects, sky, layout, phone, sound] }
+      matrix: { suite: [host, intro, days, e2e, effects, sky, layout, phone, sound] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,3 +19,17 @@ jobs:
         run: bash scripts/verify.sh && node --test tests/core.test.mjs tests/spectacle.test.mjs tests/packs.test.mjs tests/shifts.test.mjs tests/lessons.test.mjs tests/stations.test.mjs tests/weather.test.mjs
       - if: matrix.suite != 'host'
         run: node --test tests/${{ matrix.suite }}.test.mjs
+  # A week of drives takes a while, so each job's week runs by itself.
+  stories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { job: [taxi, lorry, commuter, courier, bus, ambulance, haul, transporter] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash scripts/setup.sh
+      - run: node --test tests/stories.test.mjs
+        env: { JOB: '${{ matrix.job }}' }

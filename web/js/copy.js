@@ -17,7 +17,7 @@ export const COPY = {
   // Working days: the drives themselves are written in the story packs.
   day: {
     quick: 'Quick drive', story: 'Working day', again: 'Day again', on: 'Carry on', next: 'Next day', other: 'Another job', done: 'Day done.', drive: (n, of) => `Drive ${n} of ${of}`, doneShort: 'Day done',
-    when: (at, title) => `${at}. ${title}.`, behind: s => `${s} s behind`, points: n => n === 1 ? '1 point left' : `${n} points left`, count: (what, n, of) => `${what} ${n} of ${of}`,
+    when: (at, title) => `${at}. ${title}.`, behind: s => `${s} s behind`, points: n => n === 1 ? '1 point left' : `${n} points left`, week: (got, of) => `Your week: ${got} marks of ${of}.`, title: (on, title) => on ? `${on}. ${title}` : title, count: (what, n, of) => `${what} ${n} of ${of}`,
     pay: (pay, repairs, kept) => repairs ? `You earned ${pay}. Repairs took ${repairs}. You keep ${kept}.` : `You earned ${pay}, and nothing needs fixing.`, bank: n => `Saved so far: ${n}.`, more: 'That was the last day for this job. More are on the way.',
   },
   today: 'Today', jobs: 'Pick any job', spots: 'Tight spots', loadingShift: 'Getting the keys…', credits: 'Credits',
