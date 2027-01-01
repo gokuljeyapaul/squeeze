@@ -39,6 +39,14 @@ for (const [job, seeds] of Object.entries({ taxi: [1, 4], lorry: [1, 2], commute
   assert.deepEqual(p.errors, []); await p.close();
 });
 
+test('in a bend you look where it goes, the body leans out of it, braking dips the nose, and the phone stays put', async () => {
+  const p = await open(null, {}, '?test&job=taxi&shift=1');
+  const r = await p.evaluate(() => { const v = game.view, s = game.sim.s, at = () => { v.scene.updateMatrixWorld(true); const q = v.phone.group.getWorldPosition(v.phone.group.position.clone()).project(v.cam); return [q.x, q.y]; }, settle = (speed, steer, slow = 0) => { v.snap = true; s[3] = speed + slow * 1.5; s[4] = steer; for (let i = 0; i < 30; i++) { s[3] -= slow * 0.05; v.draw(game.sim, 0.05); } v.cam.updateMatrixWorld(); const e = v.cam.matrixWorld.elements, h = Math.atan2(e[8], e[10]) - s[2]; return { look: Math.atan2(Math.sin(h), Math.cos(h)), lean: v.car.rotation.z, nose: v.car.rotation.x, phone: at() }; };
+    v.quality = 0; return { on: settle(8, 0), left: settle(5, 0.35), right: settle(5, -0.35), stop: settle(6, 0, 5), parked: settle(0, 0.5) }; });
+  assert.ok(r.left.look > r.on.look + 0.2 && r.right.look < r.on.look - 0.2, `looks ${r.left.look} left, ${r.right.look} right`); assert.ok(r.left.lean < -0.008 && r.right.lean > 0.008, `leans ${r.left.lean}, ${r.right.lean}`); assert.ok(r.stop.nose < r.on.nose - 0.008, `nose ${r.stop.nose}`); assert.ok(Math.abs(r.parked.look - r.on.look) < 0.01, 'parked, you look ahead');
+  for (const k of ['left', 'right', 'stop']) assert.ok(Math.hypot(r[k].phone[0] - r.on.phone[0], r[k].phone[1] - r.on.phone[1]) < 0.02, `${k}: the phone moved from ${r.on.phone} to ${r[k].phone}`); assert.deepEqual(p.errors, []); await p.close();
+});
+
 test('the hands stay on the wheel through the whole steering range', async () => {
   const p = await open(0);
   const worst = await p.evaluate(() => { const { drive, arms, hub, rim } = game.view.cockpit; let off = 0;

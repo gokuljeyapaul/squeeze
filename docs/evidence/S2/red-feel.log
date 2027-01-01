@@ -1,0 +1,303 @@
+$ node --test tests/feel.test.mjs   (the game before this change)
+✖ a quick tap is a small correction, not a swerve (3.088395ms)
+✖ holding the key corners as hard as a good driver would, and heavy vehicles stay well short of tipping (1.142542ms)
+✖ let go and the wheel starts back at once, and is straight within a second (2.198143ms)
+✖ from lock to lock takes as long as two hands need (1.442751ms)
+✖ each vehicle needs as much room to turn as its real cousins, kerb to kerb (11.153353ms)
+✖ brushing along something scrapes the paint and lets you drive on; running into it is a crash (1.068985ms)
+✖ the corners are as round as they look: a near miss is a miss (0.515721ms)
+✖ light hands keep the car straight along the road, and leave real bends and your own steering to you (1.728328ms)
+✖ a game controller steers by degrees and works the pedals by pressure, and lets go of both (0.744376ms)
+✖ the kerb is where you see it, also round the corner, and never counts twice (15.280681ms)
+✖ commuter: somebody with only arrow keys and human reactions gets through a shift (8484.112591ms)
+ℹ commuter: 0 crashes, 0 scrapes, 1 of 2 stops, 0.28 m from the line
+✖ taxi: somebody with only arrow keys and human reactions gets through a shift (2010.038482ms)
+ℹ taxi: 0 crashes, 0 scrapes, 1 of 5 stops, 0.40 m from the line
+✖ courier: somebody with only arrow keys and human reactions gets through a shift (2444.908264ms)
+ℹ courier: 0 crashes, 0 scrapes, 1 of 6 stops, 0.36 m from the line
+✖ bus: somebody with only arrow keys and human reactions gets through a shift (3013.311257ms)
+ℹ bus: 0 crashes, 0 scrapes, 2 of 5 stops, 0.36 m from the line
+✖ lorry: somebody with only arrow keys and human reactions gets through a shift (1178.857206ms)
+ℹ lorry: 2 crashes, 0 scrapes, 0 of 2 stops, 0.51 m from the line
+ℹ tests 15
+ℹ suites 0
+ℹ pass 0
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17261.035326
+
+✖ failing tests:
+
+test at tests/feel.test.mjs:17:1
+✖ a quick tap is a small correction, not a swerve (3.088395ms)
+  AssertionError [ERR_ASSERTION]: hatch at 30 km/h: a tap pulls 0.26 g
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:18:109)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:20:1
+✖ holding the key corners as hard as a good driver would, and heavy vehicles stay well short of tipping (1.142542ms)
+  AssertionError [ERR_ASSERTION]: hatch at 20 km/h: 0.77 g
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:21:151)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:23:1
+✖ let go and the wheel starts back at once, and is straight within a second (2.198143ms)
+  AssertionError [ERR_ASSERTION]: hatch at 30 km/h keeps turning for 0.19 s
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:24:109)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:26:1
+✖ from lock to lock takes as long as two hands need (1.442751ms)
+  AssertionError [ERR_ASSERTION]: hatch: 0.43 s from straight to full lock
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:27:204)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:29:1
+✖ each vehicle needs as much room to turn as its real cousins, kerb to kerb (11.153353ms)
+  AssertionError [ERR_ASSERTION]: sedan: 9.7 m, really 10.2 to 11.4 m
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:32:117)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:34:1
+✖ brushing along something scrapes the paint and lets you drive on; running into it is a crash (1.068985ms)
+  AssertionError [ERR_ASSERTION]: 3 degrees at 40 km/h is a brush
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:36:91)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:39:1
+✖ the corners are as round as they look: a near miss is a miss (0.515721ms)
+  AssertionError [ERR_ASSERTION]: the post is past the curve of the bumper
+  
+  -1 !== 0
+  
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:41:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: -1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:43:1
+✖ light hands keep the car straight along the road, and leave real bends and your own steering to you (1.728328ms)
+  AssertionError [ERR_ASSERTION]: lined up with the road
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:45:64)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:48:1
+✖ a game controller steers by degrees and works the pedals by pressure, and lets go of both (0.744376ms)
+  TypeError: me.poll is not a function
+      at at (file://./tests/feel.test.mjs:49:266)
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:50:13)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at tests/feel.test.mjs:52:1
+✖ the kerb is where you see it, also round the corner, and never counts twice (15.280681ms)
+  AssertionError [ERR_ASSERTION]: road outside the rounded corner
+  
+  0.13 !== 0
+  
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:54:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0.13,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:56:115
+✖ commuter: somebody with only arrow keys and human reactions gets through a shift (8484.112591ms)
+  AssertionError [ERR_ASSERTION]: lost the licence, ["weave","weave","weave","weave","weave","weave"], reached 1 of 2 stops
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:60:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:56:115
+✖ taxi: somebody with only arrow keys and human reactions gets through a shift (2010.038482ms)
+  AssertionError [ERR_ASSERTION]: lost the licence, ["weave","weave","weave","weave","weave","weave"], reached 1 of 5 stops
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:60:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:56:115
+✖ courier: somebody with only arrow keys and human reactions gets through a shift (2444.908264ms)
+  AssertionError [ERR_ASSERTION]: lost the licence, ["weave","weave","weave","weave","weave","weave"], reached 1 of 6 stops
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:60:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:56:115
+✖ bus: somebody with only arrow keys and human reactions gets through a shift (3013.311257ms)
+  AssertionError [ERR_ASSERTION]: lost the licence, ["weave","weave","weave","weave","weave","weave"], reached 2 of 5 stops
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:60:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/feel.test.mjs:56:115
+✖ lorry: somebody with only arrow keys and human reactions gets through a shift (1178.857206ms)
+  AssertionError [ERR_ASSERTION]: lost the licence, ["weave","weave","weave","crash","weave","crash"], reached 0 of 2 stops
+      at TestContext.<anonymous> (file://./tests/feel.test.mjs:60:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit code: 1

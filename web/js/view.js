@@ -300,9 +300,13 @@ export class View {
     const s = sim.s, r = this.r, ck = this.cockpit, [fl, fr, rl, rr] = s.subarray(WHEELS, WHEELS + 4), v = this.built.vehicle;
     const high = this.built.height, rise = high ? high(s[X], s[Z]) : 0, tilt = Math.atan(s[SLOPE]);
     this.car.position.set(s[X], rise + (fl + fr + rl + rr) / 4, s[Z]);
-    const squat = this.squat = (this.squat ?? 0) * 0.9 + ((s[V] - (this.v0 ?? 0)) / Math.max(dt, 0.004)) * 0.1; this.v0 = s[V];
-    this.car.rotation.set(tilt + ((fl + fr) - (rl + rr)) / 2 / v.wheelbase + Math.max(-0.02, Math.min(0.02, squat * 0.003)), s[H], ((fr + rr) - (fl + rl)) / 2 / (v.halfW * 2));
-    this.rolled += s[V] * dt; this.body.roll(this.rolled, s[STEER]); ck.drive(s[STEER] / (v.lock * RAD) * 5.2);
+    // The body dips when you brake and leans out of a bend, as far as a car on springs does; a tall one leans more.
+    const ease = k => 1 - Math.exp(-dt * k), tight = Math.tan(s[STEER]) / v.wheelbase, go = this.snap ? 0 : Math.max(-9, Math.min(9, (s[V] - (this.v0 ?? s[V])) / Math.max(dt, 0.004))); this.v0 = s[V];
+    const squat = this.squat = this.snap ? 0 : (this.squat ?? 0) + (go - (this.squat ?? 0)) * ease(6), lean = this.lean = this.snap ? 0 : (this.lean ?? 0) + (Math.max(-6, Math.min(6, s[V] * s[V] * tight)) - (this.lean ?? 0)) * ease(5);
+    // And the driver looks where the road is going to take them.
+    this.head = this.snap ? 0 : (this.head ?? 0) + (Math.max(-0.34, Math.min(0.34, s[V] > -0.1 && Math.abs(s[V]) > 0.4 ? tight * 6.5 : 0)) - (this.head ?? 0)) * ease(3.2);
+    this.car.rotation.set(tilt + ((fl + fr) - (rl + rr)) / 2 / v.wheelbase + Math.max(-0.035, Math.min(0.025, squat * 0.0042)), s[H], ((fr + rr) - (fl + rl)) / 2 / (v.halfW * 2) - lean * (0.004 + v.height * 0.0011));
+    this.rolled += s[V] * dt; this.body.roll(this.rolled, s[STEER]); ck.drive(s[STEER] * v.ratio);
     if (this.trailer) { const t = v.tow, hx = s[X] - Math.sin(s[H]) * t.hitch, hz = s[Z] - Math.cos(s[H]) * t.hitch, ax = hx + Math.sin(s[TRAIL]) * t.axle, az = hz + Math.cos(s[TRAIL]) * t.axle, y0 = high ? high(hx, hz) : 0, y1 = high ? high(ax, az) : 0; this.trailer.position.set(hx, y0, hz); this.trailer.rotation.set(Math.atan((y0 - y1) / t.axle), s[TRAIL], 0); this.trailer.userData.roll(this.rolled, 0); }
     const first = sim.nObs - sim.nMover, o = sim.obs, mv = sim.movers, lie = this.pose ??= [0, 0, 0, 0, 0];
     const pose = i => { if (i < first) return this.still0[i]; const q = i * 6, x = o[q], z = o[q + 1], h = o[q + 4]; lie[0] = x; lie[2] = z; lie[3] = h; lie[1] = 0; lie[4] = 0; if (high) { const f = 1.6, a = high(x - Math.sin(h) * f, z - Math.cos(h) * f), b = high(x + Math.sin(h) * f, z + Math.cos(h) * f); lie[1] = (a + b) / 2; lie[4] = Math.atan((a - b) / (2 * f)); } return lie; };
@@ -337,9 +341,10 @@ export class View {
     } else {
       NEAR.value = 0;
       this.scene.fog.near = this.T.near; this.scene.fog.far = this.T.far;
-      c.fov = this.gaze[0]; this.phone.group.visible = !!this.built.map && !!this.spot; if (this.spot) this.phone.seat(ck.eye, [-this.gaze[1], -0.05], c.fov, this.w, this.h, this.spot); c.up.set(0, 1, 0);
+      // The phone keeps its place on the screen while the driver looks into a bend.
+      const glance = this.head * (1 - Math.min(1, Math.abs(this.look.yaw) * 2)); c.fov = this.gaze[0]; this.phone.group.visible = !!this.built.map && !!this.spot; if (this.spot) this.phone.seat(ck.eye, [-this.gaze[1], glance - 0.05], c.fov, this.w, this.h, this.spot); c.up.set(0, 1, 0);
       const e = ck.eye; c.position.set(e.x + j() * 0.3, e.y + j() * 0.3, e.z).applyMatrix4(this.car.matrixWorld);
-      c.quaternion.copy(this.car.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(this.look.pitch - this.gaze[1] + j() * 0.06, this.look.yaw - 0.05, j() * 0.06, 'YXZ')));
+      c.quaternion.copy(this.car.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(this.look.pitch - this.gaze[1] + j() * 0.06, this.look.yaw + glance - 0.05, j() * 0.06, 'YXZ')));
       c.layers.set(0); c.layers.enable(INTERIOR);
     }
     this.snap = false; this.nod(s[V], dt);

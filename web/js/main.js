@@ -1,4 +1,4 @@
-import { loadCore, Sim, V, H, STEER, SLIP, JOLT, RAD, MOVER } from './core.js';
+import { loadCore, Sim, V, H, STEER, SLIP, JOLT, BUMP, FLANK, RAD, MOVER } from './core.js';
 import { buildLevel, goalMet, skew } from './level.js';
 import { JOBS, daily, planShift, Shift } from './shift.js';
 import { Story } from './story.js';
@@ -21,7 +21,7 @@ const store = () => { try { localStorage.setItem('squeeze', JSON.stringify(save)
 const THEME = { clear: 'clear', dusk: 'dusk', rain: 'rain', night: 'nightfall', mist: 'mist', storm: 'tempest', snow: 'snow', wind: 'gale' };
 let story, shift = null, plan = null, waiting = 0, sky = '', wiping = 'auto', swept = 0;
 let core, levels, view, cluster, brakes = false, input, audio = new Audio(), sim, level, built, index = 0;
-let garage = null, badUntil = 0, honked = -9, state = 'loading', time = 0, scuffs = 0, dents = 0, settled = 0, noteUntil = 0, lastJolt = -9, stateAt = 0, auto = null;
+let garage = null, badUntil = 0, honked = -9, state = 'loading', time = 0, scuffs = 0, dents = 0, settled = 0, noteUntil = 0, lastJolt = -9, lastScrape = -9, stateAt = 0, auto = null;
 
 function text(id, t) { const e = $(id); if (e.textContent !== t) e.textContent = t; }
 function setState(s) { state = s; stateAt = performance.now(); document.body.dataset.state = s; input.live = s === 'drive'; view.hero = s === 'menu'; }
@@ -62,7 +62,7 @@ function restart() {
   document.body.dataset.inside = !view.top && !view.chase;
   if (shift && (shift.time > 0 || shift.done)) { shift = new Shift(plan); shift.world = built; shift.guide({ x: shift.start.x, z: shift.start.z, h: shift.start.r * RAD }); }
   if (shift) { aimBay(built, shift.stop); view.goal({ ...shift.stop, ...shift.bay, type: 'stop' }); text('brief', order()); text('care-name', COPY.job[plan.job].care); dents = 0; }
-  view.trailer?.userData.unload?.(plan?.dropped ?? 0); sim.reset(built.start); shift?.before(sim); sim.step(0, 0, 1, DT); time = scuffs = settled = 0; lastJolt = -9; auto = null; input.clear(); view.tidy(); view.shake = 0; view.v0 = 0; view.snap = true;
+  view.trailer?.userData.unload?.(plan?.dropped ?? 0); sim.reset(built.start); shift?.before(sim); sim.step(0, 0, 1, DT); time = scuffs = settled = 0; lastJolt = lastScrape = -9; auto = null; input.clear(); view.tidy(); view.shake = 0; view.v0 = 0; view.snap = true;
   badUntil = 0; honked = -9; document.body.dataset.banned = false;
   $('note').classList.remove('on'); $('brief').classList.remove('faded'); licence(); wipers('auto');
 }
@@ -160,8 +160,8 @@ function card() {
   const today = daily(), same = plan && plan.job === today.job && plan.seed === today.seed; text('when', shift ? same ? COPY.today + (save.day === today.seed ? '' : '') : '' : level.pack);
   const l = plan?.leg, D = COPY.day, a = plan?.carry; $('mode').hidden = !shift || !story.days.some(d => d.job === plan.job); steps(l ? plan : null);
   if (l) text('when', D.title(plan.day.on, plan.day.title)); text('mode', l ? D.quick : shift && story.done(plan.job) ? D.again : D.story);
-  if (shift) { const c = COPY.job[plan.job]; text('role', c.name); text('story', l ? l.story : c.stories[plan.story % c.stories.length]); chips(COPY.facts(COPY.place[plan.map], COPY.twist[plan.twist], COPY.allowed(COPY.mins(shift.limit)), plan.load ? COPY.load[plan.load] : plan.port && !plan.dropped ? COPY.load.cars : '', shift.behind ? D.behind(shift.behind) : '', a?.points < LICENCE ? D.points(a.points) : '', a?.dents ? COPY.dents(a.dents) : '')); $('facts').children[0].after(skies()); const q = COPY.lesson[plan.job]; text('lesson', `${q.name}. ${q.how}`); }
-  else { text('role', level.name); text('story', level.brief); chips([]); text('lesson', ''); } const known = Object.keys(save.learned ?? {}).length; text('learned', known ? COPY.learned(`${known} / ${Object.keys(JOBS).length}`) : '');
+  if (shift) { const c = COPY.job[plan.job]; text('role', c.name); text('story', l ? l.story : c.stories[plan.story % c.stories.length]); chips(COPY.facts(COPY.place[plan.map], COPY.twist[plan.twist], COPY.allowed(COPY.mins(shift.limit)), plan.load ? COPY.load[plan.load] : plan.port && !plan.dropped ? COPY.load.cars : '', shift.behind ? D.behind(shift.behind) : '', a?.points < LICENCE ? D.points(a.points) : '', a?.dents ? COPY.dents(a.dents) : '')); $('facts').children[0].after(skies()); $('way').replaceChildren(...hands()); const q = COPY.lesson[plan.job]; text('lesson', `${q.name}. ${q.how}`); }
+  else { $('way').replaceChildren(); text('role', level.name); text('story', level.brief); chips([]); text('lesson', ''); } const known = Object.keys(save.learned ?? {}).length; text('learned', known ? COPY.learned(`${known} / ${Object.keys(JOBS).length}`) : '');
 }
 // The day at a glance: its drives in order, with the ones behind you ticked off.
 function steps(p) {
@@ -172,6 +172,11 @@ const chips = l => $('facts').replaceChildren(...l.map(t => { const li = documen
 function skies() {
   const li = document.createElement('li'), s = document.createElement('select'); s.id = 'weather'; s.setAttribute('aria-label', COPY.sky); s.append(...Object.entries(COPY.weather).map(([k, t]) => new Option(t, k)), new Option(COPY.anySky, '')); s.value = plan.weather;
   s.onchange = () => { sky = s.value; const p = plan; take(p).then(ok => { if (ok) { setState('menu'); card(); $('weather').focus({ preventScroll: true }); } }); }; li.append(s); return li;
+}
+// Light hands keep the car straight along the road when you let go of the wheel. Some would rather do it all.
+function hands() {
+  const name = document.createElement('span'), s = document.createElement('select'); name.textContent = COPY.hands.name; s.id = 'hands'; s.setAttribute('aria-label', COPY.hands.name); s.append(new Option(COPY.hands.steady, ''), new Option(COPY.hands.loose, '1')); s.value = save.loose ? '1' : '';
+  s.onchange = () => { save.loose = !!s.value; store(); }; return [name, s];
 }
 function list() {
   const out = [], head = t => { const h = document.createElement('h2'); h.textContent = t; out.push(h); }, row = (name, key, on, pick, note = '') => {
@@ -191,15 +196,13 @@ function labels() {
 function toggleView() { setTimeout(() => { document.body.dataset.inside = view.inside; view.resize(); seatPhone(); }); if (view.top) view.top = false; else if (view.chase) { view.chase = false; view.top = true; } else view.chase = true; view.snap = true; labels(); $('crack').width = 0; }
 
 function tick(dt) {
-  const s = sim.s, [st, th, br] = auto ? auto(sim, dt) : input.read(s[V], dt);
-  // The faster you go, the less wheel you get: nobody turns full lock at 50.
-  const full = built.vehicle.lock * RAD, most = Math.min(1, Math.atan(6.4 * built.vehicle.wheelbase / Math.max(1, s[V] * s[V])) / full * 1.15); shift?.before(sim);
-  const speed = Math.abs(s[V]), before = s[V], hit = sim.step(auto ? st : Math.max(-most, Math.min(most, st)), th, br, dt); time += dt;
-  if (auto) input.steer = st;
+  const s = sim.s, [st, th, br] = auto ? auto(sim, dt) : input.read(s[V], dt, built.vehicle, save.loose ? null : shift?.ahead(sim)); shift?.before(sim);
+  const speed = Math.abs(s[V]), before = s[V], hit = sim.step(st, th, br, dt); time += dt;
+  if (auto) input.turn = s[STEER] / (built.vehicle.lock * RAD);
   brakes = br > 0.05 || th * s[V] < 0;
   if (hit > 0) return crash(built.things[hit - 1], speed, hit - 1, before);
   if (shift) { shift.after(sim, dt); time = shift.time; }
-  if (hit < 0) { scuffs++; shift?.scuff(); audio.scuff(); view.shake = 0.08; input.throttle = input.reverse = 0; note(COPY.scuff); }
+  if (hit < 0) { if (!speed || !s[V]) input.throttle = input.reverse = 0; view.shake = Math.max(view.shake, Math.min(0.12, 0.03 + speed * 0.008)); if (time - lastScrape > 0.7) { if (s[BUMP] > 0.05) { scuffs++; shift?.scuff(); } audio.scuff(); note(COPY.scrape[speed > 1.5 ? s[FLANK] : 0]); } lastScrape = time; }
   if (s[JOLT] > 1.25 && time - lastJolt > 1) { lastJolt = time; scuffs++; audio.thud(); view.shake = 0.14; note(COPY.hard); }
   if (s[SLIP] > 0.3 && speed > 2.5) note(COPY.slide, 0.8);
   if (shift) return work();
@@ -274,7 +277,7 @@ function hud(front, rear, dt) {
   const s = sim.s, kmh = Math.round(Math.abs(s[V]) * 3.6);
   text('kmh', String(kmh)); text('gear', s[V] < -0.05 || input.held.has('back') && s[V] <= 0.05 ? 'R' : 'D'); if (shift) guide(); else text('time', time.toFixed(0) + ' s'); text('beams', view.T.night || view.T.dim || level.theme === 'basement' ? (view.lit ? COPY.beams.on : COPY.beams.off) : '');
   cluster.draw(sim, built, level.goal, view.dents, input.throttle || (input.reverse ?? 0), front, rear, dt, shift?.route);
-  $('wheel').style.transform = `rotate(${-(s[STEER] / (built.vehicle.lock * RAD)) * 137}deg)`;
+  $('wheel').style.transform = `rotate(${-input.turn * 137}deg)`;
   if (time > 7 && !shift) $('brief').classList.add('faded');
   if (performance.now() > noteUntil) { $('note').classList.remove('on'); }
 }
@@ -288,7 +291,7 @@ function frame(now) {
     const front = sim.gap(0), rear = sim.gap(1); hud(front, rear, dt);
     if (Math.abs(sim.s[V]) > 0.03) audio.sensor(sim.s[V] < 0 ? rear : front);
   }
-  if (!sim) return; hear(dt);
+  input.poll(navigator.getGamepads?.()); if (!sim) return; hear(dt);
   const h = input.held, yaw = h.has('lookL') ? 1.0 : h.has('lookR') ? -1.0 : input.drag.yaw, k = 1 - Math.exp(-dt * (input.drag.on ? 25 : 9));
   view.look.yaw += (Math.max(-1.5, Math.min(1.5, yaw)) - view.look.yaw) * k; view.look.pitch += (Math.max(-0.5, Math.min(0.4, input.drag.pitch)) - view.look.pitch) * k;
   if (state === 'drive') shift?.lesson.glance(view.look.yaw);

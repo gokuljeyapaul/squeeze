@@ -38,7 +38,8 @@ button:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 6px var(--acce
 #card { display: grid; gap: 4px; padding: 10px 0 6px; } #when { font-size: 15px; font-weight: 600; } #role { font-size: 26px; line-height: 1.1; font-weight: 800; } #story { font-size: 17px; }
 #facts { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 4px; } #facts li { font-size: 14px; font-weight: 600; background: #ffffff2b; border-radius: 6px; padding: 3px 10px; }
 #facts li:has(select) { padding: 0; background: #ffd23e; } #weather { font: inherit; color: #1d2230; background: none; border: 0; border-radius: 6px; padding: 3px 8px; min-height: 28px; cursor: pointer; } #weather option { color: #1d2230; background: #fff; }
-@media (pointer: coarse) { #weather { min-height: 44px; font-size: 16px; } }
+#way { display: flex; align-items: center; gap: 10px; font-size: 14px; } #way:empty { display: none; } #hands { font: inherit; font-weight: 600; color: #1d2230; background: #ffd23e; border: 0; border-radius: 6px; padding: 3px 8px; min-height: 28px; cursor: pointer; } #hands option { color: #1d2230; background: #fff; }
+@media (pointer: coarse) { #weather, #hands { min-height: 44px; font-size: 16px; } }
 /* The working day: three stretches of road, driven ones in yellow. */
 .go { display: flex; gap: 8px; } .go .primary { flex: 1; } #menu #mode { background: #ffffff2b; color: #fff; min-height: 52px; padding: 8px 14px; } #menu #mode:hover { background: #ffffff45; }
 #day { list-style: none; margin: 0; padding: 6px 0 2px; display: flex; gap: 6px; } #day:empty { display: none; } #day li { flex: 1; display: grid; align-content: start; border-top: 5px solid #ffffff4d; padding-top: 5px; font-size: 13px; line-height: 1.2; } #day b { font-weight: 600; font-variant-numeric: tabular-nums; } #day .done { border-color: #ffd23e; } #day [aria-current] { border-color: #fff; } #day [aria-current] span { font-weight: 800; }

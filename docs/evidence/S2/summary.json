@@ -38,7 +38,11 @@
     "A50": "PASS",
     "A51": "PASS",
     "A52": "PASS",
-    "A53": "PASS"
+    "A53": "PASS",
+    "A54": "PASS",
+    "A55": "PASS",
+    "A56": "PASS",
+    "A57": "PASS"
   },
   "commands": {
     "red": {
@@ -130,6 +134,11 @@
       "command": "node --test tests/sight.test.mjs",
       "exit_code": 1,
       "evidence": "red-sight.log"
+    },
+    "red_feel": {
+      "command": "node --test tests/feel.test.mjs (on the game before the change)",
+      "exit_code": 1,
+      "evidence": "red-feel.log"
     }
   },
   "limitations": [

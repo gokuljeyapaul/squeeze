@@ -42,6 +42,10 @@ const KINDS = ['row', 'office', 'park', 'fuel', 'tower', 'row', 'yard', 'office'
 const gateOf = a => ({ a, z: a.t + 7.6, in0: a.l + 4.5, in1: a.l + 20, out0: a.r - 20, out1: a.r - 5, lane: a.t - HALF + LANE }), DEEP = 24.5;
 const GATES = KINDS.flatMap((k, n) => { if (k !== 'fuel' && k !== 'rest') return []; const i = n % 4, j = Math.floor(n / 4); return [{ kind: k, n, ...gateOf({ l: XS[i] + HALF, r: XS[i + 1] - HALF, t: ZS[j] + HALF, b: ZS[j + 1] - HALF }) }]; });
 
+// A pavement as the wheels feel it: its corners are as round as they are drawn, in three steps.
+export const bendOf = a => Math.min(2.8, Math.min(a.r - a.l, a.b - a.t) / 2 - 0.1);
+const raised = a => [[0, 1], [0.08, 0.6], [0.3, 0.3], [0.6, 0.08], [1, 0]].map(([u, w]) => { const k = bendOf(a); return [(a.l + a.r) / 2, (a.t + a.b) / 2, (a.r - a.l) / 2 - u * k, (a.b - a.t) / 2 - w * k, 0, ZONES.walk]; });
+
 // What stands on a forecourt, in its own space: the stop is the origin, ahead is -z, right is +x.
 function station(b, kind, q, long, big) {
   const h = q.r * RAD, c = Math.cos(h), n = Math.sin(h), pitch = q.pitch ?? 0, put = (t, x, z, w, l, o = {}) => b.put(t, q.x + x * c + z * n, q.z - x * n + z * c, w, l, q.r, { y: (q.y ?? 0) - z * Math.tan(pitch), pitch, ...o }), car = (m, x, z, col) => put('car', x, z, CARS[m][0], CARS[m][1], { model: m, c: col });
@@ -62,7 +66,7 @@ export function town({ seed = 1, busy = 1, works = 0, cows = false, big = false 
     const a = { i, j, n: blocks.length, kind: KINDS[blocks.length], l: XS[i] + HALF, r: XS[i + 1] - HALF, t: ZS[j] + HALF, b: ZS[j + 1] - HALF }; a.x = (a.l + a.r) / 2; a.z = (a.t + a.b) / 2; blocks.push(a);
     // A forecourt is level with the road, so its pavement is an island, two strips and the ground behind.
     const g = GATES.find(g => g.n === a.n), pave = g ? [{ l: a.l, r: a.r, t: a.t + DEEP, b: a.b }, { l: a.l, r: a.l + WALK, t: a.t + 1, b: a.t + DEEP }, { l: a.r - WALK, r: a.r, t: a.t + 1, b: a.t + DEEP }, { l: a.l + 21, r: a.r - 24.5, t: a.t, b: a.t + 3.2 }] : [a];
-    for (const p of pave) { b.walks.push(p); b.zones.push([(p.l + p.r) / 2, (p.t + p.b) / 2, (p.r - p.l) / 2, (p.b - p.t) / 2, 0, ZONES.walk]); }
+    for (const p of pave) { b.walks.push(p); b.zones.push(...raised(p)); }
     // Four places to pull in, one on each side, always on the right-hand side of the road.
     const sides = { n: [a.x, a.t - 1.3, -90], s: [a.x, a.b + 1.3, 90], w: [a.l - 1.3, a.z, 0], e: [a.r + 1.3, a.z, 180] };
     for (const [side, [x, z, r]] of Object.entries(sides)) b.stops.push({ id: `${a.n}${side}`, block: a.n, side, x, z, r, kind: a.kind });
@@ -193,7 +197,7 @@ export function pass({ seed = 1, busy = 1, cows = false, down = false, port = fa
   if (cows) for (const d of [430, 760]) { const p = along(centre, d), nx = Math.cos(p.h), nz = -Math.sin(p.h), at = o => [p.x + nx * o, p.z + nz * o], lane = b.traffic.lane(survey([at(-3.6), at(3.6), [at(3.6)[0] + nz, at(3.6)[1] - nx], [at(-3.6)[0] + nz, at(-3.6)[1] - nx]], true, 4, 1)); b.traffic.add(lane, { speed: 0.4, at: 3, wheelbase: 1.1, foot: 1 }); b.moving.push({ t: 'cow' }); }
   for (const p of parks) { stops.push(p.stop); station(b, p.kind, p.stop, true); for (const o of [-9, -3, 3, 9]) { const q = road[Math.round((p.d + o) / DS)], a = q.half + 2.6; b.put('stone', q.x + q.nx * s0 * a, q.z + q.nz * s0 * a, 0.55, 6.1, p.stop.r, { h: 0.45, y: q.y }); } }
   b.stops.push(...stops);
-  return b.finish({ map: 'pass', parks: parks.map(p => ({ kind: p.kind, d: p.d, s: s0 })), wideAt, port: port ? { x: 0, quay } : null, showrooms, road, centre, lane, ground, guard, roadAt, height: (px, pz) => roadAt(px, pz).y, limit: 60 });
+  return b.finish({ map: 'pass', down, parks: parks.map(p => ({ kind: p.kind, d: p.d, s: s0 })), wideAt, port: port ? { x: 0, quay } : null, showrooms, road, centre, lane, ground, guard, roadAt, height: (px, pz) => roadAt(px, pz).y, limit: 60 });
 }
 
 export function routePass(world, from, stop) {

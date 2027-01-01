@@ -4,7 +4,7 @@
 /// Ground plane: +x is right, +z is toward the viewer, metres and radians. Heading 0 faces -z and
 /// a positive angle turns left (counter-clockwise from above). All buffers are flat f64 arrays:
 ///
-///   state (32)     0 x, 1 z (rear axle)  2 heading  3 speed  4 steer angle  5 slope ahead (rise/run, input)  6 brake strength
+///   state (36)     0 x, 1 z (rear axle)  2 heading  3 speed  4 steer angle  5 slope ahead (rise/run, input)  6 brake strength
 ///                  7 tyre slip 0..1  8 wheel jolt m/s  9 grip
 ///                  10 wheelbase  11 axle-to-front  12 axle-to-rear  13 half width  14 steer lock
 ///                  15 acceleration  16 top speed  17 top reverse speed
@@ -12,6 +12,8 @@
 ///                  21 its nose past the hitch  22 its tail past the axle  23 its half width
 ///                  24-27 wheel heights: front-left, front-right, rear-left, rear-right
 ///                  28 grip of the road today (0 dry)  29 wind along x m/s  30 wind along z  31 how much wind it catches
+///                  32 how round its corners are, metres  33 how hard it last touched something, m/s
+///                  34 which side that was: -1 left, 1 right, 0 ahead or behind  35 steering speed, rad/s at the wheels
 ///   obstacle (6)   0 x  1 z  2 half x  3 half z  4 angle  5 kind
 ///   zone (6)       same layout; kind 1 speed breaker, 2 pothole, 3 water, 4 gravel, 5 pavement
 ///   mover (16)     0 first lane point  1 lane points  2 closed lane  3 lane length  4 wanted speed
@@ -23,8 +25,9 @@ namespace core;
 pub const GRAVITY: f64 = 9.81
 pub const OBS: u64 = 6
 pub const MOVER: u64 = 16
-/// Contact below this speed scuffs the paint; anything faster is a crash.
-pub const SCUFF_SPEED: f64 = 0.45
+/// How fast metal may close on metal and only scrape. It is the speed INTO the thing that counts, not
+/// the speed along it, so brushing a parked car slides off and driving at one is a crash.
+pub const SCUFF_SPEED: f64 = 1.4
 
 @derive(Copy)
 pub struct Rect { x: f64, z: f64, hx: f64, hz: f64, sin: f64, cos: f64 }
@@ -76,6 +79,9 @@ pub fn trailer(s: [f64], margin: f64) -> Rect {
 
 pub fn car(s: [f64]) -> Rect { body(s, -s[12], s[11], 0.0) }
 
+/// The body without its rounded edge: everything within `s[32]` of this touches.
+pub fn core_of(s: [f64]) -> Rect { body(s, s[32] - s[12], s[11] - s[32], -s[32]) }
+
 /// Do the shadows of `a` and `b` overlap along both of `a`'s axes?
 pub fn overlaps_on_axes(a: Rect, b: Rect) -> bool {
     let c = to_local(a, Point { x: b.x, z: b.z })
@@ -105,6 +111,51 @@ pub fn gap(a: Rect, b: Rect) -> f64 {
     best
 }
 
+/// Where two shapes are closest: how far apart (negative when they overlap), which way `a` must go to
+/// get clear, and the place on `b`.
+@derive(Copy)
+pub struct Touch { dist: f64, nx: f64, nz: f64, x: f64, z: f64 }
+
+/// From the nearest point of `r` to `p`.
+pub fn reach(r: Rect, p: Point) -> Touch {
+    let q = to_local(r, p)
+    let c = local_point(r, std.f64.clamp(q.x, -r.hx, r.hx), std.f64.clamp(q.z, -r.hz, r.hz))
+    let dx = p.x - c.x
+    let dz = p.z - c.z
+    let d = std.f64.max(std.f64.sqrt(dx * dx + dz * dz), 0.000000001)
+    Touch { dist: d, nx: dx / d, nz: dz / d, x: c.x, z: c.z }
+}
+
+/// The shallowest way out along the two axes of `r`, pointing from `r` to `o`.
+pub fn way_out(r: Rect, o: Rect) -> Touch {
+    let c = to_local(r, Point { x: o.x, z: o.z })
+    let cos = std.f64.abs(r.cos * o.cos + r.sin * o.sin)
+    let sin = std.f64.abs(r.sin * o.cos - r.cos * o.sin)
+    let deep_x = r.hx + o.hx * cos + o.hz * sin - std.f64.abs(c.x)
+    let deep_z = r.hz + o.hx * sin + o.hz * cos - std.f64.abs(c.z)
+    let sx = if c.x < 0.0 { -1.0 } else { 1.0 }
+    let sz = if c.z < 0.0 { -1.0 } else { 1.0 }
+    if deep_x < deep_z { Touch { dist: -deep_x, nx: sx * r.cos, nz: -sx * r.sin, x: o.x, z: o.z } }
+    else { Touch { dist: -deep_z, nx: sz * r.sin, nz: sz * r.cos, x: o.x, z: o.z } }
+}
+
+pub fn contact(a: Rect, b: Rect) -> Touch {
+    if overlap(a, b) {
+        let p = way_out(b, a)
+        let q = way_out(a, b)
+        return if p.dist > q.dist { p } else { Touch { dist: q.dist, nx: -q.nx, nz: -q.nz, x: q.x, z: q.z } }
+    }
+    let best = Touch { dist: std.f64.INFINITY, nx: 0.0, nz: 0.0, x: 0.0, z: 0.0 }
+    for i: u64 in 0..4 {
+        let p = reach(b, corner(a, i))
+        if p.dist < best.dist { best = p }
+        let c = corner(b, i)
+        let q = reach(a, c)
+        if q.dist < best.dist { best = Touch { dist: q.dist, nx: -q.nx, nz: -q.nz, x: c.x, z: c.z } }
+    }
+    best
+}
+
 /// Move `x` toward `target` by at most `step`.
 pub fn approach(x: f64, target: f64, step: f64) -> f64 {
     if x < target { std.f64.min(x + step, target) } else { std.f64.max(x - step, target) }
@@ -119,6 +170,7 @@ pub fn hump(t: f64, half: f64) -> f64 {
 /// Road height under a point: a painted breaker rises, a pothole drops.
 pub fn road_height(zones: [f64], p: Point) -> f64 {
     let y: f64 = 0.0
+    let kerb: f64 = 0.0
     let i: u64 = 0
     while i + OBS <= zones.len() {
         let kind = zones[i + 5]
@@ -126,14 +178,14 @@ pub fn road_height(zones: [f64], p: Point) -> f64 {
             let r = rect_at(zones, i)
             let q = to_local(r, p)
             if std.f64.abs(q.x) < r.hx && std.f64.abs(q.z) < r.hz {
-                if kind == 5.0 { y += 0.13 }
+                if kind == 5.0 { kerb = 0.13 }
                 else if kind == 1.0 { y += 0.1 * hump(q.z, r.hz) }
                 else { y -= 0.09 * hump(q.z, r.hz) * hump(q.x, r.hx) }
             }
         }
         i += OBS
     }
-    y
+    y + kerb
 }
 
 /// `today` is the grip of the whole road in this weather; 0 means dry.
@@ -156,34 +208,48 @@ pub fn wheel(s: [f64], i: u64) -> Point {
     local_point(rect(s[0], s[1], 0.0, 0.0, s[2]), side, -ahead)
 }
 
-/// Index + 1 of the first obstacle touching the car, or 0.
-pub fn touching(s: [f64], obs: [f64]) -> u64 {
-    let me = car(s)
+/// The trailer's edge is only just rounded.
+pub const TAIL_ROUND: f64 = 0.06
+
+/// The deepest contact right now. `n` is the obstacle's index + 1, or 0 when clear.
+@derive(Copy)
+pub struct Hit { n: u64, tail: bool, depth: f64, at: Touch }
+
+pub fn touching(s: [f64], obs: [f64]) -> Hit {
+    let me = core_of(s)
     let towing = s[18] > 0.0
-    let tail = trailer(s, 0.0)
+    let tail = trailer(s, -TAIL_ROUND)
+    let none = Touch { dist: 0.0, nx: 0.0, nz: 0.0, x: 0.0, z: 0.0 }
+    let worst = Hit { n: 0, tail: false, depth: 0.0, at: none }
     let i: u64 = 0
     while i + OBS <= obs.len() {
         // Most things are far away: skip them before the exact test.
-        let reach = obs[i + 2] + obs[i + 3]
+        let wide = obs[i + 2] + obs[i + 3]
         let dx = obs[i] - me.x
         let dz = obs[i + 1] - me.z
-        let near = reach + me.hx + me.hz
-        if dx * dx + dz * dz < near * near && overlap(me, rect_at(obs, i)) { return i / OBS + 1 }
+        let near = wide + me.hx + me.hz + s[32]
+        if dx * dx + dz * dz < near * near {
+            let t = contact(me, rect_at(obs, i))
+            if s[32] - t.dist > worst.depth { worst = Hit { n: i / OBS + 1, tail: false, depth: s[32] - t.dist, at: t } }
+        }
         if towing {
             let tx = obs[i] - tail.x
             let tz = obs[i + 1] - tail.z
-            let far = reach + tail.hx + tail.hz
-            if tx * tx + tz * tz < far * far && overlap(tail, rect_at(obs, i)) { return i / OBS + 1 }
+            let far = wide + tail.hx + tail.hz + TAIL_ROUND
+            if tx * tx + tz * tz < far * far {
+                let t = contact(tail, rect_at(obs, i))
+                if TAIL_ROUND - t.dist > worst.depth { worst = Hit { n: i / OBS + 1, tail: true, depth: TAIL_ROUND - t.dist, at: t } }
+            }
         }
         i += OBS
     }
-    0
+    worst
 }
 
 /// Advance the car by `dt`. `steer` is the wheel from -1 to 1, `throttle` is -1 to 1 (negative is
 /// reverse, or braking while rolling forward) and `brake` is 0 to 1.
-/// Returns 0 when clear, +n after crashing into obstacle n, -n after scuffing it at a crawl. On
-/// contact the car stays at its last clear position, stopped.
+/// Returns 0 when clear, +n after crashing into obstacle n, -n after scraping it. A crash leaves the car
+/// at its last clear position, stopped; a scrape turns it along whatever it brushed and slows it down.
 @export("omd_step")
 pub fn omd_step(mut s: [f64], obs: [f64], zones: [f64], steer: f64, throttle: f64, brake: f64, dt: f64) -> i32 {
     let x0 = s[0]
@@ -195,8 +261,8 @@ pub fn omd_step(mut s: [f64], obs: [f64], zones: [f64], steer: f64, throttle: f6
     let grip = grip_at(zones, ahead, s[28])
     s[9] = grip
 
-    // The steering rack is quick near centre-speed zero and calmer once rolling.
-    let rate = 1.5 / (1.0 + std.f64.abs(v) * 0.1)
+    // Two hands turn a wheel only so fast, and the gearing of a bus needs more turns than a hatchback's.
+    let rate = s[35] / (1.0 + std.f64.abs(v) * 0.02)
     s[4] = approach(s[4], std.f64.clamp(steer, -1.0, 1.0) * s[14], rate * dt)
 
     let thr = std.f64.clamp(throttle, -1.0, 1.0)
@@ -211,7 +277,9 @@ pub fn omd_step(mut s: [f64], obs: [f64], zones: [f64], steer: f64, throttle: f6
     }
     // Hills pull; drag and brakes can only bring the car to rest, so it rolls back if you let it.
     v -= GRAVITY * s[5] / std.f64.sqrt(1.0 + s[5] * s[5]) * dt
-    let drag = 0.12 + std.f64.abs(v) * 0.012 + v * v * 0.0014
+    // Off the pedal, the engine holds the car back a little.
+    let engine = if thr == 0.0 && v > 0.5 { 0.3 } else { 0.0 }
+    let drag = 0.12 + engine + std.f64.abs(v) * 0.012 + v * v * 0.0014
     v = approach(v, 0.0, (drag + stop * std.f64.min(s[6], tyre)) * dt)
 
     // Bicycle model about the rear axle. Tyres cap how hard the car can turn, so it runs wide on
@@ -236,16 +304,56 @@ pub fn omd_step(mut s: [f64], obs: [f64], zones: [f64], steer: f64, throttle: f6
         s[19] = std.f64.clamp(t0 + bend / s[18] * dt, h - 1.4, h + 1.4)
     }
 
+    // Touching something: push clear of it, turning along it, as long as that stays a scrape.
     let hit = touching(s, obs)
-    if hit > 0 {
-        s[0] = x0
-        s[1] = z0
-        s[2] = h0
-        s[3] = 0.0
+    let first = hit.n
+    if first > 0 {
+        let hard: f64 = 0.0
+        let tries: u64 = 0
+        s[34] = 0.0
+        while hit.n > 0 && tries < 6 {
+            let t = hit.at
+            // How fast that part of the vehicle was going into the thing.
+            let (now_x, now_z, now_h) = if hit.tail { (s[0] - std.f64.sin(s[2]) * s[20], s[1] - std.f64.cos(s[2]) * s[20], s[19]) } else { (s[0], s[1], s[2]) }
+            let (was_x, was_z, was_h) = if hit.tail { (x0 - std.f64.sin(h0) * s[20], z0 - std.f64.cos(h0) * s[20], t0) } else { (x0, z0, h0) }
+            let q = to_local(rect(now_x, now_z, 0.0, 0.0, now_h), Point { x: t.x, z: t.z })
+            if tries == 0 {
+                let p = local_point(rect(was_x, was_z, 0.0, 0.0, was_h), q.x, q.z)
+                hard = if dt > 0.0 { -((t.x - p.x) * t.nx + (t.z - p.z) * t.nz) / dt } else { 0.0 }
+            }
+            // `right` is how much of the push is sideways, `ahead` how far forward of the axle or hitch it acts.
+            let right = t.nx * std.f64.cos(now_h) - t.nz * std.f64.sin(now_h)
+            let ahead = -q.z
+            if tries == 0 { s[34] = if right > 0.5 { -1.0 } else if right < -0.5 { 1.0 } else { 0.0 } }
+            let push = hit.depth + 0.0005
+            let arm = if std.f64.abs(ahead) < 1.0 { if ahead < 0.0 { -1.0 } else { 1.0 } } else { ahead }
+            let swing = std.f64.clamp(-right * push / arm, -0.05, 0.05)
+            if hit.tail { s[19] = s[19] + swing }
+            else {
+                s[2] = s[2] + swing * 1.4
+                s[0] = s[0] + t.nx * push * 0.3
+                s[1] = s[1] + t.nz * push * 0.3
+            }
+            hit = touching(s, obs)
+            tries += 1
+        }
+        s[33] = hard
+        let n = first.to_i32()
+        if hit.n > 0 || hard > SCUFF_SPEED {
+            s[0] = x0
+            s[1] = z0
+            s[2] = h0
+            s[3] = 0.0
+            s[8] = 0.0
+            s[19] = t0
+            return if hard > SCUFF_SPEED { n } else { -n }
+        }
+        // What is left is the speed along it, less what the scraping eats.
+        let into = std.f64.min(std.f64.abs(hard / std.f64.max(std.f64.abs(v), 0.001)), 1.0)
+        let along = v * std.f64.sqrt(1.0 - 0.4 * into * into)
+        s[3] = if into > 0.9 { 0.0 } else { approach(along, 0.0, 1.2 * dt) }
         s[8] = 0.0
-        s[19] = t0
-        let n = hit.to_i32()
-        return if std.f64.abs(v) > SCUFF_SPEED { n } else { -n }
+        return -n
     }
 
     let jolt: f64 = 0.0
@@ -258,11 +366,17 @@ pub fn omd_step(mut s: [f64], obs: [f64], zones: [f64], steer: f64, throttle: f6
     0
 }
 
-/// Clearance from the front (`end` 0) or rear (`end` 1) half of the car to the nearest obstacle.
+/// Clearance from one part of the car to the nearest obstacle: its front half (`end` 0), its rear half (1),
+/// its left side (2) or its right side (3).
 @export("omd_gap")
 pub fn omd_gap(s: [f64], obs: [f64], end: i32) -> f64 {
     let mid = (s[11] - s[12]) / 2.0
-    let half = if end == 0 { body(s, mid, s[11], 0.0) } else { body(s, -s[12], mid, 0.0) }
+    let round = s[32]
+    let inner = core_of(s)
+    let half = if end == 0 { body(s, mid, s[11] - round, -round) } else if end == 1 { body(s, round - s[12], mid, -round) } else {
+        let c = local_point(inner, if end == 2 { -inner.hx / 2.0 } else { inner.hx / 2.0 }, 0.0)
+        Rect { x: c.x, z: c.z, hx: inner.hx / 2.0, hz: inner.hz - 0.4, sin: inner.sin, cos: inner.cos }
+    }
     let best = std.f64.INFINITY
     let i: u64 = 0
     while i + OBS <= obs.len() {
@@ -272,7 +386,7 @@ pub fn omd_gap(s: [f64], obs: [f64], end: i32) -> f64 {
         if dx * dx + dz * dz < near * near { best = std.f64.min(best, gap(half, rect_at(obs, i))) }
         i += OBS
     }
-    best
+    std.f64.max(best - round, 0.0)
 }
 
 /// How many of the car's four corners are inside `bay`.

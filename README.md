@@ -45,7 +45,8 @@ You start each shift with 12 points on your licence. Speeding, the wrong side of
 
 | Key | Does |
 |---|---|
-| Arrows or WASD | steer, go, brake then reverse |
+| Arrows or WASD | steer, go, brake then reverse. Tap for a small correction, hold for a bend |
+| Game controller | left stick steers, right trigger goes, left trigger brakes then reverses |
 | Space | brake |
 | V | seat view, chase view, top view |
 | H, or tap the wheel | horn |

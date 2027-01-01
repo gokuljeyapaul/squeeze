@@ -13,7 +13,8 @@ export const COPY = {
   loading: 'Warming up the engine…',
   error: { title: 'The car would not start', body: 'This game needs WebGL and WebAssembly. Try a current version of Chrome, Edge, Firefox or Safari.', action: 'Try again' },
   beams: { on: 'Lights on', off: 'Lights off' },
-  scuff: 'Scuffed. Nobody saw.', hard: 'That was the suspension talking.', slide: 'Sliding. Ease off.', wait: 'They are waiting for you.', nose: 'Right spot, wrong way round.', crooked: 'In, but crooked. Straighten up.', settle: 'Now stop.',
+  hands: { name: 'Steering', steady: 'Steady hands', loose: 'All my own work' },
+  scrape: { '-1': 'That was something on your left.', 0: 'Scuffed. Nobody saw.', 1: 'That was something on your right.' }, hard: 'That was the suspension talking.', slide: 'Sliding. Ease off.', wait: 'They are waiting for you.', nose: 'Right spot, wrong way round.', crooked: 'In, but crooked. Straighten up.', settle: 'Now stop.',
   dents: n => n === 0 ? 'No dents yet' : n === 1 ? '1 dent' : `${n} dents`,
   // Working days: the drives themselves are written in the story packs.
   day: {

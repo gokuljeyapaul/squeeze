@@ -33,6 +33,8 @@ export class Hud {
     g.restore(); g.save(); g.translate(c, c);
     // Parking sensors, as arcs at both bumpers.
     if (!built.map || Math.abs(s[V]) < 3) for (const [gap, a] of [[front, -Math.PI / 2], [rear, Math.PI / 2]]) for (let i = 0; i < 3; i++) if (gap < [0.35, 0.8, 1.5][i]) { g.beginPath(); g.arc(0, 0, 21 + i * 5, a - 0.5, a + 0.5); g.lineWidth = 3.2; g.strokeStyle = gap < 0.35 ? '#ff6a5c' : '#ffd34d'; g.stroke(); }
+    // And down both sides, where a screen cannot give you the feel for width that a real seat does.
+    if (Math.abs(s[V]) < 9) for (const [end, a] of [[2, Math.PI], [3, 0]]) { const gap = sim.gap(end); for (let i = 0; i < 3; i++) if (gap < [0.25, 0.5, 0.8][i]) { g.beginPath(); g.arc(0, 0, 14 + i * 5, a - 0.45, a + 0.45); g.lineWidth = 3.2; g.strokeStyle = gap < 0.25 ? '#ff6a5c' : '#ffd34d'; g.stroke(); } }
     const w = v.halfW * k, l = (v.front + v.rear) / 2 * k; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(-w, -l, w * 2, l * 2, 3); g.fill(); g.fillStyle = '#1d2230'; g.fillRect(-w * 0.72, -l * 0.42, w * 1.44, l * 0.24); g.fillRect(-w * 0.72, l * 0.62, w * 1.44, l * 0.14);
     for (const d of dents) { g.beginPath(); g.arc(d.x * w, d.z * l, 1.6 + d.k * 2.6, 0, TAU); g.fillStyle = '#e5382a'; g.fill(); }
     if (Math.abs(s[STEER]) > 0.02 && Math.abs(s[V]) > 0.05 && !built.map) { const T = v.wheelbase / Math.tan(s[STEER]) * k, dir = Math.sign(s[V]); g.setLineDash([3, 3]); g.strokeStyle = '#ffffffb0'; g.lineWidth = 1.5; g.beginPath(); const y0 = mid * k; for (let i = 0; i <= 12; i++) { const a = i / 12 * 48 / T * dir, x = -T + T * Math.cos(a), y = y0 - T * Math.sin(a); g[i ? 'lineTo' : 'moveTo'](x, y); } g.stroke(); }

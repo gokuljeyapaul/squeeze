@@ -14,11 +14,13 @@ export class Law {
   constructor(world, siren) { this.w = world; this.siren = siren; this.points = LICENCE; this.offences = []; this.held = {}; this.turns = []; this.lean = 0; this.t = 0; if (world.map === 'town') { this.xs = world.roads.filter(r => r.along === 'z'); this.zs = world.roads.filter(r => r.along === 'x'); } }
   book(kind) { const o = OFFENCES[kind], last = this.offences.findLast(p => p.kind === kind); if (last && this.t - last.t < o.again) return false; this.offences.push({ kind, t: this.t, points: o.points, fine: o.fine }); this.points = Math.max(0, this.points - o.points); return true; }
   // Metres to the right of the middle of the road, seen from the wheel; null at junctions and when turning across.
-  side(x, z, h) {
-    const w = this.w; let mx, mz, a;
-    if (w.centre) { const p = project(w.centre, x, z, this.hint ?? null, 30); this.hint = p.off > 14 ? null : p.d; if (p.off > w.road[0].half + 1) return null; const q = along(w.centre, p.d); mx = q.x; mz = q.z; a = q.h; }
+  side(x, z, h) { return this.lie(x, z, h)?.right ?? null; }
+  // The same place, with how far you point away from the road (`off`) and from where it goes `look` metres on (`ahead`); left is +.
+  lie(x, z, h, look = 0) {
+    const w = this.w, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)); let mx, mz, a, on = null;
+    if (w.centre) { const p = project(w.centre, x, z, this.hint ?? null, 30); this.hint = p.off > 14 ? null : p.d; if (p.off > w.road[0].half + 1) return null; const q = along(w.centre, p.d); mx = q.x; mz = q.z; a = q.h; on = p.d; }
     else { const v = this.xs.find(r => Math.abs(x - r.x) < r.w / 2 + 0.5), u = this.zs?.find(r => Math.abs(z - r.z) < r.l / 2 + 0.5); if (!v === !u) return null; const near = v ? this.zs.some(r => Math.abs(z - r.z) < 13) : this.xs.some(r => Math.abs(x - r.x) < 13); if (near) return null; mx = v ? v.x : x; mz = v ? z : u.z; a = v ? 0 : Math.PI / 2; }
-    const same = Math.cos(h - a); if (Math.abs(same) < 0.85) return null; const right = (x - mx) * Math.cos(a) - (z - mz) * Math.sin(a); return same > 0 ? right : -right;
+    const same = Math.cos(h - a); if (Math.abs(same) < 0.85) return null; const right = (x - mx) * Math.cos(a) - (z - mz) * Math.sin(a); const way = same > 0 ? 1 : -1, to = d => d + (way > 0 ? 0 : Math.PI), off = wrap(to(a) - h); return { right: right * way, off, ahead: on === null ? off : wrap(to(along(w.centre, on + look * way).h) - h) };
   }
   // Watch one step of driving; returns the kinds of offence it just wrote down.
   watch(s, dt, wheelbase) {

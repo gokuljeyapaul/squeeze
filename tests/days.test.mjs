@@ -51,6 +51,10 @@ test('a new story pack is a file and a line in the list: no code changes', async
   assert.equal(await p.textContent('#primary'), 'Next day'); await on(p); assert.equal(await p.evaluate(() => game.plan.day.title), 'The day after'); assert.equal(await p.evaluate(() => game.shift.points), 12); assert.deepEqual(p.errors, []); await p.close();
 });
 
+test('you can turn the steadying hands off, and the game remembers', async () => {
+  const p = await open('?test&job=taxi'); assert.equal(await p.inputValue('#hands'), ''); await p.selectOption('#hands', '1'); await p.reload(); await p.waitForFunction(() => window.game?.state === 'menu', null, { timeout: 60000 });
+  assert.equal(await p.inputValue('#hands'), '1'); assert.ok(await p.isVisible('#hands')); assert.deepEqual(p.errors, []); await p.close();
+});
 test('the day and its results fit every screen, and every job can still be reached', async () => {
   const p = await open('?test&job=transporter'); await finish(p, true); await p.evaluate(() => game.menu());
   const sizes = [[360, 640], [390, 844], [844, 390], [667, 375], [820, 1180], [1280, 720], [1920, 1080]], bad = [];

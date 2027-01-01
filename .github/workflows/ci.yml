@@ -16,7 +16,7 @@ jobs:
         with: { node-version: 22 }
       - run: bash scripts/setup.sh
       - if: matrix.suite == 'host'
-        run: bash scripts/verify.sh && node --test tests/core.test.mjs tests/spectacle.test.mjs tests/packs.test.mjs tests/shifts.test.mjs tests/lessons.test.mjs tests/stations.test.mjs tests/weather.test.mjs
+        run: bash scripts/verify.sh && node --test tests/core.test.mjs tests/feel.test.mjs tests/spectacle.test.mjs tests/packs.test.mjs tests/shifts.test.mjs tests/lessons.test.mjs tests/stations.test.mjs tests/weather.test.mjs
       - if: matrix.suite != 'host'
         run: node --test tests/${{ matrix.suite }}.test.mjs
   # A week of drives takes a while, so each job's week runs by itself.

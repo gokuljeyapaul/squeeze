@@ -1,7 +1,7 @@
 // Builds what you see of the town and the mountain from the plain layouts in world.js.
 import * as THREE from '../vendor/three.module.min.js';
 import { mat, canvasTexture } from './kit.js';
-import { HALF, WALK } from './world.js';
+import { bendOf, HALF, WALK, WIDE } from './world.js';
 import { scatter, patches, at } from './assets.js';
 import { RAD } from './core.js';
 import { rng } from './fracture.js';
@@ -23,7 +23,7 @@ export function drawTown(scene, w, art, wet, night) {
   add(scene, metres(new THREE.PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2).translate(cx, -0.08, cz)), new THREE.MeshStandardMaterial({ ...scaled(S.grass, 7), color: '#a9b27f', roughness: 1 }));
   // Pavements with a stone kerb and rounded corners.
   const tops = [], kerbs = [], grass = [], lines = [];
-  for (const a of w.walks) { corners.push([a.l, a.t], [a.r, a.t], [a.l, a.b], [a.r, a.b]); const k = Math.min(2.8, Math.min(a.r - a.l, a.b - a.t) / 2 - 0.1); tops.push(flat(rounded(a.l + 0.18, a.t + 0.18, a.r - 0.18, a.b - 0.18, k - 0.1), 0.13)); const outer = rounded(a.l, a.t, a.r, a.b, k), g = new THREE.ExtrudeGeometry(outer, { depth: 0.124, bevelEnabled: false, curveSegments: 6 }).rotateX(Math.PI / 2).translate(0, 0.124, 0); g.computeVertexNormals(); kerbs.push(metres(g)); }
+  for (const a of w.walks) { corners.push([a.l, a.t], [a.r, a.t], [a.l, a.b], [a.r, a.b]); const k = bendOf(a); tops.push(flat(rounded(a.l + 0.18, a.t + 0.18, a.r - 0.18, a.b - 0.18, k - 0.1), 0.13)); const outer = rounded(a.l, a.t, a.r, a.b, k), g = new THREE.ExtrudeGeometry(outer, { depth: 0.124, bevelEnabled: false, curveSegments: 6 }).rotateX(Math.PI / 2).translate(0, 0.124, 0); g.computeVertexNormals(); kerbs.push(metres(g)); }
   // The outer pavement runs along the town wall.
   const { cx: X, cz: Z } = w.ring, hx = ex / 2, hz = ez / 2; for (const [x, z, a, b] of [[X, Z - hz + WALK / 2, ex, WALK], [X, Z + hz - WALK / 2, ex, WALK], [X - hx + WALK / 2, Z, WALK, ez - WALK * 2], [X + hx - WALK / 2, Z, WALK, ez - WALK * 2]]) { tops.push(metres(new THREE.PlaneGeometry(a, b).rotateX(-Math.PI / 2).translate(x, 0.13, z))); kerbs.push(metres(new THREE.BoxGeometry(a + 0.3, 0.124, b + 0.3).translate(x, 0.062, z))); }
   add(scene, join(tops), new THREE.MeshStandardMaterial({ ...scaled(S.pavement, 3), color: '#c9c5bd', roughness: 1 }));
@@ -41,6 +41,8 @@ export function drawTown(scene, w, art, wet, night) {
   for (const x of xs) run('z', x, zs); for (const z of zs) run('x', z, xs);
   add(scene, join(lines), paint());
 
+  wear(scene, w, xs, zs, J);
+
   // Buildings, trees, lamps.
   const by = new Map(); for (const b of w.buildings) { if (!by.has(b.m)) by.set(b.m, []); by.get(b.m).push(at(b.x, 0.12, b.z, b.r * RAD)); }
   for (const [m, list] of by) scene.add(patches(M['b_' + m], list));
@@ -51,6 +53,26 @@ export function drawTown(scene, w, art, wet, night) {
   const walls = w.things.filter(t => t.t === 'stone'); add(scene, join(walls.map(t => wallBox(t.w, t.h, t.l).translate(t.x, t.h / 2 + 0.1, t.z))), new THREE.MeshStandardMaterial({ ...scaled(S.stone, 2.4), roughness: 1 }), true);
   hills(scene, cx, cz, S, night);
 }
+// What years of traffic leave behind: darker wheel tracks, a dirty gutter, repairs, drains and covers. They show how wide the
+// road is and how fast it goes by, which a flat grey surface does not.
+const grime = (draw, o = {}) => new THREE.MeshStandardMaterial({ map: canvasTexture(64, 64, draw), transparent: true, depthWrite: false, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, ...o });
+const across = stops => (c, w, h) => { const g = c.createLinearGradient(0, 0, w, 0); for (const [at, a] of stops) g.addColorStop(at, `rgba(18,18,20,${a})`); c.clearRect(0, 0, w, h); c.fillStyle = g; c.fillRect(0, 0, w, h); };
+const TRACK = across([[0, 0], [0.3, 0.3], [0.7, 0.3], [1, 0]]), GUTTER = across([[0, 0.62], [0.35, 0.34], [1, 0]]);
+function wear(scene, w, xs, zs, J) {
+  const r = rng(41), tracks = [], gutters = [], repairs = [], covers = [], drains = [], put = (list, along, mid, off, u, wide, long, turn = 0, y = 0.006) => list.push(along === 'z' ? quad(mid + off, u, wide, long, turn, y) : quad(u, mid + off, wide, long, turn + Math.PI / 2, y));
+  for (const [along, lines, stops] of [['z', xs, zs], ['x', zs, xs]]) for (const mid of lines) for (let i = 0; i < stops.length - 1; i++) {
+    const a = stops[i] + J, b = stops[i + 1] - J, u = (a + b) / 2, l = b - a; for (const s of [-1, 1]) {
+      for (const o of [1.15, 2.75]) put(tracks, along, mid, s * o, u, 0.62, l); put(gutters, along, mid, s * (HALF - 0.3), u, 0.6, l, (along === 'z') === (s > 0) ? Math.PI : 0);
+      for (let d = a + 6; d < b; d += 19) put(drains, along, mid, s * (HALF - 0.2), d, 0.34, 0.5);
+    }
+    for (let k = 0; k < 3; k++) put(repairs, along, mid, (r() - 0.5) * 7, a + r() * l, 0.9 + r() * 1.3, 1.2 + r() * 3.4, 0, 0.005); put(covers, along, mid, (r() < 0.5 ? -1 : 1) * (1.7 + r() * 0.5), a + l * (0.2 + r() * 0.6), 0.68, 0.68, r() * 3);
+  }
+  add(scene, join(tracks), grime(TRACK)); add(scene, join(gutters), grime(GUTTER));
+  add(scene, join(repairs), grime((c, a, b) => { c.fillStyle = 'rgba(30,30,33,.5)'; c.fillRect(0, 0, a, b); c.strokeStyle = 'rgba(8,8,9,.8)'; c.lineWidth = 4; c.strokeRect(1, 1, a - 2, b - 2); }));
+  add(scene, join(covers), grime((c, a) => { c.clearRect(0, 0, a, a); c.fillStyle = '#3b3c3e'; c.beginPath(); c.arc(32, 32, 31, 0, 7); c.fill(); c.strokeStyle = '#1c1d1f'; c.lineWidth = 3; c.stroke(); c.lineWidth = 2; c.strokeStyle = '#56585b'; for (let i = 8; i < 60; i += 8) { c.beginPath(); c.moveTo(i, 12); c.lineTo(i, 52); c.moveTo(12, i); c.lineTo(52, i); c.stroke(); } }, { metalness: 0.5, roughness: 0.55 }));
+  add(scene, join(drains), grime((c, a, b) => { c.fillStyle = '#4a4b4d'; c.fillRect(0, 0, a, b); c.fillStyle = '#08080a'; for (let i = 6; i < 60; i += 11) c.fillRect(7, i, 50, 6); }, { metalness: 0.4, roughness: 0.6 }));
+}
+
 // A wall whose stones keep their size on every face.
 function wallBox(w, h, l) { const g = new THREE.BoxGeometry(w, h, l).toNonIndexed(), p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) { const a = Math.abs(n.getX(i)) > 0.5 ? p.getZ(i) : p.getX(i), b = Math.abs(n.getY(i)) > 0.5 ? p.getZ(i) : p.getY(i); uv.setXY(i, a, b); } return g; }
 // Trees between the camera and the car thin out, so following a tall vehicle never means looking at leaves.
@@ -86,6 +108,16 @@ export function drawPass(scene, w, art, wet) {
   add(scene, ribbon(r => -r.half, r => r.half, 0, 0), wet.material({ ...scaled(S.road, 5), color: '#8f9093', roughness: 0.95 }));
   const verge = new THREE.MeshStandardMaterial({ ...scaled(S.rock, 3), color: '#b8b2a6', roughness: 1 }); for (const s of [-1, 1]) { add(scene, ribbon(r => s < 0 ? -r.half - 1.6 : r.half, r => s < 0 ? -r.half : r.half + 1.6, s < 0 ? -0.06 : 0.0, s < 0 ? 0.0 : -0.06), verge); add(scene, ribbon(r => s < 0 ? -r.half - 5.5 : r.half + 1.6, r => s < 0 ? -r.half - 1.6 : r.half + 5.5, s < 0 ? -1.7 : -0.06, s < 0 ? -0.06 : -1.7), verge); }
   const white = paint(); for (const s of [-1, 1]) add(scene, ribbon(r => s * (r.half - 0.38) - 0.07, r => s * (r.half - 0.38) + 0.07, 0.015, 0.015), white); for (let i = 2; i < w.road.length - 3; i += 5) add(scene, ribbon(-0.07, 0.07, 0.015, 0.015, 1, i, i + 2 + 1), white);
+
+  const strip = (from, to, y = 0.007) => { const o = ribbon(from, to, y, y), uv = o.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, i % 2); return o; }, lane = (r, s) => s * (2.25 + (r.half - WIDE) * 0.4), worn = grime(TRACK);
+  for (const s of [-1, 1]) for (const o of [-0.85, 0.85]) add(scene, strip(r => lane(r, s) + o - 0.32, r => lane(r, s) + o + 0.32), worn);
+  // White posts with a reflector along the edge, closer together in the bends, and arrow boards round the outside of the hairpins.
+  const bendAt = i => { const q = k => w.road[Math.max(0, Math.min(w.road.length - 1, k))], a = q(i - 3), b = q(i + 3); return (a.nx * b.nz - a.nz * b.nx) / 12; }, marks = [], glints = [], boards = [];
+  for (let i = 4, last = -99; i < w.road.length - 4; i++) { const q = w.road[i], bend = bendAt(i), tight = Math.abs(bend) > 0.03; if (i - last < (tight ? 3 : 7)) continue; last = i;
+    for (const s of [-1, 1]) { if (w.wideAt(q.d, s) > 0.2) continue; const x = q.x + q.nx * s * (q.half + 0.64), z = q.z + q.nz * s * (q.half + 0.64), a = Math.atan2(q.nx, q.nz); marks.push(new THREE.BoxGeometry(0.05, 1.05, 0.11).rotateY(a).translate(x, q.y + 0.5, z)); glints.push(new THREE.BoxGeometry(0.07, 0.13, 0.07).rotateY(a).translate(x, q.y + 0.86, z));
+      if (tight && s === -Math.sign(bend)) boards.push(new THREE.PlaneGeometry(1.5, 0.75).scale((bend > 0) === !w.down ? 1 : -1, 1, 1).rotateY(Math.atan2(-q.nx * s, -q.nz * s)).translate(q.x + q.nx * s * (q.half + 1.25), q.y + 1.5, q.z + q.nz * s * (q.half + 1.25))); } }
+  add(scene, join(marks), mat('#e9e7e0', { roughness: 0.7 }), true); add(scene, join(glints), mat('#ff8a2a', { emissive: '#ff7a18', emissiveIntensity: 0.5, roughness: 0.4 }));
+  if (boards.length) add(scene, join(boards), new THREE.MeshStandardMaterial({ side: 2, roughness: 0.6, map: canvasTexture(128, 64, (c, a, b) => { c.fillStyle = '#15171a'; c.fillRect(0, 0, a, b); c.fillStyle = '#f4f2ea'; for (const x of [10, 68]) { c.beginPath(); c.moveTo(x, 6); c.lineTo(x + 22, 6); c.lineTo(x + 48, 32); c.lineTo(x + 22, 58); c.lineTo(x, 58); c.lineTo(x + 26, 32); c.fill(); } }) }), true);
 
   const rails = [], posts = [], stones = []; for (const t of w.things) { if (t.t === 'rail') { const beam = railBeam(t.l + 0.1).rotateY(t.r * RAD).translate(t.x, t.y + 0.55, t.z); rails.push(beam); posts.push(new THREE.BoxGeometry(0.1, 0.9, 0.12).rotateY(t.r * RAD).translate(t.x, t.y + 0.35, t.z)); } if (t.t === 'stone') stones.push(wallBox(t.w, t.h + 0.7, t.l + 0.15).rotateY(t.r * RAD).translate(t.x, t.y + t.h / 2 - 0.35, t.z)); }
   add(scene, join(rails), new THREE.MeshStandardMaterial({ color: '#b9bfc4', metalness: 0.75, roughness: 0.42, side: 2 }), true); add(scene, join(posts), mat('#7d8387', { metalness: 0.6, roughness: 0.6 }), true); add(scene, join(stones), new THREE.MeshStandardMaterial({ ...scaled(S.stone, 2.4), roughness: 1 }), true);

@@ -4,7 +4,7 @@ set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 python3 scripts/plan_lint.py || exit 1
 LOGS="$(mktemp -d)"; trap 'rm -rf "$LOGS"' EXIT
-pids=(); host=(core spectacle packs stations shifts); web=(intro days garage e2e effects sky layout phone sight sound); fail=0
+pids=(); host=(core feel spectacle packs stations shifts); web=(intro days garage e2e effects sky layout phone sight sound); fail=0
 run() { node --test --test-reporter=spec "tests/$1.test.mjs" >"$LOGS/$1" 2>&1; }
 report() { cat "$LOGS/$1"; echo "== $1: exit $2"; [ "$2" = 0 ] || fail=1; }
 # Each job is a long drive, so the shifts run side by side.

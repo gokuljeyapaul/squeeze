@@ -58,7 +58,7 @@ export class Shift {
     this.stops = plan.stops.map(find); const s = find(plan.start); this.start = { x: s.x + Math.sin(s.r * RAD) * mid, z: s.z + Math.cos(s.r * RAD) * mid, r: s.r }; this.bay = { w: v.halfW * 2 + 1.5, l: v.front + v.rear + 3.4 };
     this.n = 0; this.time = 0; this.care = 100; this.dents = 0; this.dwell = 0; this.done = false; this.v0 = 0; this.push = 0; this.late = false; this.events = []; this.law = new Law(w, !!this.job.siren); if (plan.carry) this.law.points = plan.carry.points; this.began = this.law.points; this.banned = false; this.lesson = new Lesson(this);
     let from = { x: this.start.x, z: this.start.z, h: s.r * RAD }, total = 0; for (const q of this.stops) { total += w.route(from, q).length; from = { x: q.x, z: q.z, h: q.r * RAD }; }
-    this.length = total; this.limit = Math.ceil((total / this.job.pace / CLIMATE[plan.weather].pace / (plan.map === 'pass' ? 1 : plan.twist === 'jam' ? 0.58 : plan.busy > 1.3 ? 0.85 : 1) + this.stops.length * 9 + this.stops.filter(q => q.service).length * (plan.twist === 'jam' ? 30 : 18) + 14 + (plan.leg?.extra ?? 0)) / 5) * 5 + (plan.kit?.spare ?? 0);
+    this.length = total; this.limit = Math.ceil((total / this.job.pace / CLIMATE[plan.weather].pace / (plan.map === 'pass' ? 1 : 0.86 * (plan.twist === 'jam' ? 0.58 : plan.busy > 1.3 ? 0.85 : 1)) + this.stops.length * (plan.map === 'pass' ? 9 : 20) + this.stops.filter(q => q.service).length * (plan.twist === 'jam' ? 30 : 18) + 14 + (plan.leg?.extra ?? 0)) / 5) * 5 + (plan.kit?.spare ?? 0);
     // Late on the last drive of the day? This one starts with less on the clock.
     this.behind = Math.min(plan.carry?.late ?? 0, 30, Math.floor(this.limit * 0.15)); this.limit -= this.behind;
     this.guide({ x: this.start.x, z: this.start.z, h: s.r * RAD });
@@ -70,6 +70,8 @@ export class Shift {
   // The moment of impact goes on the licence; getting back on the road comes after.
   hit() { this.struck = true; this.law.book('crash'); this.caught(['crash']); }
   scuff() { if (this.law.book('scuff')) this.caught(['scuff']); }
+  // The way the road goes from here, for hands that only keep the car straight; null at junctions.
+  ahead(sim) { const s = sim.s; return this.law.lie(s[X], s[Z], s[H], s[10] + Math.max(0, s[V]) * 0.8); }
   get stop() { return this.stops[this.n]; }
   // How many of the job's own stops are behind you, not counting fuel and parking.
   get nth() { return this.stops.slice(0, this.n).filter(q => !q.service).length; }
@@ -115,7 +117,7 @@ export class Shift {
     if (this.clear(sim, this.start)) { this.guide({ x: this.start.x, z: this.start.z, h: this.start.r * RAD }); return this.start; }
     const p = along(lane, 2); return { x: p.x, z: p.z, r: p.h / RAD };
   }
-  clear(sim, q) { sim.place(q); if (Math.min(sim.gap(0), sim.gap(1)) < 0.35) return false; const o = sim.obs, first = sim.nObs - sim.nMover; for (let i = first; i < sim.nObs; i++) if (Math.hypot(o[i * OBS] - q.x, o[i * OBS + 1] - q.z) < 11) return false; const v = this.world.vehicle; return !v.tow || sim.e.omd_step(sim.pS, 32, sim.pO, sim.nObs * OBS, sim.pZ, sim.nZone * OBS, 0, 0, 1, 1 / 120) === 0; }
+  clear(sim, q) { sim.place(q); const s = sim.s; if (Math.min(sim.gap(0), sim.gap(1)) < 0.35) return false; const o = sim.obs, first = sim.nObs - sim.nMover; for (let i = first; i < sim.nObs; i++) if (Math.hypot(o[i * OBS] - q.x, o[i * OBS + 1] - q.z) < 11) return false; const v = this.world.vehicle; return !v.tow || sim.e.omd_step(sim.pS, s.length, sim.pO, sim.nObs * OBS, sim.pZ, sim.nZone * OBS, 0, 0, 1, 1 / 120) === 0; }
   result() { const marks = this.banned ? [false, false, false] : [!this.late, this.care >= 70, this.points === this.began], got = marks.filter(Boolean).length, fines = this.law.fines; return { marks, got, fines, pay: this.banned ? 0 : Math.max(0, Math.round((this.plan.leg?.pay ?? this.job.pay) * [0.4, 0.7, 1, 1.35][got]) - fines) }; }
 }
 export { VEHICLES };

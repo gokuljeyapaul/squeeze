@@ -36,7 +36,7 @@ A browser driving game in which you are a different driver every day: taxi, moun
 | ID | Pri | Plat | UC | Criterion | Verification |
 |---|---|---|---|---|---|
 | A01 | P0 | host | UC01 | Turning circle equals wheelbase / tan(steer) within 5 cm; braking is longer on water | core.test |
-| A02 | P0 | host | UC02 | Contact is a crash above 0.45 m/s and a recoverable scuff below it | core.test |
+| A02 | P0 | host | UC02 | Contact is a crash when metal closes on metal above 1.4 m/s and a scrape you drive on from below it | core.test |
 | A03 | P0 | host | UC03 | Every street starts clear and can be finished without contact | packs.test |
 | A04 | P0 | web | UC01 | Three mirrors show live pictures; V switches to the top view | e2e.test |
 | A05 | P0 | web | UC02 | After a crash one key returns the car to the start and counts the dent | e2e.test |
@@ -85,6 +85,10 @@ A browser driving game in which you are a different driver every day: taxi, moun
 | A51 | P1 | web | UC05 | Other drivers' horns come from where they are, and are drawn above the vehicle, ahead and in the mirrors | sound.test |
 | A52 | P0 | web | UC05 | The phone is drawn in front of the driver's arms and the wheel in every vehicle on every screen, up to a wide desktop window, checked on the drawn picture | phone.test |
 | A53 | P0 | web | UC05 | From every seat on every screen at most 22% of your own lane is hidden, the phone, mirrors, arms and buttons each hide at most 1% of the view, and the steering wheel stays in sight | sight.test |
+| A54 | P0 | host | UC01 | A tenth of a second on a steering key pulls under 0.1 g; holding it for a second stays under 0.45 g (0.28 g in heavy vehicles); let go and the car stops turning within a second; each vehicle needs its real cousins' room to turn, kerb to kerb | feel.test |
+| A55 | P0 | host | UC02 | Brushing along something scrapes and slides off it; bodies have round corners and kerbs follow the drawn corner | feel.test |
+| A56 | P0 | host | UC05 | A stand-in with only arrow keys, 0.2 s late, finishes a shift in five different vehicles without a crash or losing the licence | feel.test |
+| A57 | P1 | web | UC05 | The driver looks into a bend, the body leans and dips, and the phone keeps its place on the screen | effects.test |
 | A11 | P1 | host | UC03 | Valet streets: move several cars, and tow a trailer | packs.test |
 | A12 | P1 | web | UC01 | UI audit clean on every screen, phone and desktop | ui audit |
 | A13 | P1 | web | UC01 | 60 frames a second on the owner's phone with mirrors on | owner device |
@@ -106,7 +110,7 @@ Observable result: six streets, three vehicles, seat and top views, crash and re
 **Acceptance IDs:** A09 A14 A15 A16 A17 A18 A19 A20 A21
 Observable result: three night streets in a second pack, with hard-surface vehicles, a driver whose arms follow the wheel, generated buildings, flowing traffic, wet reflections, live lights, breakage, fire, motion blur and a new instrument cluster.
 ### S2 — A different driver every day
-**Acceptance IDs:** A10 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35 A36 A37 A38 A39 A40 A41 A42 A43 A44 A45 A46 A47 A48 A49 A50 A51 A52 A53
+**Acceptance IDs:** A10 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35 A36 A37 A38 A39 A40 A41 A42 A43 A44 A45 A46 A47 A48 A49 A50 A51 A52 A53 A54 A55 A56 A57
 Observable result: open the page and you are today's driver, in a realistic vehicle, in a living town or on a mountain pass.
 ### S3 — Valet and trailer
 **Acceptance IDs:** A11
