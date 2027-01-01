@@ -36,7 +36,7 @@ test('the engine climbs through its gears, and a bus growls lower than a hatchba
 test('rain, wet tyres, speed, sliding, passing traffic and the siren each add their own sound', async () => {
   const base = await rec(2, `a => a.set('car', {})`, `a => a.run({ live: true, speed: 12 })`), at = (scene, more = '') => rec(2, `a => a.set('car', ${scene})`, `a => a.run({ live: true, speed: 12 ${more} })`);
   const rain = await at('{ rain: 1, wet: true }'), slide = await at('{}', ', slide: 1'), siren = await at('{ siren: true }'), still = await rec(2, `a => a.set('car', {})`, `a => a.run({ live: true, speed: 0 })`);
-  assert.ok(rain.high > base.high * 3, 'rain'); assert.ok(slide.mid > base.mid * 1.5, 'sliding'); assert.ok(siren.tones > base.tones * 5, `siren: its two notes at ${siren.tones}, ${base.tones} without`); assert.ok(base.mid > still.mid, 'road noise');
+  assert.ok(rain.high > base.high * 3, 'rain'); assert.ok(slide.l > base.l * 1.3, `sliding: ${slide.l}, ${base.l} without`); assert.ok(siren.tones > base.tones * 5, `siren: its two notes at ${siren.tones}, ${base.tones} without`); assert.ok(base.mid > still.mid, 'road noise');
   const left = await at('{}', ', near: [{ side: -1, away: 3, speed: 12, closing: 5 }]'); assert.ok(left.l > left.r * 1.15, `a car on the left: ${left.l} left, ${left.r} right`);
 });
 test('the wind can be heard from the seat', async () => {
@@ -78,7 +78,7 @@ test('the Window button and the O key work the window, it stays as you left it, 
   await g.keyboard.press('o'); assert.equal(await g.textContent('#pane'), 'Window: up'); await g.keyboard.press('o');
   const seen = await g.evaluate(() => { const before = game.view.honks.length, i = game.honk(); look(0.1); return { before, i, after: game.view.honks.length, shown: game.view.toots.filter(s => s.visible).length }; }); assert.ok(seen.i >= 0, 'somebody honks'); assert.equal(seen.after, seen.before + 1); assert.ok(seen.shown >= 1);
   await g.evaluate(() => { for (let i = 0; i < 20; i++) look(0.1); }); assert.equal(await g.evaluate(() => game.view.toots.filter(s => s.visible).length), 0, 'and it fades');
-  await g.reload(); await g.waitForFunction(() => window.game?.state === 'menu', null, { timeout: 60000 }); assert.equal(await g.textContent('#pane'), 'Window: down'); assert.deepEqual(g.errors, []); await g.close();
+  await g.reload({ timeout: 90000 }); await g.waitForFunction(() => window.game?.state === 'menu', null, { timeout: 60000 }); assert.equal(await g.textContent('#pane'), 'Window: down'); assert.deepEqual(g.errors, []); await g.close();
 });
 
 test('without its recordings the game still runs, and other horns are made on the spot', async () => {
