@@ -67,6 +67,12 @@ Judge the gaps as you would in your own car. You sit where the driver sits, and 
 
 ![The car's seat view, with a yellow tab for each side](docs/evidence/S2/both-sides.jpg)
 
+## On a phone, without an app store
+
+Open the page and choose **Install** on the title page. On an iPhone, use Share, then Add to Home Screen. It gets its own icon, opens full screen and works with no signal. A job is saved the first time you play it, or choose **Save all** in the installed app.
+
+`web/sw.js` holds the list of files with a fingerprint for each. After changing anything under `web/`, run `node scripts/build_offline.mjs`.
+
 ## Add a story pack
 
 New days are released as packs. A story pack is one JSON file in `web/packs/`, named under `stories` in `index.json`. No code changes. Its days come after the ones a player has already finished.

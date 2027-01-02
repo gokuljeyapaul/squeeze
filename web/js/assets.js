@@ -19,10 +19,10 @@ export function model(name) {
     // Every part of one wheel turns about the same hub: the widest part of it.
     for (const p of parts) if (p.wheel || p.steer) { const best = parts.filter(q => q.id === p.id).reduce((a, b) => b.r > a.r ? b : a); p.hub = best.hub; p.r = best.r; }
     return { name, parts, box, scene: g.scene };
-  }));
+  }).catch(e => { models.delete(name); throw e; }));
   return models.get(name);
 }
-const picture = (f, colour, own) => { const k = f + (own ?? ''); if (!pictures.has(k)) pictures.set(k, images.loadAsync(`textures/${f}.webp`).then(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (colour) t.colorSpace = THREE.SRGBColorSpace; return t; })); return pictures.get(k); };
+const picture = (f, colour, own) => { const k = f + (own ?? ''); if (!pictures.has(k)) pictures.set(k, images.loadAsync(`textures/${f}.webp`).then(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (colour) t.colorSpace = THREE.SRGBColorSpace; return t; }).catch(e => { pictures.delete(k); throw e; })); return pictures.get(k); };
 export async function surface(name) { const [map, normalMap, rough] = await Promise.all([picture(name, true), picture(name + '_n'), picture(name + '_r')]); return { map, normalMap, roughnessMap: rough }; }
 
 const FAR = n => n.replace('_lo', '') + '_far', THIN = new Set(['sedan_lo', 'classic_lo', 'taxi_lo', 'safari_lo', 'pickup_lo', 'ambulance_lo', 'bus', 'moto', 'trike', 'hatch']);

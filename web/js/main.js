@@ -32,12 +32,15 @@ function licence() { const n = shift?.points ?? 0; text('dents', shift ? COPY.li
 
 // Bring up a street or a shift. The old one stays on screen until the new one is ready.
 async function open(l, b, name, brief) {
-  const turn = ++waiting; document.body.classList.add('busy'); text('play', COPY.loadingShift);
-  const ok = await view.load(l, b, k => { if (turn === waiting) progress(0.1 + k * 0.9, `${COPY.loadingShift} ${Math.round(k * 100)}%`); }); if (!ok || turn !== waiting) return false;
+  const turn = ++waiting, back = held; held = null; document.body.classList.add('busy'); text('play', COPY.loadingShift);
+  const ok = await view.load(l, b, k => { if (turn === waiting) progress(0.1 + k * 0.9, `${COPY.loadingShift} ${Math.round(k * 100)}%`); }).catch(e => { if (!level) throw e; if (turn === waiting) { console.warn(e); back?.(); document.body.classList.remove('busy'); text('play', COPY.play); note(COPY.app.missing, 4); } }); if (!ok || turn !== waiting) return false;
   level = l; built = b; sim?.free(); sim = new Sim(core, b.vehicle, b); dents = 0; text('street', name); text('brief', brief); document.body.dataset.kind = shift ? 'shift' : 'street'; document.body.classList.remove('busy'); text('play', COPY.play); restart(); return true;
 }
-function load(i) { index = i; shift = plan = null; view.weather = null; const l = levels[i]; return open(l, buildLevel(l), l.name, l.brief); }
+// If something a job needs cannot be fetched, whatever was there before stays.
+let held = null; const hold = () => { const was = [index, shift, plan, view.weather, view.seed, view.charm, view.plates, document.body.dataset.learner]; held = () => { [index, shift, plan, view.weather, view.seed, view.charm, view.plates, document.body.dataset.learner] = was; }; };
+function load(i) { hold(); index = i; shift = plan = null; view.weather = null; const l = levels[i]; return open(l, buildLevel(l), l.name, l.brief); }
 function take(p) {
+  hold();
   p = { ...p, kit: garage.kit }; p = plan = sky ? { ...p, weather: sky, own: p.own ?? p.weather } : p.own ? { ...p, weather: p.own } : p; view.weather = p.weather; view.seed = p.seed; const s = shift = new Shift(p), c = COPY.job[p.job], w = s.world; w.start = s.start; w.bay = [0, 0, s.bay.w / 2, s.bay.l / 2, 0]; aimBay(w, s.stop);
   // A day's drive brings its own dents along.
   view.charm = s.exam ? CLIPBOARD : garage.up; view.plates = !!SCHOOL[p.job] && !p.leg?.solo; document.body.dataset.learner = view.plates;
@@ -165,6 +168,8 @@ function crack() {
 function menu() { audio.hush(); view.top = false; view.chase = false; if (!plan && !level) plan = first(); if (plan?.leg) plan = story.plan(plan.job) ?? plan; labels(); const back = () => { setState('menu'); card(); list(); }; if (!level || plan && shift && plan.leg !== shift.plan.leg) return take(plan).then(back); restart(); back(); }
 // Whoever you left half way through a day, or else today's driver.
 function first() { const job = TEST && ASK.get('job'); if (job && ASK.get('shift')) return planShift(job, +ASK.get('shift')); const today = daily(), on = story.open(); return story.plan(job || (save.story[on]?.leg > 0 ? on : today.job)) ?? (job ? planShift(job, 1) : today); }
+// No connection, and today's driver is not saved: somebody who is can drive instead.
+async function saved(e) { for (const j of Object.keys(JOBS)) try { plan = null; if (await pickJob(j)) { setState('menu'); card(); list(); return; } } catch {} e.offline = !navigator.onLine || /fetch|load/i.test(e.message); throw e; }
 // From the title page: the driver you picked, or whoever was next. A learner goes on with the course they started.
 function climbIn(id) {
   if (!save.muted) { audio.start(); toot(); } const on = Object.keys(SCHOOL), j = id === 'learner' ? on.find(k => save.story[k]?.leg > 0) ?? on.find(k => !save.passed?.[k]) ?? on[0] : id;
@@ -353,10 +358,10 @@ async function boot() {
   addEventListener('resize', () => { view.resize(); seatPhone(); if (state === 'map') showMap(); });
   $('scene').addEventListener('webglcontextlost', () => location.reload());
   document.addEventListener('visibilitychange', () => { if (document.hidden) { audio.run({}); audio.hush(); input.held.clear(); } });
-  view.pane = save.window ? 1 : 0; await menu(); requestAnimationFrame(frame); ready(climbIn);
+  view.pane = save.window ? 1 : 0; await menu().catch(saved); requestAnimationFrame(frame); ready(climbIn);
   if (TEST) window.game = { get state() { return state; }, get sim() { return sim; }, get level() { return level; }, get time() { return time; }, get dents() { return dents; }, get shift() { return shift; }, get plan() { return plan; }, get story() { return story; }, get garage() { return garage; }, view, audio, hear, honk, levels, jobs: Object.keys(JOBS), load, go: () => { stateAt = -1e4; primary(); }, take: (j, n) => take(planShift(j, n)), drive, menu, pilot(f) { auto = f; }, tick, frame(n) { for (let i = 0; i < n && state === 'drive'; i++) tick(DT); if (state === 'drive') hud(sim.gap(0), sim.gap(1), DT); }, get auto() { return auto; } };
 }
 boot().catch(e => {
   console.error(e); document.body.dataset.state = 'error';
-  text('error-title', COPY.error.title); text('error-body', COPY.error.body); $('reload').onclick = () => location.reload();
+  const why = e.offline ? COPY.app.none : COPY.error; text('error-title', why.title); text('error-body', why.body); $('reload').onclick = () => location.reload();
 });

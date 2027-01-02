@@ -1,9 +1,9 @@
-ℹ taxi 2: town, snow, none: 5/5 stops, 361 s of 555 s, care 100, top 27 km/h, climbed 0 m
-ℹ taxi 4: pass, wind, jam: 3/3 stops, 169 s of 350 s, care 98, top 46 km/h, climbed 67 m
-ℹ taxi 5: pass, snow, cows: 3/3 stops, 231 s of 375 s, care 100, top 31 km/h, climbed 67 m
 ℹ lorry 1: pass, wind, none: 2/2 stops, 217 s of 295 s, care 100, top 35 km/h, climbed 67 m
 ℹ lorry 2: pass, clear, jam: 2/2 stops, 200 s of 295 s, care 100, top 37 km/h, climbed 67 m
 ℹ lorry 3: pass, wind, jam: 2/2 stops, 222 s of 310 s, care 100, top 34 km/h, climbed 67 m
+ℹ taxi 2: town, snow, none: 5/5 stops, 361 s of 555 s, care 100, top 27 km/h, climbed 0 m
+ℹ taxi 4: pass, wind, jam: 3/3 stops, 169 s of 350 s, care 98, top 46 km/h, climbed 67 m
+ℹ taxi 5: pass, snow, cows: 3/3 stops, 231 s of 375 s, care 100, top 31 km/h, climbed 67 m
 ℹ bus 1: town, wind, none: 5/5 stops, 498 s of 930 s, care 94, top 31 km/h, climbed 0 m
 ℹ bus 2: town, mist, none: 5/5 stops, 309 s of 585 s, care 97, top 32 km/h, climbed 0 m
 ℹ bus 3: town, rain, none: 5/5 stops, 444 s of 715 s, care 97, top 27 km/h, climbed 0 m

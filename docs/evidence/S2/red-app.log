@@ -1,0 +1,4 @@
+✖ it says what it is to a phone: a name, icons of the right size, and nothing fetched from anywhere else (0.915085ms)
+✖ after one visit it starts with no connection, drives the saved job, and says so when a job is not saved (48654.389732ms)
+✖ a new version arrives whole at the next opening, and only what changed is fetched (87777.649841ms)
+✖ the title page offers to install it, tells iPhones how, and saves everything once installed (74487.370187ms)

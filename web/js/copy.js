@@ -5,6 +5,7 @@ export const COPY = {
   pane: { up: 'Window: up', down: 'Window: down', hint: 'Open the window to hear the road.' },
   view: { seat: 'Seat view', chase: 'Chase view', top: 'Top view' }, tabs: 'Yellow tabs mark your two sides. Keep kerbs outside them.', sound: { on: 'Unmute', off: 'Mute' }, restart: 'Restart',
   controls: { keys: 'Arrows or WASD drive. Space brakes. Q and E look left and right. V view, M map, H horn, L lights, F wipers, O window, R restart.', touch: 'Turn the wheel with your left thumb. Pedals are on the right. Drag the view to look around. Tap the blue sign for the map, tap the wheel for the horn.' },
+  app: { install: 'Install', how: 'Tap Share, then Add to Home Screen.', done: 'Parked on your home screen.', save: mb => `Save all: ${mb} MB`, saving: n => `Saving ${n}%`, kept: 'All aboard. Works without signal now.', cut: 'The signal dropped. Tap again to carry on.', missing: 'That job needs a signal the first time.', none: { title: 'No signal', body: 'Nothing is saved here yet. Open Squeeze once with a connection.' } },
   // The title page: shown while the game loads, and from the menu.
   intro: {
     about: 'Title', close: 'Back', what: 'A driving game where you\u2019re a different driver every day. Do the job, mind the kerbs, keep your licence.',

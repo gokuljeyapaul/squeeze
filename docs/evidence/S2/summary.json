@@ -48,7 +48,9 @@
     "A60": "PASS",
     "A61": "PASS",
     "A62": "PASS",
-    "A63": "PASS"
+    "A63": "PASS",
+    "A64": "PASS",
+    "A65": "PASS"
   },
   "commands": {
     "red": {
@@ -160,6 +162,11 @@
       "command": "node --test --test-name-pattern='judge both' tests/sight.test.mjs",
       "exit_code": 1,
       "evidence": "red-gauge.log"
+    },
+    "red_app": {
+      "command": "node --test tests/app.test.mjs",
+      "exit_code": 1,
+      "evidence": "red-app.log"
     }
   },
   "limitations": [
