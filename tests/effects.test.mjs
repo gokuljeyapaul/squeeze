@@ -13,7 +13,8 @@ after(async () => { await browser.close(); server.close(); });
 async function open(level, opts = {}, ask = '?test') {
   const p = await browser.newPage({ viewport: { width: 480, height: 300 }, ...opts }); p.errors = [];
   p.on('pageerror', e => p.errors.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/fonts\.g|ERR_/.test(m.text()) || /GL_INVALID|Shader Error/.test(m.text())) p.errors.push(m.text()); });
-  await p.goto(base + ask); await p.waitForFunction(() => window.game?.state === 'menu', null, { timeout: 60000 });
+  // Two pages share one processor-drawn screen here: while the other draws its heaviest scene, opening can take minutes.
+  await p.goto(base + ask); await p.waitForFunction(() => window.game?.state === 'menu', null, { timeout: 240000 });
   await p.evaluate(async l => {
     window.requestAnimationFrame = () => 0; await new Promise(r => setTimeout(r, 60));
     game.view.fixed = true; game.view.quality = 3; game.view.resize(); if (l !== null) await game.load(l); game.drive();
