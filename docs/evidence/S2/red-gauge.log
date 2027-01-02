@@ -1,0 +1,558 @@
+taxi
+  desktop: sees 47° left, 50° right; marks off by 99.0 and 99.0 px
+  laptop: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone on its side: sees 50° left, 52° right; marks off by 99.0 and 99.0 px
+  small phone on its side: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone: sees 19° left, 24° right; marks off by 99.0 and 99.0 px
+  small phone: sees 23° left, 28° right; marks off by 99.0 and 99.0 px
+  tablet on its side: sees 37° left, 41° right; marks off by 99.0 and 99.0 px
+  tablet: sees 28° left, 32° right; marks off by 99.0 and 99.0 px
+✖ taxi: you can judge both sides of the vehicle by eye, the same way on every screen (15150.512625ms)
+lorry
+  desktop: sees 47° left, 50° right; marks off by 99.0 and 99.0 px
+  laptop: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone on its side: sees 50° left, 52° right; marks off by 99.0 and 99.0 px
+  small phone on its side: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone: sees 19° left, 24° right; marks off by 99.0 and 99.0 px
+  small phone: sees 23° left, 28° right; marks off by 99.0 and 99.0 px
+  tablet on its side: sees 37° left, 41° right; marks off by 99.0 and 99.0 px
+  tablet: sees 28° left, 32° right; marks off by 99.0 and 99.0 px
+✖ lorry: you can judge both sides of the vehicle by eye, the same way on every screen (9208.316701ms)
+commuter
+  desktop: sees 47° left, 50° right; marks off by 99.0 and 99.0 px
+  laptop: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone on its side: sees 50° left, 52° right; marks off by 99.0 and 99.0 px
+  small phone on its side: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone: sees 19° left, 24° right; marks off by 99.0 and 99.0 px
+  small phone: sees 23° left, 28° right; marks off by 99.0 and 99.0 px
+  tablet on its side: sees 37° left, 41° right; marks off by 99.0 and 99.0 px
+  tablet: sees 28° left, 32° right; marks off by 99.0 and 99.0 px
+✖ commuter: you can judge both sides of the vehicle by eye, the same way on every screen (11771.126267ms)
+courier
+  desktop: sees 47° left, 50° right; marks off by 99.0 and 99.0 px
+  laptop: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone on its side: sees 50° left, 52° right; marks off by 99.0 and 99.0 px
+  small phone on its side: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone: sees 19° left, 24° right; marks off by 99.0 and 99.0 px
+  small phone: sees 23° left, 28° right; marks off by 99.0 and 99.0 px
+  tablet on its side: sees 37° left, 41° right; marks off by 99.0 and 99.0 px
+  tablet: sees 28° left, 32° right; marks off by 99.0 and 99.0 px
+✖ courier: you can judge both sides of the vehicle by eye, the same way on every screen (6487.117138ms)
+bus
+  desktop: sees 47° left, 50° right; marks off by 99.0 and 99.0 px
+  laptop: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone on its side: sees 50° left, 52° right; marks off by 99.0 and 99.0 px
+  small phone on its side: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone: sees 19° left, 24° right; marks off by 99.0 and 99.0 px
+  small phone: sees 23° left, 28° right; marks off by 99.0 and 99.0 px
+  tablet on its side: sees 37° left, 41° right; marks off by 99.0 and 99.0 px
+  tablet: sees 28° left, 32° right; marks off by 99.0 and 99.0 px
+✖ bus: you can judge both sides of the vehicle by eye, the same way on every screen (7155.390801ms)
+ambulance
+  desktop: sees 47° left, 50° right; marks off by 99.0 and 99.0 px
+  laptop: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone on its side: sees 50° left, 52° right; marks off by 99.0 and 99.0 px
+  small phone on its side: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone: sees 19° left, 24° right; marks off by 99.0 and 99.0 px
+  small phone: sees 23° left, 28° right; marks off by 99.0 and 99.0 px
+  tablet on its side: sees 37° left, 41° right; marks off by 99.0 and 99.0 px
+  tablet: sees 28° left, 32° right; marks off by 99.0 and 99.0 px
+✖ ambulance: you can judge both sides of the vehicle by eye, the same way on every screen (8444.350567ms)
+haul
+  desktop: sees 47° left, 50° right; marks off by 99.0 and 99.0 px
+  laptop: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone on its side: sees 50° left, 52° right; marks off by 99.0 and 99.0 px
+  small phone on its side: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone: sees 19° left, 24° right; marks off by 99.0 and 99.0 px
+  small phone: sees 23° left, 28° right; marks off by 99.0 and 99.0 px
+  tablet on its side: sees 37° left, 41° right; marks off by 99.0 and 99.0 px
+  tablet: sees 28° left, 32° right; marks off by 99.0 and 99.0 px
+✖ haul: you can judge both sides of the vehicle by eye, the same way on every screen (6088.798614ms)
+transporter
+  desktop: sees 47° left, 50° right; marks off by 99.0 and 99.0 px
+  laptop: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone on its side: sees 50° left, 52° right; marks off by 99.0 and 99.0 px
+  small phone on its side: sees 44° left, 47° right; marks off by 99.0 and 99.0 px
+  phone: sees 19° left, 24° right; marks off by 99.0 and 99.0 px
+  small phone: sees 23° left, 28° right; marks off by 99.0 and 99.0 px
+  tablet on its side: sees 37° left, 41° right; marks off by 99.0 and 99.0 px
+  tablet: sees 28° left, 32° right; marks off by 99.0 and 99.0 px
+✖ transporter: you can judge both sides of the vehicle by eye, the same way on every screen (11581.816513ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109259.611688
+
+✖ failing tests:
+
+test at tests/sight.test.mjs:54:25
+✖ taxi: you can judge both sides of the vehicle by eye, the same way on every screen (15150.512625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'desktop: no left mark in view',
+  +   'desktop: the left mark is 99 px from the line your wheels will take',
+  +   'desktop: no right mark in view',
+  +   'desktop: the right mark is 99 px from the line your wheels will take',
+  +   'desktop: the right end of the windscreen is cut off',
+  +   'laptop: no left mark in view',
+  +   'laptop: the left mark is 99 px from the line your wheels will take',
+  +   'laptop: no right mark in view',
+  +   'laptop: the right mark is 99 px from the line your wheels will take',
+  +   'laptop: the right end of the windscreen is cut off',
+  +   'phone on its side: no left mark in view',
+  +   'phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'phone on its side: no right mark in view',
+  +   'phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: no left mark in view',
+  +   'small phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: no right mark in view',
+  +   'small phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: the right end of the windscreen is cut off',
+  +   'phone: no left mark in view',
+  +   'phone: the left mark is 99 px from the line your wheels will take',
+  +   'phone: no right mark in view',
+  +   'phone: the right mark is 99 px from the line your wheels will take',
+  +   'phone: stretched 1.05',
+  +   'small phone: no left mark in view',
+  +   'small phone: the left mark is 99 px from the line your wheels will take',
+  +   'small phone: no right mark in view',
+  +   'small phone: the right mark is 99 px from the line your wheels will take',
+  +   'small phone: stretched 1.05',
+  +   'tablet on its side: no left mark in view',
+  +   'tablet on its side: the left mark is 99 px from the line your wheels will take',
+  +   'tablet on its side: no right mark in view',
+  +   'tablet on its side: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: no left mark in view',
+  +   'tablet: the left mark is 99 px from the line your wheels will take',
+  +   'tablet: no right mark in view',
+  +   'tablet: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: stretched 1.05'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (tests/sight.test.mjs:66:57)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'desktop: no left mark in view', 'desktop: the left mark is 99 px from the line your wheels will take', 'desktop: no right mark in view', 'desktop: the right mark is 99 px from the line your wheels will take', 'desktop: the right end of the windscreen is cut off', 'laptop: no left mark in view', 'laptop: the left mark is 99 px from the line your wheels will take', 'laptop: no right mark in view', 'laptop: the right mark is 99 px from the line your wheels will take', 'laptop: the right end of the windscreen is cut off', 'phone on its side: no left mark in view', 'phone on its side: the left mark is 99 px from the line your wheels will take', 'phone on its side: no right mark in view', 'phone on its side: the right mark is 99 px from the line your wheels will take', 'small phone on its side: no left mark in view', 'small phone on its side: the left mark is 99 px from the line your wheels will take', 'small phone on its side: no right mark in view', 'small phone on its side: the right mark is 99 px from the line your wheels will take', 'small phone on its side: the right end of the windscreen is cut off', 'phone: no left mark in view', 'phone: the left mark is 99 px from the line your wheels will take', 'phone: no right mark in view', 'phone: the right mark is 99 px from the line your wheels will take', 'phone: stretched 1.05', 'small phone: no left mark in view', 'small phone: the left mark is 99 px from the line your wheels will take', 'small phone: no right mark in view', 'small phone: the right mark is 99 px from the line your wheels will take', 'small phone: stretched 1.05', 'tablet on its side: no left mark in view', 'tablet on its side: the left mark is 99 px from the line your wheels will take', 'tablet on its side: no right mark in view', 'tablet on its side: the right mark is 99 px from the line your wheels will take', 'tablet: no left mark in view', 'tablet: the left mark is 99 px from the line your wheels will take', 'tablet: no right mark in view', 'tablet: the right mark is 99 px from the line your wheels will take', 'tablet: stretched 1.05' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/sight.test.mjs:54:25
+✖ lorry: you can judge both sides of the vehicle by eye, the same way on every screen (9208.316701ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'desktop: no left mark in view',
+  +   'desktop: the left mark is 99 px from the line your wheels will take',
+  +   'desktop: no right mark in view',
+  +   'desktop: the right mark is 99 px from the line your wheels will take',
+  +   'desktop: the right end of the windscreen is cut off',
+  +   'laptop: no left mark in view',
+  +   'laptop: the left mark is 99 px from the line your wheels will take',
+  +   'laptop: no right mark in view',
+  +   'laptop: the right mark is 99 px from the line your wheels will take',
+  +   'laptop: the right end of the windscreen is cut off',
+  +   'phone on its side: no left mark in view',
+  +   'phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'phone on its side: no right mark in view',
+  +   'phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'phone on its side: the right end of the windscreen is cut off',
+  +   'small phone on its side: no left mark in view',
+  +   'small phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: no right mark in view',
+  +   'small phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: the right end of the windscreen is cut off',
+  +   'phone: no left mark in view',
+  +   'phone: the left mark is 99 px from the line your wheels will take',
+  +   'phone: no right mark in view',
+  +   'phone: the right mark is 99 px from the line your wheels will take',
+  +   'phone: stretched 1.05',
+  +   'small phone: no left mark in view',
+  +   'small phone: the left mark is 99 px from the line your wheels will take',
+  +   'small phone: no right mark in view',
+  +   'small phone: the right mark is 99 px from the line your wheels will take',
+  +   'small phone: stretched 1.05',
+  +   'tablet on its side: no left mark in view',
+  +   'tablet on its side: the left mark is 99 px from the line your wheels will take',
+  +   'tablet on its side: no right mark in view',
+  +   'tablet on its side: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: no left mark in view',
+  +   'tablet: the left mark is 99 px from the line your wheels will take',
+  +   'tablet: no right mark in view',
+  +   'tablet: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: stretched 1.05'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (tests/sight.test.mjs:66:57)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'desktop: no left mark in view', 'desktop: the left mark is 99 px from the line your wheels will take', 'desktop: no right mark in view', 'desktop: the right mark is 99 px from the line your wheels will take', 'desktop: the right end of the windscreen is cut off', 'laptop: no left mark in view', 'laptop: the left mark is 99 px from the line your wheels will take', 'laptop: no right mark in view', 'laptop: the right mark is 99 px from the line your wheels will take', 'laptop: the right end of the windscreen is cut off', 'phone on its side: no left mark in view', 'phone on its side: the left mark is 99 px from the line your wheels will take', 'phone on its side: no right mark in view', 'phone on its side: the right mark is 99 px from the line your wheels will take', 'phone on its side: the right end of the windscreen is cut off', 'small phone on its side: no left mark in view', 'small phone on its side: the left mark is 99 px from the line your wheels will take', 'small phone on its side: no right mark in view', 'small phone on its side: the right mark is 99 px from the line your wheels will take', 'small phone on its side: the right end of the windscreen is cut off', 'phone: no left mark in view', 'phone: the left mark is 99 px from the line your wheels will take', 'phone: no right mark in view', 'phone: the right mark is 99 px from the line your wheels will take', 'phone: stretched 1.05', 'small phone: no left mark in view', 'small phone: the left mark is 99 px from the line your wheels will take', 'small phone: no right mark in view', 'small phone: the right mark is 99 px from the line your wheels will take', 'small phone: stretched 1.05', 'tablet on its side: no left mark in view', 'tablet on its side: the left mark is 99 px from the line your wheels will take', 'tablet on its side: no right mark in view', 'tablet on its side: the right mark is 99 px from the line your wheels will take', 'tablet: no left mark in view', 'tablet: the left mark is 99 px from the line your wheels will take', 'tablet: no right mark in view', 'tablet: the right mark is 99 px from the line your wheels will take', 'tablet: stretched 1.05' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/sight.test.mjs:54:25
+✖ commuter: you can judge both sides of the vehicle by eye, the same way on every screen (11771.126267ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'desktop: no left mark in view',
+  +   'desktop: the left mark is 99 px from the line your wheels will take',
+  +   'desktop: no right mark in view',
+  +   'desktop: the right mark is 99 px from the line your wheels will take',
+  +   'laptop: no left mark in view',
+  +   'laptop: the left mark is 99 px from the line your wheels will take',
+  +   'laptop: no right mark in view',
+  +   'laptop: the right mark is 99 px from the line your wheels will take',
+  +   'laptop: the right end of the windscreen is cut off',
+  +   'phone on its side: no left mark in view',
+  +   'phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'phone on its side: no right mark in view',
+  +   'phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: no left mark in view',
+  +   'small phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: no right mark in view',
+  +   'small phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: the right end of the windscreen is cut off',
+  +   'phone: no left mark in view',
+  +   'phone: the left mark is 99 px from the line your wheels will take',
+  +   'phone: no right mark in view',
+  +   'phone: the right mark is 99 px from the line your wheels will take',
+  +   'phone: stretched 1.05',
+  +   'small phone: no left mark in view',
+  +   'small phone: the left mark is 99 px from the line your wheels will take',
+  +   'small phone: no right mark in view',
+  +   'small phone: the right mark is 99 px from the line your wheels will take',
+  +   'small phone: stretched 1.05',
+  +   'tablet on its side: no left mark in view',
+  +   'tablet on its side: the left mark is 99 px from the line your wheels will take',
+  +   'tablet on its side: no right mark in view',
+  +   'tablet on its side: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: no left mark in view',
+  +   'tablet: the left mark is 99 px from the line your wheels will take',
+  +   'tablet: no right mark in view',
+  +   'tablet: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: stretched 1.05'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (tests/sight.test.mjs:66:57)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'desktop: no left mark in view', 'desktop: the left mark is 99 px from the line your wheels will take', 'desktop: no right mark in view', 'desktop: the right mark is 99 px from the line your wheels will take', 'laptop: no left mark in view', 'laptop: the left mark is 99 px from the line your wheels will take', 'laptop: no right mark in view', 'laptop: the right mark is 99 px from the line your wheels will take', 'laptop: the right end of the windscreen is cut off', 'phone on its side: no left mark in view', 'phone on its side: the left mark is 99 px from the line your wheels will take', 'phone on its side: no right mark in view', 'phone on its side: the right mark is 99 px from the line your wheels will take', 'small phone on its side: no left mark in view', 'small phone on its side: the left mark is 99 px from the line your wheels will take', 'small phone on its side: no right mark in view', 'small phone on its side: the right mark is 99 px from the line your wheels will take', 'small phone on its side: the right end of the windscreen is cut off', 'phone: no left mark in view', 'phone: the left mark is 99 px from the line your wheels will take', 'phone: no right mark in view', 'phone: the right mark is 99 px from the line your wheels will take', 'phone: stretched 1.05', 'small phone: no left mark in view', 'small phone: the left mark is 99 px from the line your wheels will take', 'small phone: no right mark in view', 'small phone: the right mark is 99 px from the line your wheels will take', 'small phone: stretched 1.05', 'tablet on its side: no left mark in view', 'tablet on its side: the left mark is 99 px from the line your wheels will take', 'tablet on its side: no right mark in view', 'tablet on its side: the right mark is 99 px from the line your wheels will take', 'tablet: no left mark in view', 'tablet: the left mark is 99 px from the line your wheels will take', 'tablet: no right mark in view', 'tablet: the right mark is 99 px from the line your wheels will take', 'tablet: stretched 1.05' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/sight.test.mjs:54:25
+✖ courier: you can judge both sides of the vehicle by eye, the same way on every screen (6487.117138ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'desktop: no left mark in view',
+  +   'desktop: the left mark is 99 px from the line your wheels will take',
+  +   'desktop: no right mark in view',
+  +   'desktop: the right mark is 99 px from the line your wheels will take',
+  +   'desktop: the right end of the windscreen is cut off',
+  +   'laptop: no left mark in view',
+  +   'laptop: the left mark is 99 px from the line your wheels will take',
+  +   'laptop: no right mark in view',
+  +   'laptop: the right mark is 99 px from the line your wheels will take',
+  +   'laptop: the right end of the windscreen is cut off',
+  +   'phone on its side: no left mark in view',
+  +   'phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'phone on its side: no right mark in view',
+  +   'phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: no left mark in view',
+  +   'small phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: no right mark in view',
+  +   'small phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: the right end of the windscreen is cut off',
+  +   'phone: no left mark in view',
+  +   'phone: the left mark is 99 px from the line your wheels will take',
+  +   'phone: no right mark in view',
+  +   'phone: the right mark is 99 px from the line your wheels will take',
+  +   'phone: stretched 1.05',
+  +   'small phone: no left mark in view',
+  +   'small phone: the left mark is 99 px from the line your wheels will take',
+  +   'small phone: no right mark in view',
+  +   'small phone: the right mark is 99 px from the line your wheels will take',
+  +   'small phone: stretched 1.05',
+  +   'tablet on its side: no left mark in view',
+  +   'tablet on its side: the left mark is 99 px from the line your wheels will take',
+  +   'tablet on its side: no right mark in view',
+  +   'tablet on its side: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: no left mark in view',
+  +   'tablet: the left mark is 99 px from the line your wheels will take',
+  +   'tablet: no right mark in view',
+  +   'tablet: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: stretched 1.05'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (tests/sight.test.mjs:66:57)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'desktop: no left mark in view', 'desktop: the left mark is 99 px from the line your wheels will take', 'desktop: no right mark in view', 'desktop: the right mark is 99 px from the line your wheels will take', 'desktop: the right end of the windscreen is cut off', 'laptop: no left mark in view', 'laptop: the left mark is 99 px from the line your wheels will take', 'laptop: no right mark in view', 'laptop: the right mark is 99 px from the line your wheels will take', 'laptop: the right end of the windscreen is cut off', 'phone on its side: no left mark in view', 'phone on its side: the left mark is 99 px from the line your wheels will take', 'phone on its side: no right mark in view', 'phone on its side: the right mark is 99 px from the line your wheels will take', 'small phone on its side: no left mark in view', 'small phone on its side: the left mark is 99 px from the line your wheels will take', 'small phone on its side: no right mark in view', 'small phone on its side: the right mark is 99 px from the line your wheels will take', 'small phone on its side: the right end of the windscreen is cut off', 'phone: no left mark in view', 'phone: the left mark is 99 px from the line your wheels will take', 'phone: no right mark in view', 'phone: the right mark is 99 px from the line your wheels will take', 'phone: stretched 1.05', 'small phone: no left mark in view', 'small phone: the left mark is 99 px from the line your wheels will take', 'small phone: no right mark in view', 'small phone: the right mark is 99 px from the line your wheels will take', 'small phone: stretched 1.05', 'tablet on its side: no left mark in view', 'tablet on its side: the left mark is 99 px from the line your wheels will take', 'tablet on its side: no right mark in view', 'tablet on its side: the right mark is 99 px from the line your wheels will take', 'tablet: no left mark in view', 'tablet: the left mark is 99 px from the line your wheels will take', 'tablet: no right mark in view', 'tablet: the right mark is 99 px from the line your wheels will take', 'tablet: stretched 1.05' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/sight.test.mjs:54:25
+✖ bus: you can judge both sides of the vehicle by eye, the same way on every screen (7155.390801ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'desktop: no left mark in view',
+  +   'desktop: the left mark is 99 px from the line your wheels will take',
+  +   'desktop: no right mark in view',
+  +   'desktop: the right mark is 99 px from the line your wheels will take',
+  +   'desktop: the right end of the windscreen is cut off',
+  +   'laptop: no left mark in view',
+  +   'laptop: the left mark is 99 px from the line your wheels will take',
+  +   'laptop: no right mark in view',
+  +   'laptop: the right mark is 99 px from the line your wheels will take',
+  +   'laptop: the right end of the windscreen is cut off',
+  +   'phone on its side: no left mark in view',
+  +   'phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'phone on its side: no right mark in view',
+  +   'phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'phone on its side: the right end of the windscreen is cut off',
+  +   'small phone on its side: no left mark in view',
+  +   'small phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: no right mark in view',
+  +   'small phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: the right end of the windscreen is cut off',
+  +   'phone: no left mark in view',
+  +   'phone: the left mark is 99 px from the line your wheels will take',
+  +   'phone: no right mark in view',
+  +   'phone: the right mark is 99 px from the line your wheels will take',
+  +   'phone: stretched 1.05',
+  +   'small phone: no left mark in view',
+  +   'small phone: the left mark is 99 px from the line your wheels will take',
+  +   'small phone: no right mark in view',
+  +   'small phone: the right mark is 99 px from the line your wheels will take',
+  +   'small phone: stretched 1.05',
+  +   'tablet on its side: no left mark in view',
+  +   'tablet on its side: the left mark is 99 px from the line your wheels will take',
+  +   'tablet on its side: no right mark in view',
+  +   'tablet on its side: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: no left mark in view',
+  +   'tablet: the left mark is 99 px from the line your wheels will take',
+  +   'tablet: no right mark in view',
+  +   'tablet: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: stretched 1.05'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (tests/sight.test.mjs:66:57)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'desktop: no left mark in view', 'desktop: the left mark is 99 px from the line your wheels will take', 'desktop: no right mark in view', 'desktop: the right mark is 99 px from the line your wheels will take', 'desktop: the right end of the windscreen is cut off', 'laptop: no left mark in view', 'laptop: the left mark is 99 px from the line your wheels will take', 'laptop: no right mark in view', 'laptop: the right mark is 99 px from the line your wheels will take', 'laptop: the right end of the windscreen is cut off', 'phone on its side: no left mark in view', 'phone on its side: the left mark is 99 px from the line your wheels will take', 'phone on its side: no right mark in view', 'phone on its side: the right mark is 99 px from the line your wheels will take', 'phone on its side: the right end of the windscreen is cut off', 'small phone on its side: no left mark in view', 'small phone on its side: the left mark is 99 px from the line your wheels will take', 'small phone on its side: no right mark in view', 'small phone on its side: the right mark is 99 px from the line your wheels will take', 'small phone on its side: the right end of the windscreen is cut off', 'phone: no left mark in view', 'phone: the left mark is 99 px from the line your wheels will take', 'phone: no right mark in view', 'phone: the right mark is 99 px from the line your wheels will take', 'phone: stretched 1.05', 'small phone: no left mark in view', 'small phone: the left mark is 99 px from the line your wheels will take', 'small phone: no right mark in view', 'small phone: the right mark is 99 px from the line your wheels will take', 'small phone: stretched 1.05', 'tablet on its side: no left mark in view', 'tablet on its side: the left mark is 99 px from the line your wheels will take', 'tablet on its side: no right mark in view', 'tablet on its side: the right mark is 99 px from the line your wheels will take', 'tablet: no left mark in view', 'tablet: the left mark is 99 px from the line your wheels will take', 'tablet: no right mark in view', 'tablet: the right mark is 99 px from the line your wheels will take', 'tablet: stretched 1.05' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/sight.test.mjs:54:25
+✖ ambulance: you can judge both sides of the vehicle by eye, the same way on every screen (8444.350567ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'desktop: no left mark in view',
+  +   'desktop: the left mark is 99 px from the line your wheels will take',
+  +   'desktop: no right mark in view',
+  +   'desktop: the right mark is 99 px from the line your wheels will take',
+  +   'desktop: the right end of the windscreen is cut off',
+  +   'laptop: no left mark in view',
+  +   'laptop: the left mark is 99 px from the line your wheels will take',
+  +   'laptop: no right mark in view',
+  +   'laptop: the right mark is 99 px from the line your wheels will take',
+  +   'laptop: the right end of the windscreen is cut off',
+  +   'phone on its side: no left mark in view',
+  +   'phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'phone on its side: no right mark in view',
+  +   'phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'phone on its side: the right end of the windscreen is cut off',
+  +   'small phone on its side: no left mark in view',
+  +   'small phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: no right mark in view',
+  +   'small phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: the right end of the windscreen is cut off',
+  +   'phone: no left mark in view',
+  +   'phone: the left mark is 99 px from the line your wheels will take',
+  +   'phone: no right mark in view',
+  +   'phone: the right mark is 99 px from the line your wheels will take',
+  +   'phone: stretched 1.05',
+  +   'small phone: no left mark in view',
+  +   'small phone: the left mark is 99 px from the line your wheels will take',
+  +   'small phone: no right mark in view',
+  +   'small phone: the right mark is 99 px from the line your wheels will take',
+  +   'small phone: stretched 1.05',
+  +   'tablet on its side: no left mark in view',
+  +   'tablet on its side: the left mark is 99 px from the line your wheels will take',
+  +   'tablet on its side: no right mark in view',
+  +   'tablet on its side: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: no left mark in view',
+  +   'tablet: the left mark is 99 px from the line your wheels will take',
+  +   'tablet: no right mark in view',
+  +   'tablet: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: stretched 1.05'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (tests/sight.test.mjs:66:57)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'desktop: no left mark in view', 'desktop: the left mark is 99 px from the line your wheels will take', 'desktop: no right mark in view', 'desktop: the right mark is 99 px from the line your wheels will take', 'desktop: the right end of the windscreen is cut off', 'laptop: no left mark in view', 'laptop: the left mark is 99 px from the line your wheels will take', 'laptop: no right mark in view', 'laptop: the right mark is 99 px from the line your wheels will take', 'laptop: the right end of the windscreen is cut off', 'phone on its side: no left mark in view', 'phone on its side: the left mark is 99 px from the line your wheels will take', 'phone on its side: no right mark in view', 'phone on its side: the right mark is 99 px from the line your wheels will take', 'phone on its side: the right end of the windscreen is cut off', 'small phone on its side: no left mark in view', 'small phone on its side: the left mark is 99 px from the line your wheels will take', 'small phone on its side: no right mark in view', 'small phone on its side: the right mark is 99 px from the line your wheels will take', 'small phone on its side: the right end of the windscreen is cut off', 'phone: no left mark in view', 'phone: the left mark is 99 px from the line your wheels will take', 'phone: no right mark in view', 'phone: the right mark is 99 px from the line your wheels will take', 'phone: stretched 1.05', 'small phone: no left mark in view', 'small phone: the left mark is 99 px from the line your wheels will take', 'small phone: no right mark in view', 'small phone: the right mark is 99 px from the line your wheels will take', 'small phone: stretched 1.05', 'tablet on its side: no left mark in view', 'tablet on its side: the left mark is 99 px from the line your wheels will take', 'tablet on its side: no right mark in view', 'tablet on its side: the right mark is 99 px from the line your wheels will take', 'tablet: no left mark in view', 'tablet: the left mark is 99 px from the line your wheels will take', 'tablet: no right mark in view', 'tablet: the right mark is 99 px from the line your wheels will take', 'tablet: stretched 1.05' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/sight.test.mjs:54:25
+✖ haul: you can judge both sides of the vehicle by eye, the same way on every screen (6088.798614ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'desktop: no left mark in view',
+  +   'desktop: the left mark is 99 px from the line your wheels will take',
+  +   'desktop: no right mark in view',
+  +   'desktop: the right mark is 99 px from the line your wheels will take',
+  +   'desktop: the right end of the windscreen is cut off',
+  +   'laptop: no left mark in view',
+  +   'laptop: the left mark is 99 px from the line your wheels will take',
+  +   'laptop: no right mark in view',
+  +   'laptop: the right mark is 99 px from the line your wheels will take',
+  +   'laptop: the right end of the windscreen is cut off',
+  +   'phone on its side: no left mark in view',
+  +   'phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'phone on its side: no right mark in view',
+  +   'phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'phone on its side: the right end of the windscreen is cut off',
+  +   'small phone on its side: no left mark in view',
+  +   'small phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: no right mark in view',
+  +   'small phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: the right end of the windscreen is cut off',
+  +   'phone: no left mark in view',
+  +   'phone: the left mark is 99 px from the line your wheels will take',
+  +   'phone: no right mark in view',
+  +   'phone: the right mark is 99 px from the line your wheels will take',
+  +   'phone: stretched 1.05',
+  +   'small phone: no left mark in view',
+  +   'small phone: the left mark is 99 px from the line your wheels will take',
+  +   'small phone: no right mark in view',
+  +   'small phone: the right mark is 99 px from the line your wheels will take',
+  +   'small phone: stretched 1.05',
+  +   'tablet on its side: no left mark in view',
+  +   'tablet on its side: the left mark is 99 px from the line your wheels will take',
+  +   'tablet on its side: no right mark in view',
+  +   'tablet on its side: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: no left mark in view',
+  +   'tablet: the left mark is 99 px from the line your wheels will take',
+  +   'tablet: no right mark in view',
+  +   'tablet: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: stretched 1.05'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (tests/sight.test.mjs:66:57)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'desktop: no left mark in view', 'desktop: the left mark is 99 px from the line your wheels will take', 'desktop: no right mark in view', 'desktop: the right mark is 99 px from the line your wheels will take', 'desktop: the right end of the windscreen is cut off', 'laptop: no left mark in view', 'laptop: the left mark is 99 px from the line your wheels will take', 'laptop: no right mark in view', 'laptop: the right mark is 99 px from the line your wheels will take', 'laptop: the right end of the windscreen is cut off', 'phone on its side: no left mark in view', 'phone on its side: the left mark is 99 px from the line your wheels will take', 'phone on its side: no right mark in view', 'phone on its side: the right mark is 99 px from the line your wheels will take', 'phone on its side: the right end of the windscreen is cut off', 'small phone on its side: no left mark in view', 'small phone on its side: the left mark is 99 px from the line your wheels will take', 'small phone on its side: no right mark in view', 'small phone on its side: the right mark is 99 px from the line your wheels will take', 'small phone on its side: the right end of the windscreen is cut off', 'phone: no left mark in view', 'phone: the left mark is 99 px from the line your wheels will take', 'phone: no right mark in view', 'phone: the right mark is 99 px from the line your wheels will take', 'phone: stretched 1.05', 'small phone: no left mark in view', 'small phone: the left mark is 99 px from the line your wheels will take', 'small phone: no right mark in view', 'small phone: the right mark is 99 px from the line your wheels will take', 'small phone: stretched 1.05', 'tablet on its side: no left mark in view', 'tablet on its side: the left mark is 99 px from the line your wheels will take', 'tablet on its side: no right mark in view', 'tablet on its side: the right mark is 99 px from the line your wheels will take', 'tablet: no left mark in view', 'tablet: the left mark is 99 px from the line your wheels will take', 'tablet: no right mark in view', 'tablet: the right mark is 99 px from the line your wheels will take', 'tablet: stretched 1.05' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/sight.test.mjs:54:25
+✖ transporter: you can judge both sides of the vehicle by eye, the same way on every screen (11581.816513ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'desktop: no left mark in view',
+  +   'desktop: the left mark is 99 px from the line your wheels will take',
+  +   'desktop: no right mark in view',
+  +   'desktop: the right mark is 99 px from the line your wheels will take',
+  +   'desktop: the right end of the windscreen is cut off',
+  +   'laptop: no left mark in view',
+  +   'laptop: the left mark is 99 px from the line your wheels will take',
+  +   'laptop: no right mark in view',
+  +   'laptop: the right mark is 99 px from the line your wheels will take',
+  +   'laptop: the right end of the windscreen is cut off',
+  +   'phone on its side: no left mark in view',
+  +   'phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'phone on its side: no right mark in view',
+  +   'phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'phone on its side: the right end of the windscreen is cut off',
+  +   'small phone on its side: no left mark in view',
+  +   'small phone on its side: the left mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: no right mark in view',
+  +   'small phone on its side: the right mark is 99 px from the line your wheels will take',
+  +   'small phone on its side: the right end of the windscreen is cut off',
+  +   'phone: no left mark in view',
+  +   'phone: the left mark is 99 px from the line your wheels will take',
+  +   'phone: no right mark in view',
+  +   'phone: the right mark is 99 px from the line your wheels will take',
+  +   'phone: stretched 1.05',
+  +   'small phone: no left mark in view',
+  +   'small phone: the left mark is 99 px from the line your wheels will take',
+  +   'small phone: no right mark in view',
+  +   'small phone: the right mark is 99 px from the line your wheels will take',
+  +   'small phone: stretched 1.05',
+  +   'tablet on its side: no left mark in view',
+  +   'tablet on its side: the left mark is 99 px from the line your wheels will take',
+  +   'tablet on its side: no right mark in view',
+  +   'tablet on its side: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: no left mark in view',
+  +   'tablet: the left mark is 99 px from the line your wheels will take',
+  +   'tablet: no right mark in view',
+  +   'tablet: the right mark is 99 px from the line your wheels will take',
+  +   'tablet: stretched 1.05'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (tests/sight.test.mjs:66:57)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'desktop: no left mark in view', 'desktop: the left mark is 99 px from the line your wheels will take', 'desktop: no right mark in view', 'desktop: the right mark is 99 px from the line your wheels will take', 'desktop: the right end of the windscreen is cut off', 'laptop: no left mark in view', 'laptop: the left mark is 99 px from the line your wheels will take', 'laptop: no right mark in view', 'laptop: the right mark is 99 px from the line your wheels will take', 'laptop: the right end of the windscreen is cut off', 'phone on its side: no left mark in view', 'phone on its side: the left mark is 99 px from the line your wheels will take', 'phone on its side: no right mark in view', 'phone on its side: the right mark is 99 px from the line your wheels will take', 'phone on its side: the right end of the windscreen is cut off', 'small phone on its side: no left mark in view', 'small phone on its side: the left mark is 99 px from the line your wheels will take', 'small phone on its side: no right mark in view', 'small phone on its side: the right mark is 99 px from the line your wheels will take', 'small phone on its side: the right end of the windscreen is cut off', 'phone: no left mark in view', 'phone: the left mark is 99 px from the line your wheels will take', 'phone: no right mark in view', 'phone: the right mark is 99 px from the line your wheels will take', 'phone: stretched 1.05', 'small phone: no left mark in view', 'small phone: the left mark is 99 px from the line your wheels will take', 'small phone: no right mark in view', 'small phone: the right mark is 99 px from the line your wheels will take', 'small phone: stretched 1.05', 'tablet on its side: no left mark in view', 'tablet on its side: the left mark is 99 px from the line your wheels will take', 'tablet on its side: no right mark in view', 'tablet on its side: the right mark is 99 px from the line your wheels will take', 'tablet: no left mark in view', 'tablet: the left mark is 99 px from the line your wheels will take', 'tablet: no right mark in view', 'tablet: the right mark is 99 px from the line your wheels will take', 'tablet: stretched 1.05' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

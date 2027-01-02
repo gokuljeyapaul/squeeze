@@ -30,7 +30,8 @@ const open = async touch => {
   await p.evaluate(async f => { window.requestAnimationFrame = () => 0; await new Promise(r => setTimeout(r, 60)); game.view.fixed = true; game.view.quality = 0; window.sight = (0, eval)('(' + f + ')'); }, String(SIGHT)); return p;
 };
 const pages = { true: await open(true), false: await open(false) };
-for (const job of await pages.true.evaluate(() => game.jobs)) test(`${job}: the road ahead is in plain sight on every screen`, async () => {
+const jobs = await pages.true.evaluate(() => game.jobs);
+for (const job of jobs) test(`${job}: the road ahead is in plain sight on every screen`, async () => {
   const bad = [], seen = []; for (const p of Object.values(pages)) await p.evaluate(j => game.take(j, 1), job);
   for (const [name, width, height] of SIZES) {
     const p = pages[!/desktop|laptop/.test(name)]; await p.setViewportSize({ width, height }); await p.waitForTimeout(80);

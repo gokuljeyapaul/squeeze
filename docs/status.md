@@ -7,10 +7,10 @@
 |---|---|---|
 | S0 Playable first pack | BUILT | [evidence/S0](evidence/S0): `red.log`, `green.log`, `verify.log`, `demo.log`, screenshots |
 | S1 Spectacle and Night shift | BUILT | [evidence/S1](evidence/S1): `red.log`, `green.log`, `verify.log`, `demo.log`, `layout-red.log`, screenshots |
-| S2 A different driver every day | BUILT | [evidence/S2](evidence/S2): `red.log` (6 of 7 shift tests failing on stubs), `red-licence.log`, `red-licence-ui.log`, `red-satnav.log`, `red-phone.log`, `red-phone-view.log`, `red-sound.log`, `red-lessons.log`, `red-stations.log`, `red-weather.log`, `red-layout-wet.log`, `red-intro.log`, `red-stories.log`, `red-phone.log`, `red-window.log`, `red-sight.log`, `red-feel.log`, `red-school.log`, `red-title.log`, `green.log`, `verify.log`, `demo.log`, `summary.json`, screenshots |
+| S2 A different driver every day | BUILT | [evidence/S2](evidence/S2): `red.log` (6 of 7 shift tests failing on stubs), `red-licence.log`, `red-licence-ui.log`, `red-satnav.log`, `red-phone.log`, `red-phone-view.log`, `red-sound.log`, `red-lessons.log`, `red-stations.log`, `red-weather.log`, `red-layout-wet.log`, `red-intro.log`, `red-stories.log`, `red-phone.log`, `red-window.log`, `red-sight.log`, `red-gauge.log`, `red-feel.log`, `red-school.log`, `red-title.log`, `green.log`, `verify.log`, `demo.log`, `summary.json`, screenshots |
 | S3–S5 | NOT_STARTED | - |
 
-A01–A10 and A14–A61 `PASS`; A11–A13 `NOT_RUN`.
+A01–A10 and A14–A63 `PASS`; A11–A13 `NOT_RUN`.
 
 ## Known limits
 - RED evidence for S2 covers jobs, shifts and hills. The licence was tested first; the new hands and drawing tests were written with the code, not before it. `red-lessons.log` fails because the lesson and long-haul code did not exist yet, not on an assertion; `red-sound.log` shows real failed assertions, some for sounds that already existed in the new engine.
@@ -43,6 +43,8 @@ A01–A10 and A14–A61 `PASS`; A11–A13 `NOT_RUN`.
 - Lessons are judged by simple rules (a speed, a distance, a look to the left). They are a game's version of good habits, not driving tuition.
 - **How it drives was tuned against figures and a simulated keyboard driver, not by a person.** Turning circles sit inside ranges typical of each class of vehicle; they are not measurements of a particular model. Steering force, suspension and tyres are simplified: there is no force feedback, tyre load or roll-over.
 - "Steady hands" (on unless you choose otherwise on the menu) lines the car up with the road when no steering key is held, with at most 0.12 g, and never at junctions. The nine tight spots do not have it.
+- **Judging the gaps by eye:** the yellow tabs are exact on a flat road, driving straight on. In a bend the back wheels cut inside them, and an articulated trailer more so. On an upright phone the far ends of the windscreen are off the screen. The seat view is as wide as the windscreen on a flat monitor, so things in the middle look smaller than through a real windscreen. The cab's dashboard hides the vehicle's own front corners, as it does in many real cars.
+- `red-gauge.log` is the first version of the test, run before the code. The checks that nothing covers the tabs and that they agree with what the vehicle hits were added with the code.
 - A game controller works through the browser's standard mapping. It was tested with made-up input, not a real controller; most real steering wheels do not report that mapping.
 - Contact counts your own speed, not that of the car that hits you. A car that brushes you while you stand still costs nothing.
 - Town shifts got longer clocks, because cars no longer corner like race cars. The cow in "After the rain" walks 1.5 m further down the street.

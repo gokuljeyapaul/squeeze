@@ -3,7 +3,7 @@ export const COPY = {
   title: 'Squeeze', tagline: 'You\u2019ll fit. Probably.',
   play: 'Drive', next: 'Next street', again: 'Try again', onward: 'Back on the road', replay: 'Drive it again', menu: 'All jobs', another: 'Another shift',
   pane: { up: 'Window: up', down: 'Window: down', hint: 'Open the window to hear the road.' },
-  view: { seat: 'Seat view', chase: 'Chase view', top: 'Top view' }, sound: { on: 'Unmute', off: 'Mute' }, restart: 'Restart',
+  view: { seat: 'Seat view', chase: 'Chase view', top: 'Top view' }, tabs: 'Yellow tabs mark your two sides. Keep kerbs outside them.', sound: { on: 'Unmute', off: 'Mute' }, restart: 'Restart',
   controls: { keys: 'Arrows or WASD drive. Space brakes. Q and E look left and right. V view, M map, H horn, L lights, F wipers, O window, R restart.', touch: 'Turn the wheel with your left thumb. Pedals are on the right. Drag the view to look around. Tap the blue sign for the map, tap the wheel for the horn.' },
   // The title page: shown while the game loads, and from the menu.
   intro: {

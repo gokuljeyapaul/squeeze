@@ -63,6 +63,10 @@ The road comes first. The mirrors sit above the horizon and the navigation phone
 
 ![The view from the lorry: clear road, mirrors above, phone below](docs/evidence/S2/clear-view.jpg)
 
+Judge the gaps as you would in your own car. You sit where the driver sits, and see the windscreen in true proportion. Two yellow tabs on the dashboard mark the sides of the vehicle: keep the kerb or the line outside the tab and you clear it. A smaller screen shows the same view, smaller. `tests/gauge.test.mjs` puts a post 6 cm either side of each tab, in every vehicle, and drives past it.
+
+![The car's seat view, with a yellow tab for each side](docs/evidence/S2/both-sides.jpg)
+
 ## Add a story pack
 
 New days are released as packs. A story pack is one JSON file in `web/packs/`, named under `stories` in `index.json`. No code changes. Its days come after the ones a player has already finished.

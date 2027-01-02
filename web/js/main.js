@@ -254,7 +254,7 @@ function hear(dt = 0) {
   const s = sim.s, o = sim.obs, first = sim.nObs - sim.nMover, live = state === 'drive', at = []; let cow = false;
   if (live) for (let i = first; i < sim.nObs; i++) { const dx = o[i * 6] - s[0], dz = o[i * 6 + 1] - s[1], away = Math.hypot(dx, dz); if (away > 34) continue; const t = built.things[i]; if (t?.t === 'cow') { cow ||= away < 24; continue; } const v = sim.movers[(i - first) * MOVER + 12], h = o[i * 6 + 4], c = Math.cos(s[H]), n = Math.sin(s[H]); at.push({ away, speed: v, side: (dx * c - dz * n) / Math.max(2, away), closing: ((Math.sin(h) * v - n * s[V]) * dx + (Math.cos(h) * v - c * s[V]) * dz) / Math.max(1, away), big: o[i * 6 + 3] > 3.2 }); }
   at.sort((a, b) => a.away - b.away); const n = shift?.next, swing = Math.abs(s[V] * s[V] * Math.tan(s[STEER]) / built.vehicle.wheelbase);
-  const to = save.window ? 1 : 0; view.pane += Math.max(-dt / 1.4, Math.min(dt / 1.4, to - view.pane)); if (live && shift) { bustle(dt); if (!hinted && !save.window && time > 9) { hinted = true; note(COPY.pane.hint, 3); } }
+  const to = save.window ? 1 : 0; view.pane += Math.max(-dt / 1.4, Math.min(dt / 1.4, to - view.pane)); if (live && shift) { bustle(dt); if (!hinted && !save.window && time > 9) { hinted = true; note(COPY.pane.hint, 3); } if (!tabbed && time > 14 && view.inside && (save.tabs ?? 0) < 3) { tabbed = true; save.tabs = (save.tabs ?? 0) + 1; store(); note(COPY.tabs, 4.2); } }
   audio.run({ open: view.pane, speed: s[V], throttle: input.throttle || -(input.reverse ?? 0), slide: Math.max(s[SLIP] > 0.12 ? s[SLIP] * 1.6 : 0, (swing - 5) * 0.3, shift && shift.push < -6.2 ? 0.6 : 0), live, inside: view.inside, near: at, signal: live && !!n && !n.hairpin && n.side !== 'stop' && n.d < 38, reverse: s[V] < -0.1 });
   if (live && view.screen.turns !== swept) { swept = view.screen.turns; if (view.inside) audio.wipe(); }
   if (cow && time - mooed > 11) { mooed = time; audio.moo(); }
@@ -276,7 +276,7 @@ function honk(reach = 34, pick = l => l[0]) {
 }
 // The window winds down and up, and stays how you left it.
 function wind() { save.window = !save.window; store(); audio.winder(save.window); labels(); hinted = true; }
-let hinted = false, nextHonk = 6;
+let tabbed = false, hinted = false, nextHonk = 6;
 // Traffic has its own disagreements: more of them in a jam, hardly any on the mountain.
 function bustle(dt) { if ((nextHonk -= dt) > 0) return; const busy = plan?.twist === 'jam' ? 0.45 : built.map === 'pass' ? 2.2 : 1; nextHonk = (6 + Math.random() * 11) * busy; honk(34, l => l[Math.floor(Math.random() * l.length)]); }
 let drawn = '';

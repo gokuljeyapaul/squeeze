@@ -13,6 +13,7 @@ import { dent } from './carbody.js';
 import { X, Z, H, V, STEER, SLOPE, TRAIL, WHEELS, RAD, MOVER } from './core.js';
 
 const EXTERIOR = 1, INTERIOR = 2;
+const TAB = new THREE.CircleGeometry(0.5, 3, Math.PI / 2), TABS = new THREE.MeshBasicMaterial({ color: '#ffd23e', toneMapped: false });
 const THEMES = {
   street: { sky: ['#8fc3dc', '#f7dfb8'], fog: '#f1dcb9', near: 40, far: 120, sun: '#ffe2ae', power: 3.1, dir: [-14, 17, 12], fill: ['#cfe6f2', '#a98a68', 1.1], ground: '#c8a983', road: '#67646a' },
   lot: { sky: ['#7fbbe0', '#e9efe9'], fog: '#e3e9e4', near: 45, far: 130, sun: '#fff1d2', power: 3.2, dir: [12, 20, 10], fill: ['#d5e9f5', '#9c927f', 1.2], ground: '#bfae92', road: '#6f6d70' },
@@ -72,10 +73,15 @@ export class View {
       m.g.position.set(m.name === 'centre' ? w / 2 : m.name === 'left' ? pad + sh * side / 2 + 6 : w - pad - sh * side / 2 - 6, h - k / 2 - (wide && m.name === 'centre' ? 14 : under), 0);
     }
   }
-  // How the driver looks ahead: field of view and how far down, in radians, for a screen on its side or upright.
-  get gaze() { return this.w > this.h ? [58, 0.07] : [80, 0.2]; }
+  // What the driver sees, as slopes from the eye: left, right, up and down. The eye stays where the driver sits and looks straight
+  // ahead; the picture is a window in front of it, wide enough for the windscreen from pillar to pillar. Every screen shows the same
+  // angles, never stretched: a smaller screen shows them smaller, and only an upright one loses the far ends.
+  get gaze() {
+    const v = this.built?.vehicle, tall = this.h >= this.w, ex = v?.eye[0] ?? -0.38, L = 1, R = Math.max(1.35, Math.min(1.8, ((v?.halfW ?? 0.9) - ex) / 1.05 * 1.12)), most = (tall ? 2.7 : 1.6) * this.w / this.h;
+    const wide = Math.min(L + R, most), l = L / (L + R) + (tall ? 0.03 : 0), high = wide * this.h / this.w, up = tall ? 0.36 : 0.45; return [wide * l, wide * (1 - l), high * up, high * (1 - up)];
+  }
   // Where on the screen something `down` radians below level is; the horizon when that is nothing.
-  skyline(down = 0) { const [fov, dip] = this.gaze; return this.h * (0.5 + Math.tan(down - dip) / Math.tan(fov * Math.PI / 360) / 2); }
+  skyline(down = 0) { const [, , up, low] = this.gaze; return this.h * (up + Math.tan(down)) / (up + low); }
   // Fetch the models and surfaces a street needs, then build it.
   async load(level, built, tell) {
     const want = new Set([built.vehicle.model, 'arms']); if (built.vehicle.cab) want.add('cab'); if (built.load) want.add(RIDES[built.load][0]); if (built.port || built.vehicle.tow?.decks) for (const m of ['modern', 'hatch', 'sedan_lo', 'classic_lo', 'safari_lo']) want.add(m);
@@ -139,7 +145,7 @@ export class View {
     if (v.color === '#c22a1e') this.shell.traverse(o => { if (/PaintClean/.test(o.material?.name)) { o.material = o.material.clone(); o.material.metalness = 0.4; o.material.roughness = 0.28; } });
     this.glow = new THREE.Mesh(new THREE.PlaneGeometry(9, 26).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: canvasTexture(128, 256, c => { const im = c.createImageData(128, 256); for (let y = 0; y < 256; y++) for (let x = 0; x < 128; x++) { const far = 1 - y / 256, w = 0.2 + far * 0.75, u = Math.abs(x / 64 - 1) / w, a = Math.max(0, 1 - u * u) ** 2 * Math.min(1, far * 9) * (1 - far) ** 1.4 * 0.62, k = (y * 128 + x) * 4; im.data[k] = 255; im.data[k + 1] = 230; im.data[k + 2] = 186; im.data[k + 3] = a * 255; } c.putImageData(im, 0, 0); }), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); this.glow.position.set(0, 0.05, -v.front - 11.5); this.car.add(this.glow);
     this.trailer = null; if (v.tow) { const own = v.tow.deck, t = own ? haulTrailer(v.tow, art.models, built.load) : vehicleOf(art.models[v.model], 1, { trailer: true }); this.trailer = new THREE.Group(); this.trailer.rotation.order = 'YXZ'; if (!own) t.group.position.z = -(5.04 - v.tow.axle); t.group.traverse(o => o.layers.set(EXTERIOR)); this.trailer.add(t.group); this.trailer.userData = t; s.add(this.trailer); }
-    this.cockpit = cabin(v, art.models, this.body); this.phone ??= new Phone(); this.cockpit.group.add(this.phone.group); this.phone.group.visible = !!built.map; this.spot = this.edge = null; this.cockpit.group.traverse(o => o.layers.set(INTERIOR)); this.car.add(this.cockpit.group); this.keepsake(); if (this.plates) this.learner(); this.window = new SideWindow(v, this.cockpit.eye, T, INTERIOR); this.car.add(this.window.group); this.screen = new Windscreen(v, this.cockpit.eye, T, INTERIOR); this.car.add(this.screen.group); this.panes = []; this.car.traverse(o => { if (o.userData.glass) { o.material = o.material.clone(); this.panes.push(o.material); o.userData.opacity = o.material.opacity; } });
+    this.cockpit = cabin(v, art.models, this.body); this.phone ??= new Phone(); this.cockpit.group.add(this.phone.group); this.phone.group.visible = !!built.map; this.spot = this.edge = null; this.cockpit.group.traverse(o => o.layers.set(INTERIOR)); this.car.add(this.cockpit.group); this.keepsake(); if (this.plates) this.learner(); this.window = new SideWindow(v, this.cockpit.eye, T, INTERIOR); this.car.add(this.window.group); this.screen = new Windscreen(v, this.cockpit.eye, T, INTERIOR); this.car.add(this.screen.group); this.gauge(); this.panes = []; this.car.traverse(o => { if (o.userData.glass) { o.material = o.material.clone(); this.panes.push(o.material); o.userData.opacity = o.material.opacity; } });
     const e = this.cockpit.eye, place = { centre: v.cab ? [0, v.height - 0.35, v.rear + (v.tow ? v.tow.axle + v.tow.tail + 1.8 : 0.1), 0, -0.08] : [0, e.y + 0.12, e.z - 0.1, 0, -0.035], left: [-v.halfW - 0.16, e.y - 0.1, e.z - 0.62, -0.2, -0.13], right: [v.halfW + 0.16, e.y - 0.1, e.z - 0.62, 0.2, -0.13] };
     for (const m of this.mirrors) { const [x, y, z, yaw, pitch] = place[m.name]; this.car.add(m.cam); m.cam.position.set(x, y, z); m.cam.rotation.set(pitch, Math.PI + yaw, 0, 'YXZ'); }
     this.marks = []; this.topPos.set(0, 0, 0); s.traverse(o => { if (o.isLight) o.layers.enableAll(); }); this.look.yaw = this.look.pitch = 0; this.snap = this.snap2 = true; this.ignite = 0;
@@ -204,6 +210,19 @@ export class View {
       const p = new THREE.Mesh(new THREE.PlaneGeometry(size, size), m), [x, y, zz, yaw] = best ?? [0, 0.5, z + dir, 0]; p.position.set(x, y, zz - dir * 0.015); p.rotation.y = (dir > 0 ? Math.PI : 0) + yaw; p.layers.set(EXTERIOR); p.name = 'plate'; on.add(p);
     }
   }
+  // A yellow tab on the dashboard for each side of the vehicle, as driving instructors stick them: a line on the road that runs
+  // through the tab is the line that side will take. Everything beside the vehicle on a flat road lies on one plane through the eye,
+  // so the tab goes where that plane comes up over the dashboard or the bonnet.
+  gauge() {
+    this.gauges = []; const e = this.cockpit.eye, v = this.built.vehicle, wide = Math.max(v.halfW, v.tow?.halfW ?? 0), ray = new THREE.Raycaster(), turn = this.car.getWorldQuaternion(new THREE.Quaternion()), from = this.car.localToWorld(new THREE.Vector3(e.x, e.y, e.z)), solid = []; ray.layers.set(INTERIOR); ray.far = 3.5; this.car.updateWorldMatrix(true, true);
+    this.car.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && o.visible && !o.userData.glass && o.layers.isEnabled(INTERIOR) && o.parent !== this.phone.group && o.parent !== this.charm3d?.g && o.parent?.parent !== this.screen.group && o.parent !== this.screen.group) solid.push(o); });
+    for (const s of [-1, 1]) {
+      const to = d => new THREE.Vector3(s * wide - e.x, -e.y, -d).normalize(); let hit = null; for (let d = 60; d > 1 && !hit; d /= 1.03) { ray.set(from, to(d).applyQuaternion(turn)); const h = ray.intersectObjects(solid, false)[0]; if (h && h.distance > 0.25) hit = { d, far: h.distance }; }
+      const { d, far } = hit ?? { d: 4, far: 1 }, near = far * 0.97, size = near * 0.03, m = new THREE.Mesh(TAB, TABS); m.scale.set(size, size, size); m.position.copy(to(d)).multiplyScalar(near).add(new THREE.Vector3(e.x, e.y, e.z)); m.layers.set(INTERIOR); m.renderOrder = 3; m.castShadow = m.receiveShadow = false; this.car.add(m); m.name = 'gauge'; this.gauges.push(m);
+    }
+  }
+  // A thirtieth of the distance to the eye, or 14 points on the glass where the screen is small.
+  fitTabs() { const [l, r] = this.gaze, e = this.cockpit.eye, k = Math.max(0.03, 14 * (l + r) / this.w); for (const m of this.gauges) m.scale.setScalar(k * m.position.distanceTo(e)); }
   // It nods when you brake and pull away.
   nod(v, dt) { const c = this.charm3d; if (!c || !(dt > 0)) return; const a = Math.max(-9, Math.min(9, (v - c.v) / dt)); c.v = v; c.rate += (a * -2.2 - c.lean * 160 - c.rate * 5) * Math.min(dt, 0.03); c.lean = Math.max(-0.3, Math.min(0.3, c.lean + c.rate * Math.min(dt, 0.03))); c.g.rotation.x = c.lean; }
   // How far below level the dashboard begins, on the side where the phone goes.
@@ -214,6 +233,7 @@ export class View {
   }
   // The phone stands on the dashboard, never in front of the road: everything from the horizon down to the ledge is out of bounds.
   seatPhone(controls) {
+    this.fitTabs();
     const w = this.w, h = this.h, taken = controls.map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => ({ l: r.left, r: r.right, t: r.top, b: r.bottom })); for (const m of this.mirrors) { const { x, y } = m.g.position, k = m.g.scale.y; taken.push({ l: x - k * m.aspect / 2, r: x + k * m.aspect / 2, t: h - y - k / 2, b: h - y + k / 2 }); }
     this.spot = Phone.spot(w, h, taken, this.skyline(), this.skyline(this.edge ??= this.ledge()));
   }
@@ -351,14 +371,14 @@ export class View {
       NEAR.value = 0;
       this.scene.fog.near = this.T.near; this.scene.fog.far = this.T.far;
       // The phone keeps its place on the screen while the driver looks into a bend.
-      const glance = this.head * (1 - Math.min(1, Math.abs(this.look.yaw) * 2)); c.fov = this.gaze[0]; this.phone.group.visible = !!this.built.map && !!this.spot; if (this.spot) this.phone.seat(ck.eye, [-this.gaze[1], glance - 0.05], c.fov, this.w, this.h, this.spot); c.up.set(0, 1, 0);
+      const glance = this.head * (1 - Math.min(1, Math.abs(this.look.yaw) * 2)); this.phone.group.visible = !!this.built.map && !!this.spot; if (this.spot) this.phone.seat(ck.eye, glance, this.gaze, this.w, this.h, this.spot); c.up.set(0, 1, 0);
       const e = ck.eye; c.position.set(e.x + j() * 0.3, e.y + j() * 0.3, e.z).applyMatrix4(this.car.matrixWorld);
-      c.quaternion.copy(this.car.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(this.look.pitch - this.gaze[1] + j() * 0.06, this.look.yaw + glance - 0.05, j() * 0.06, 'YXZ')));
+      c.quaternion.copy(this.car.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(this.look.pitch + j() * 0.06, this.look.yaw + glance, j() * 0.06, 'YXZ')));
       c.layers.set(0); c.layers.enable(INTERIOR);
     }
     this.snap = false; this.nod(s[V], dt);
     this.sign.position.y = this.signY + (this.far ? 4.2 : 2.35) + Math.sin(performance.now() / 500) * 0.05;
-    c.updateProjectionMatrix();
+    c.updateProjectionMatrix(); if (this.inside) { const [l, r, u, d] = this.gaze, n = c.near; c.projectionMatrix.makePerspective(-l * n, r * n, u * n, -d * n, n, c.far); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }
     const T = this.scene, cut = this.snap2 ?? true; this.snap2 = false; c.updateMatrixWorld();
     this.count = (this.count ?? 0) + 1; if (this.quality || cut || this.count % 4 === 0) r.shadowMap.needsUpdate = true; this.wet.u.uReflectOn.value = 0;
     // On the lowest setting the side mirrors take turns.
