@@ -15,7 +15,7 @@ We say dent, scuff, street, park. We never say fail, game over or oops. Full lis
 ## 6. Microcopy
 Every string lives in `web/js/copy.js`. A crash names what was hit, the speed, and offers one button: **Try again**.
 ## 7. Look
-Parking-sign blue on sunlit streets, kerbs painted yellow and black. Overpass, a road-sign typeface. One daylight palette in both system themes, so `dark` equals `light` in the JSON.
+Parking-sign blue on sunlit streets, kerbs painted yellow and black. Overpass, a road-sign typeface. One daylight palette in both system themes, so `dark` equals `light` in the JSON. The title page is the exception: dusk, a big picture, and the name squeezed between two kerb-coloured barriers.
 ## 8. Screens
 `menu` (Drive), `street` (no button competes with driving), `result` (Try again, or Next street).
 ## 9. What the player never sees

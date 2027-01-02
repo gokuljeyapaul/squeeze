@@ -89,6 +89,10 @@ A browser driving game in which you are a different driver every day: taxi, moun
 | A55 | P0 | host | UC02 | Brushing along something scrapes and slides off it; bodies have round corners and kerbs follow the drawn corner | feel.test |
 | A56 | P0 | host | UC05 | A stand-in with only arrow keys, 0.2 s late, finishes a shift in five different vehicles without a crash or losing the licence | feel.test |
 | A57 | P1 | web | UC05 | The driver looks into a bend, the body leans and dips, and the phone keeps its place on the screen | effects.test |
+| A58 | P0 | host | UC05 | The driving school has a course for car, bus, lorry and ambulance; each teaches every habit its test looks for, and somebody who listened passes the test | school.test |
+| A59 | P0 | host | UC02 | In a lesson the instructor brakes before a crash and leaves a careful driver alone; in the test nobody does | school.test |
+| A60 | P0 | web | UC05 | A crash, a serious fault or more than five small ones means taking the same test again; passing gives a licence card, takes the L-plates off and leads to the job | learner.test, school.test |
+| A61 | P1 | web | UC05 | The title page squeezes its own name while the game loads, lets you pick a driver, waits for you, and fits every screen | intro.test |
 | A11 | P1 | host | UC03 | Valet streets: move several cars, and tow a trailer | packs.test |
 | A12 | P1 | web | UC01 | UI audit clean on every screen, phone and desktop | ui audit |
 | A13 | P1 | web | UC01 | 60 frames a second on the owner's phone with mirrors on | owner device |
@@ -110,7 +114,7 @@ Observable result: six streets, three vehicles, seat and top views, crash and re
 **Acceptance IDs:** A09 A14 A15 A16 A17 A18 A19 A20 A21
 Observable result: three night streets in a second pack, with hard-surface vehicles, a driver whose arms follow the wheel, generated buildings, flowing traffic, wet reflections, live lights, breakage, fire, motion blur and a new instrument cluster.
 ### S2 — A different driver every day
-**Acceptance IDs:** A10 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35 A36 A37 A38 A39 A40 A41 A42 A43 A44 A45 A46 A47 A48 A49 A50 A51 A52 A53 A54 A55 A56 A57
+**Acceptance IDs:** A10 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35 A36 A37 A38 A39 A40 A41 A42 A43 A44 A45 A46 A47 A48 A49 A50 A51 A52 A53 A54 A55 A56 A57 A58 A59 A60 A61
 Observable result: open the page and you are today's driver, in a realistic vehicle, in a living town or on a mountain pass.
 ### S3 — Valet and trailer
 **Acceptance IDs:** A11

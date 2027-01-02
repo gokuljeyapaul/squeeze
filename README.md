@@ -87,6 +87,7 @@ New days are released as packs. A story pack is one JSON file in `web/packs/`, n
 - **Town places** are a block from 0 to 11 (4 across, 3 down) and a side: `10n` is the north side of block 10. **Mountain places**, in driving order: `bottom low mid high top`. `"down": true` drives the road the other way. `fuel` and `rest` are on both maps.
 - `orders` and `arrive` have one line for each stop that is not `fuel` or `rest`.
 - `on` is the day of the week. `extra` on a drive adds seconds to its clock. `week`, on the last day of a week, has the same three texts as `end` and sums up the days since Monday.
+- **Driving school** days use the jobs `learn-car learn-bus learn-lorry learn-ambulance`. Each drive has `says`, the first line from the instructor, and one of: `"teach"` with a habit (`smooth gap look kerb start bends wide pass`), `"exam": true`, or `"solo": true` with a habit to practise.
 - **Loads** for `haul`: `"load": "digger"`, or `roller dozer bus tractor`. For `transporter`: `"port": true`, and `"dropped"` is how many deliveries came before this drive (9 is empty).
 
 Then run `node --test tests/stories.test.mjs`. It checks that each drive starts where the last one ended, checks the wording, and drives every one of them itself, with a tenth of the clock to spare.

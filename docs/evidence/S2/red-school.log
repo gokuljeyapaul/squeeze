@@ -1,0 +1,67 @@
+✖ there is a course for every kind of licence, each ending in a test and a first drive alone (1.15084ms)
+✖ the instructor brakes before you hit something; the examiner does not (0.29655ms)
+✖ small faults add up, a serious one is enough, and a crash ends the test there (0.208566ms)
+✖ not this time means the same test again; passing puts the licence in your pocket and the plates in the bin (0.301406ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.088266
+
+✖ failing tests:
+
+test at tests/school.test.mjs:28:3
+✖ there is a course for every kind of licence, each ending in a test and a first drive alone (1.15084ms)
+  AssertionError [ERR_ASSERTION]: 0 courses
+      at TestContext.<anonymous> (tests/school.test.mjs:29:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/school.test.mjs:33:3
+✖ the instructor brakes before you hit something; the examiner does not (0.29655ms)
+  TypeError: Cannot read properties of undefined (reading 'legs')
+      at legPlan (web/js/story.js:12:17)
+      at TestContext.<anonymous> (tests/school.test.mjs:35:50)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at tests/school.test.mjs:37:3
+✖ small faults add up, a serious one is enough, and a crash ends the test there (0.208566ms)
+  TypeError: Cannot read properties of undefined (reading 'legs')
+      at examOf (tests/school.test.mjs:13:206)
+      at sit (tests/school.test.mjs:38:44)
+      at TestContext.<anonymous> (tests/school.test.mjs:39:15)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at tests/school.test.mjs:43:3
+✖ not this time means the same test again; passing puts the licence in your pocket and the plates in the bin (0.301406ms)
+  TypeError: Cannot read properties of null (reading 'leg')
+      at story (tests/school.test.mjs:25:97)
+      at TestContext.<anonymous> (tests/school.test.mjs:44:23)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)

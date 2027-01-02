@@ -4,11 +4,14 @@ export const COPY = {
   play: 'Drive', next: 'Next street', again: 'Try again', onward: 'Back on the road', replay: 'Drive it again', menu: 'All jobs', another: 'Another shift',
   pane: { up: 'Window: up', down: 'Window: down', hint: 'Open the window to hear the road.' },
   view: { seat: 'Seat view', chase: 'Chase view', top: 'Top view' }, sound: { on: 'Unmute', off: 'Mute' }, restart: 'Restart',
-  controls: { keys: 'Arrow keys or WASD drive. Space brakes. V changes view. M opens the map. H sounds the horn. Q and E look left and right. L is headlights. F is wipers. O is the window. R restarts.', touch: 'Turn the wheel with your left thumb. Pedals are on the right. Drag the view to look around. Tap the blue sign for the map, tap the wheel for the horn.' },
+  controls: { keys: 'Arrows or WASD drive. Space brakes. Q and E look left and right. V view, M map, H horn, L lights, F wipers, O window, R restart.', touch: 'Turn the wheel with your left thumb. Pedals are on the right. Drag the view to look around. Tap the blue sign for the map, tap the wheel for the horn.' },
   // The title page: shown while the game loads, and from the menu.
   intro: {
-    about: 'About', close: 'Close', what: 'A driving game where you\u2019re a different driver every day. Do the job, mind the kerbs, keep your licence.', more: 'Town streets and mountain bends. Sun, rain, snow, wind and night. Every job teaches one good habit.',
-    jobs: { taxi: 'Passengers with opinions', lorry: 'Sixteen metres, four hairpins', commuter: 'Rush hour, full cup of coffee', courier: 'Five parcels, one small truck', bus: 'Three stops, nobody falls over', ambulance: 'Get there fast, come back gently', haul: 'Heavy machines on a low trailer', transporter: 'New cars, port to showroom' },
+    about: 'Title', close: 'Back', what: 'A driving game where you\u2019re a different driver every day. Do the job, mind the kerbs, keep your licence.',
+    start: 'Get in', learn: 'No licence yet', pick: 'Pick your driver', names: { learner: 'Learner' },
+    sass: ['The wall was there first.', 'Confidence: high. Clearance: eleven centimetres.', 'Your mirrors would like a word.', 'Reverse is also a plan.', 'The cow has right of way. She knows.', 'Everybody is watching you park.', 'Your insurance has asked for your name.'],
+    jobs: { learner: 'No licence yet. Plenty of confidence.', taxi: 'Everyone in the back seat is an expert.', lorry: 'Sixteen metres long. The bend is not.', commuter: 'Late, caffeinated, and behind a taxi.', courier: 'Five parcels. One of them is ticking.', bus: 'Forty children. One brake pedal.', ambulance: 'The only one here allowed to hurry.', haul: 'Carries the digger that dug the hole.', transporter: 'Five new cars. Keep them that way.' },
+    steps: ['Adjusting the mirrors…', 'Moving the cow…', 'Painting the kerbs…', 'Finding the keys…', 'They were in the other jacket…'],
   },
   loading: 'Warming up the engine…',
   error: { title: 'The car would not start', body: 'This game needs WebGL and WebAssembly. Try a current version of Chrome, Edge, Firefox or Safari.', action: 'Try again' },
@@ -36,6 +39,18 @@ export const COPY = {
     ambulance: { name: 'Ambulance driver', you: 'an ambulance driver', care: 'Patient', mark: 'Steady hands', stories: ['A call has come in. Traffic will move over. Mostly.', 'Down the middle, siren on, elbows in.', 'Get there fast. Come back gently.'], pick: ['Reach the patient', 'Get them to hospital'], at: ['Patient on board.', 'Handed over.'], pass: ['Reach the patient', 'Get them to hospital'] },
     haul: { name: 'Long-haul driver', you: 'a long-haul driver', care: 'Load', mark: 'Load secure', stories: ['Eighteen metres, and something heavy riding on top.', 'You drive the lorry that carries what builds the road.', 'The load has its own engine. Today it’s a passenger.'], pick: ['Deliver the load'], at: ['Chains checked. Still tight.', 'Rolled off. Good as new.'], pass: ['Stop and check the chains', 'Deliver the load'] },
     transporter: { name: 'Car transporter driver', you: 'a car transporter driver', care: 'New paint', mark: 'Not a scratch', stories: ['Five new cars off the ship. Three showrooms up the mountain.', 'Every car on the back is somebody’s surprise.', 'Zero kilometres on all of them. Keep it that way.'], pick: ['Deliver the cars'], at: ['One car off.', 'Two cars off.', 'Last two off. All spotless.'], pass: ['Deliver to the first showroom', 'Deliver to the next showroom', 'Deliver the last two cars'] },
+    'learn-car': { name: 'Learner: car', you: 'learning to drive', care: 'Instructor\u2019s nerves', mark: 'Calm instructor' },
+    'learn-bus': { name: 'Learner: bus', you: 'learning to drive a bus', care: 'Instructor\u2019s nerves', mark: 'Calm instructor' },
+    'learn-lorry': { name: 'Learner: lorry', you: 'learning to drive a lorry', care: 'Instructor\u2019s nerves', mark: 'Calm instructor' },
+    'learn-ambulance': { name: 'Learner: ambulance', you: 'learning to drive an ambulance', care: 'Instructor\u2019s nerves', mark: 'Calm instructor' },
+  },
+  // The driving school: what the examiner writes down, and what the plastic card says.
+  school: {
+    title: 'Driving school', passed: 'Passed', brake: 'Brake.', care: 'Examiner\u2019s nerves', tutor: ['I braked. You were thinking about it.', 'That was my pedal. You\u2019re welcome.', 'We nearly met them.', 'Mine. Breathe. Carry on.'],
+    note: ['The examiner writes something down.', 'More writing.', 'The examiner clicks the pen.'], exam: n => `The test. Drive as you were taught. Up to ${n} small faults are forgiven.`,
+    fault: { smooth: 'Braked too hard', gap: 'Too close to the car in front', look: 'Moved off without looking', kerb: 'Stopped wide or crooked', start: 'Pulled away too fast', bends: 'Too fast into a bend', wide: 'Trailer cut the corner', pass: 'Too fast past other vehicles', speed: 'Over the limit', race: 'Far over the limit', side: 'Wrong side of the road', walk: 'Drove on the pavement', weave: 'Swerved about', scuff: 'Scraped something', crash: 'Hit something', late: 'Took too long' },
+    small: n => n === 0 ? 'Not one fault' : n === 1 ? '1 small fault' : `${n} small faults`, serious: 'serious', pass: 'You passed.', again: 'Not this time.', why: { crash: 'The examiner would like to get out now.', serious: 'One serious fault is enough. You know which one.', small: n => `${n} small faults. ${5} are forgiven.`, late: 'The test ran out.' }, retry: 'Book another test', stop: 'Hear the verdict',
+    card: 'Driving licence', tries: n => n === 1 ? 'Passed first time' : `Passed on try ${n}`, kind: { 'learn-car': 'Car', 'learn-bus': 'Bus', 'learn-lorry': 'Lorry and trailer', 'learn-ambulance': 'Emergency vehicle' }, pay: (n, left) => n ? `Repairs took ${n}. You have ${left} saved.` : 'Nothing needs fixing.', work: 'Start the job', lead: job => `You can do this for a living now. Next up: ${job}.`,
   },
   // Each job teaches one thing. `how` is read before the shift, `cue` as it comes up, the others after you did it.
   lessons: 'Lesson', learned: n => `Lessons learned: ${n}`, learnt: 'Lesson learned', lessonLine: (name, good, total) => `${name}: ${good} of ${total}.`,
@@ -61,8 +76,8 @@ export const COPY = {
   portPlaces: { fuel: 'Truck stop', rest: 'Rest area', bottom: 'Port', low: 'Valley Showroom', mid: 'Viewpoint', high: 'Hillside Showroom', top: 'Summit Showroom' },
   // Fuel and parking, in the words of each job.
   service: {
-    fuel: { taxi: 'Fill up at the fuel station', lorry: 'Fill up at the truck stop', commuter: 'Fill up on the way to work', courier: 'Fill up the truck', bus: 'Fill up the bus', ambulance: 'Fill up for the next call', haul: 'Fill up at the truck stop', transporter: 'Fill up at the truck stop' },
-    rest: { taxi: 'Tea break at the car park', lorry: 'Take a break at the rest area', commuter: 'Pick up a coffee at the car park', courier: 'Sort the parcels at the car park', bus: 'Park the bus', ambulance: 'Restock at the car park', haul: 'Take a break at the rest area', transporter: 'Check the straps at the rest area' },
+    fuel: { taxi: 'Fill up at the fuel station', lorry: 'Fill up at the truck stop', commuter: 'Fill up on the way to work', courier: 'Fill up the truck', bus: 'Fill up the bus', ambulance: 'Fill up for the next call', haul: 'Fill up at the truck stop', transporter: 'Fill up at the truck stop', learn: 'Practise stopping at the pumps' },
+    rest: { taxi: 'Tea break at the car park', lorry: 'Take a break at the rest area', commuter: 'Pick up a coffee at the car park', courier: 'Sort the parcels at the car park', bus: 'Park the bus', ambulance: 'Restock at the car park', haul: 'Take a break at the rest area', transporter: 'Check the straps at the rest area', learn: 'Practise parking in the car park' },
   },
   serviceAt: { fuel: { at: 'Filling up. Mind the hose.', turn: 'fuel station', done: 'Full tank. Mind the traffic as you pull out.' }, rest: { at: 'Parked. Stretch your legs.', turn: 'car park', done: 'Break over. Look before you pull out.' } },
   // Read aloud by the sat-nav.

@@ -31,7 +31,7 @@ describe('the game in Chromium', { concurrency: 2 }, () => {
 test('the menu says who you are today, lists every job and street, and Drive starts', async () => {
   const p = await open();
   assert.match(await p.textContent('#when'), /^Monday\. \w/); assert.ok(await p.locator('#day li').count() >= 3, 'the drives of the day'); assert.match(await p.textContent('#role'), /driver|commuter|Courier/i); assert.ok((await p.textContent('#story')).length > 20);
-  assert.equal(await p.locator('.level').count(), 8 + pack.levels.length + 3);
+  assert.equal(await p.locator('.level').count(), 8 + 4 + pack.levels.length + 3);
   assert.ok((await p.textContent('#lesson')).length > 30, 'today’s lesson');
   await p.screenshot({ path: shots + 'menu.png' });
   await p.click('#play'); assert.equal(await state(p), 'drive');
@@ -76,7 +76,7 @@ test('parking properly wins, awards marks, survives a reload, and leads to the n
   await p.waitForTimeout(600); await p.screenshot({ path: shots + 'parked.png' });
   await p.click('#primary'); await p.waitForFunction(() => game.state === 'drive', null, { timeout: 60000 }); assert.equal(await p.textContent('#street'), pack.levels[i + 1].name);
   await p.reload(); await p.waitForFunction(() => window.game?.state === 'menu', null, { timeout: 60000 });
-  assert.ok(await p.locator('.level').nth(8 + i).locator('i.got').count() > 0);
+  assert.ok(await p.locator('.level').nth(12 + i).locator('i.got').count() > 0);
   assert.deepEqual(p.errors, []); await p.close();
 });
 

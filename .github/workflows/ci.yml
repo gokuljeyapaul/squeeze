@@ -9,14 +9,14 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: { suite: [host, intro, days, garage, e2e, effects, sky, layout, phone, sight, sound] }
+      matrix: { suite: [host, intro, learner, days, garage, e2e, effects, sky, layout, phone, sight, sound] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: bash scripts/setup.sh
       - if: matrix.suite == 'host'
-        run: bash scripts/verify.sh && node --test tests/core.test.mjs tests/feel.test.mjs tests/spectacle.test.mjs tests/packs.test.mjs tests/shifts.test.mjs tests/lessons.test.mjs tests/stations.test.mjs tests/weather.test.mjs
+        run: bash scripts/verify.sh && ONLY_RULES=1 node --test tests/stories.test.mjs tests/school.test.mjs && node --test tests/core.test.mjs tests/feel.test.mjs tests/spectacle.test.mjs tests/packs.test.mjs tests/shifts.test.mjs tests/lessons.test.mjs tests/stations.test.mjs tests/weather.test.mjs
       - if: matrix.suite != 'host'
         run: node --test tests/${{ matrix.suite }}.test.mjs
   # A week of drives takes a while, so each job's week runs by itself.
@@ -25,11 +25,11 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix: { job: [taxi, lorry, commuter, courier, bus, ambulance, haul, transporter] }
+      matrix: { job: [taxi, lorry, commuter, courier, bus, ambulance, haul, transporter, learn-car, learn-bus, learn-lorry, learn-ambulance] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: bash scripts/setup.sh
-      - run: node --test tests/stories.test.mjs
+      - run: node --test tests/stories.test.mjs tests/school.test.mjs
         env: { JOB: '${{ matrix.job }}' }

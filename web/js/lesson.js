@@ -6,8 +6,11 @@ export const LESSONS = { taxi: 'smooth', lorry: 'bends', commuter: 'gap', courie
 // What counts as good: m/s², m/s, seconds, metres.
 export const MARK = { smooth: 4.2, bends: 28 / 3.6, gap: 1.8, kerb: 0.6, straight: 6 * RAD, start: 3.3, pass: 40 / 3.6, wide: 0.15 };
 
+// Whose lesson each habit is, for the words that go with it.
+export const WHOSE = Object.fromEntries(Object.entries(LESSONS).map(([job, kind]) => [kind, job]));
+
 export class Lesson {
-  constructor(shift) { this.shift = shift; this.kind = LESSONS[shift.plan.job]; this.good = this.total = this.cues = 0; this.t = 0; this.last = -99; this.hard = 0; }
+  constructor(shift, kind = shift.plan.leg?.teach ?? LESSONS[shift.plan.job]) { this.shift = shift; this.kind = kind; this.of = WHOSE[kind]; this.good = this.total = this.cues = 0; this.t = 0; this.last = -99; this.hard = 0; }
   get passed() { return this.total > 0 && this.good / this.total >= 0.66; }
   score(ok) { this.total++; if (ok) this.good++; this.shift.events.push(ok ? 'lesson:good' : 'lesson:bad'); }
   // Said aloud the first two times it matters, then you are on your own.
